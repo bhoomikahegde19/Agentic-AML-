@@ -1,0 +1,220 @@
+{
+  "case_id": "CASE_0014",
+  "timestamp": "2026-11-02 21:36:28",
+  "priority": "HIGH",
+  "status": "PENDING_HUMAN_REVIEW",
+  "risk_score": 54.0,
+  "risk_level": "MEDIUM",
+  "accounts_involved": [
+    "ACC_MULE_BORDER_1",
+    "ACC_CORP_SINK",
+    "ACC_INTERMEDIARY"
+  ],
+  "transactions_involved": [
+    "TX_BORDER_001",
+    "TX_BORDER_002"
+  ],
+  "total_amount_usd": 48500.0,
+  "time_span_hours": 1.5,
+  "matched_typologies": [
+    "BIPARTITE MULTI-TIER LAYERING"
+  ],
+  "evidence_items": [
+    {
+      "evidence_id": "EV_TX_BORDER_001",
+      "type": "TRANSACTION_RECORD",
+      "reference": "TX_BORDER_001",
+      "description": "Audited transaction TX_BORDER_001 forming part of suspicious flow."
+    },
+    {
+      "evidence_id": "EV_TX_BORDER_002",
+      "type": "TRANSACTION_RECORD",
+      "reference": "TX_BORDER_002",
+      "description": "Audited transaction TX_BORDER_002 forming part of suspicious flow."
+    },
+    {
+      "evidence_id": "EV_ACC_MULE_BORDER_1",
+      "type": "ACCOUNT_LEDGER",
+      "reference": "ACC_MULE_BORDER_1",
+      "description": "Entity ACC_MULE_BORDER_1 showing rapid transit and high pass-through velocity."
+    },
+    {
+      "evidence_id": "EV_ACC_CORP_SINK",
+      "type": "ACCOUNT_LEDGER",
+      "reference": "ACC_CORP_SINK",
+      "description": "Entity ACC_CORP_SINK showing rapid transit and high pass-through velocity."
+    },
+    {
+      "evidence_id": "EV_ACC_INTERMEDIARY",
+      "type": "ACCOUNT_LEDGER",
+      "reference": "ACC_INTERMEDIARY",
+      "description": "Entity ACC_INTERMEDIARY showing rapid transit and high pass-through velocity."
+    }
+  ],
+  "rag_citations": [
+    {
+      "chunk_id": "CHUNK_044",
+      "source_doc": "14_sar_filing_criteria.md",
+      "title": "Suspicious Activity Report (SAR) & STR Criteria",
+      "relevance_score": 0.3496,
+      "snippet": "# Suspicious Activity Report (SAR) & STR Criteria..."
+    },
+    {
+      "chunk_id": "CHUNK_001",
+      "source_doc": "01_aml_stages.md",
+      "title": "AML Stages: Placement, Layering, and Integration",
+      "relevance_score": 0.2648,
+      "snippet": "# AML Stages: Placement, Layering, and Integration..."
+    },
+    {
+      "chunk_id": "CHUNK_003",
+      "source_doc": "01_aml_stages.md",
+      "title": "AML Stages: Placement, Layering, and Integration",
+      "relevance_score": 0.1658,
+      "snippet": "## 2. Layering Stage\nLayering obscures the audit trail and decouples the funds from their illicit origin through complex chains of transactions.\n- Common vectors: rapid wire transf..."
+    }
+  ],
+  "sar_narrative": "SUSPICIOUS ACTIVITY REPORT INVESTIGATION DOSSIER\nCase Identifier: CASE_0014\nTarget Account(s): ACC_MULE_BORDER_1, ACC_CORP_SINK, ACC_INTERMEDIARY\nTotal Cumulative Volume: $48,500.00 USD across 2 transactions spanning 1.5 hours.\n\n1. Executive Summary:\nMulti-agent forensic intelligence has flagged a coordinated transaction pattern exhibiting BIPARTITE MULTI-TIER LAYERING. Detection models assign a cumulative illicit probability of 0.5400.\n\n2. Transaction Forensics:\nLedger analysis for $48,500.00 completed across 2 transactions.\n\n3. Network Topology Analysis:\nNetwork topology reveals staged multi-hop layering isolating primary beneficiaries.\n\n4. Compliance & Regulatory Violations:\nCompliance review matched 1 statutory typologies: BIPARTITE MULTI-TIER LAYERING. Identified 1 regulatory rule breaches. Recommended Policy: FILE_SAR_AND_ESCALATE.\nApplicable statutes: RULE_BIPARTITE_01 (Layering Insulation).\n\n5. Decision & Operational Disposition:\nDisposition: PENDING_HUMAN_REVIEW. Rationale: Model signal conflict (XGB=0.76 vs GNN=0.24) with borderline score (0.54). Routed to Human Investigator queue.",
+  "risk_reasoning": "Case CASE_0014 assessed at MEDIUM risk (54.0/100). Primary risk factors include an aggregate volume of $48,500.00, confirmed BIPARTITE MULTI-TIER LAYERING, and high network amplification from GraphSAGE Message Passing.",
+  "composite_confidence": 0.545,
+  "confidence_breakdown": {
+    "model_margin": 0.08,
+    "model_agreement": 0.48,
+    "agent_consensus": 0.82,
+    "evidence_corroboration": 1.0,
+    "typology_clarity": 0.5
+  },
+  "routing_reason": "Model signal conflict (XGB=0.76 vs GNN=0.24) with borderline score (0.54). Routed to Human Investigator queue.",
+  "agent_findings": {
+    "triage": {
+      "agent": "Triage Agent",
+      "summary": "Case classified as HIGH priority. Multi-party network cluster (3 entities) with elevated illicit score (0.54).",
+      "evidence_refs": [
+        "CASE_0014"
+      ],
+      "indicators": [
+        "Priority:HIGH",
+        "Amount:$48,500",
+        "Entities:3"
+      ],
+      "confidence": 0.92,
+      "tool_calls": [
+        {
+          "tool": "triage_rule_engine",
+          "priority": "HIGH"
+        }
+      ]
+    },
+    "transaction": {
+      "agent": "Transaction Investigation Agent",
+      "summary": "Ledger analysis for $48,500.00 completed across 2 transactions.",
+      "evidence_refs": [
+        "TX_BORDER_001",
+        "TX_BORDER_002"
+      ],
+      "indicators": [
+        "Standard Transaction Volume"
+      ],
+      "confidence": 0.65,
+      "tool_calls": [
+        {
+          "tool": "detect_rapid_movement",
+          "result": {
+            "detected": false,
+            "rapid_events": []
+          }
+        },
+        {
+          "tool": "detect_structuring",
+          "result": {
+            "detected": false,
+            "structured_transaction_count": 0,
+            "structured_transactions": [],
+            "reporting_threshold_usd": 10000.0
+          }
+        }
+      ]
+    },
+    "network": {
+      "agent": "Network Investigation Agent",
+      "summary": "Network topology reveals staged multi-hop layering isolating primary beneficiaries.",
+      "evidence_refs": [
+        "ACC_MULE_BORDER_1",
+        "ACC_CORP_SINK",
+        "ACC_INTERMEDIARY"
+      ],
+      "indicators": [
+        "Multi-Tier Layering: Funds routed through intermediary buffer accounts"
+      ],
+      "confidence": 0.9,
+      "tool_calls": [
+        {
+          "tool": "find_cycles",
+          "result": {
+            "cycle_detected": false,
+            "cycles": []
+          }
+        },
+        {
+          "tool": "detect_fan_in_out",
+          "result": {
+            "fan_in_detected": false,
+            "fan_out_detected": false,
+            "fan_in_accounts": [],
+            "fan_out_accounts": []
+          }
+        },
+        {
+          "tool": "get_community",
+          "result": {
+            "density": 0.0,
+            "num_nodes": 0,
+            "num_edges": 0
+          }
+        }
+      ]
+    },
+    "compliance": {
+      "agent": "AML Compliance Agent",
+      "summary": "Compliance review matched 1 statutory typologies: BIPARTITE MULTI-TIER LAYERING. Identified 1 regulatory rule breaches. Recommended Policy: FILE_SAR_AND_ESCALATE.",
+      "evidence_refs": [
+        "RULE_BIPARTITE_01 (Layering Insulation)"
+      ],
+      "indicators": [
+        "Typology:BIPARTITE MULTI-TIER LAYERING"
+      ],
+      "confidence": 0.91,
+      "tool_calls": [
+        {
+          "tool": "rag_search",
+          "query": "AML typology red flags for BORDERLINE_SUSPICION structuring layering SAR filing criteria",
+          "hits": 3
+        }
+      ]
+    }
+  },
+  "shap_reasons": [
+    {
+      "feature": "sender_out_degree",
+      "importance": 7.0806
+    },
+    {
+      "feature": "receiver_in_degree",
+      "importance": 1.4898
+    },
+    {
+      "feature": "log_amount",
+      "importance": 0.1272
+    },
+    {
+      "feature": "sender_pagerank",
+      "importance": 0.0301
+    }
+  ],
+  "gnn_explanation": {
+    "gnn_layer": "GraphSAGE Message Passing",
+    "top_influential_edges": [],
+    "graph_amplification_factor": "1.35x increase over tabular baseline"
+  },
+  "llm_offline_mode": true
+}

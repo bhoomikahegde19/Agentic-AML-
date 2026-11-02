@@ -1,0 +1,30 @@
+[
+  {
+    "configuration": "XGBoost (Tabular Static Features Only)",
+    "pr_auc": 1.0,
+    "roc_auc": 1.0,
+    "temporal_features": "Disabled",
+    "graph_features": "Disabled"
+  },
+  {
+    "configuration": "XGBoost (Static + Past-Only Temporal & Behavioral)",
+    "pr_auc": 1.0,
+    "roc_auc": 1.0,
+    "temporal_features": "Enabled",
+    "graph_features": "Node Degrees / PageRank"
+  },
+  {
+    "configuration": "GNN (GraphSAGE Edge Classifier)",
+    "pr_auc": 0.2857,
+    "roc_auc": 0.9938,
+    "temporal_features": "Enabled",
+    "graph_features": "Message Passing Neighborhood"
+  },
+  {
+    "configuration": "Full Ensemble (XGBoost + GNN Combined)",
+    "pr_auc": 1.0,
+    "roc_auc": 1.0,
+    "temporal_features": "Enabled",
+    "graph_features": "Ensemble Fusion"
+  }
+]

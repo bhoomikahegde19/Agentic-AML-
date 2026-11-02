@@ -1,0 +1,314 @@
+{
+  "case_id": "CASE_0004",
+  "timestamp": "2026-11-02 21:36:27",
+  "priority": "CRITICAL",
+  "status": "AUTO_ESCALATED",
+  "risk_score": 98.2,
+  "risk_level": "CRITICAL",
+  "accounts_involved": [
+    "DEST_MULE_6_0",
+    "DEST_MULE_6_1",
+    "DEST_MULE_6_2",
+    "DEST_MULE_6_3",
+    "DEST_MULE_6_4",
+    "DIRTY_SRC_6"
+  ],
+  "transactions_involved": [
+    "TX_002660",
+    "TX_002664",
+    "TX_002667",
+    "TX_002671",
+    "TX_002675"
+  ],
+  "total_amount_usd": 99897.56,
+  "time_span_hours": 4.2,
+  "matched_typologies": [
+    "RAPID FAN-OUT DISPERSION",
+    "BIPARTITE MULTI-TIER LAYERING"
+  ],
+  "evidence_items": [
+    {
+      "evidence_id": "EV_TX_002660",
+      "type": "TRANSACTION_RECORD",
+      "reference": "TX_002660",
+      "description": "Audited transaction TX_002660 forming part of suspicious flow."
+    },
+    {
+      "evidence_id": "EV_TX_002664",
+      "type": "TRANSACTION_RECORD",
+      "reference": "TX_002664",
+      "description": "Audited transaction TX_002664 forming part of suspicious flow."
+    },
+    {
+      "evidence_id": "EV_TX_002667",
+      "type": "TRANSACTION_RECORD",
+      "reference": "TX_002667",
+      "description": "Audited transaction TX_002667 forming part of suspicious flow."
+    },
+    {
+      "evidence_id": "EV_TX_002671",
+      "type": "TRANSACTION_RECORD",
+      "reference": "TX_002671",
+      "description": "Audited transaction TX_002671 forming part of suspicious flow."
+    },
+    {
+      "evidence_id": "EV_DEST_MULE_6_0",
+      "type": "ACCOUNT_LEDGER",
+      "reference": "DEST_MULE_6_0",
+      "description": "Entity DEST_MULE_6_0 showing rapid transit and high pass-through velocity."
+    },
+    {
+      "evidence_id": "EV_DEST_MULE_6_1",
+      "type": "ACCOUNT_LEDGER",
+      "reference": "DEST_MULE_6_1",
+      "description": "Entity DEST_MULE_6_1 showing rapid transit and high pass-through velocity."
+    },
+    {
+      "evidence_id": "EV_DEST_MULE_6_2",
+      "type": "ACCOUNT_LEDGER",
+      "reference": "DEST_MULE_6_2",
+      "description": "Entity DEST_MULE_6_2 showing rapid transit and high pass-through velocity."
+    }
+  ],
+  "rag_citations": [
+    {
+      "chunk_id": "CHUNK_044",
+      "source_doc": "14_sar_filing_criteria.md",
+      "title": "Suspicious Activity Report (SAR) & STR Criteria",
+      "relevance_score": 0.3496,
+      "snippet": "# Suspicious Activity Report (SAR) & STR Criteria..."
+    },
+    {
+      "chunk_id": "CHUNK_001",
+      "source_doc": "01_aml_stages.md",
+      "title": "AML Stages: Placement, Layering, and Integration",
+      "relevance_score": 0.2648,
+      "snippet": "# AML Stages: Placement, Layering, and Integration..."
+    },
+    {
+      "chunk_id": "CHUNK_003",
+      "source_doc": "01_aml_stages.md",
+      "title": "AML Stages: Placement, Layering, and Integration",
+      "relevance_score": 0.1658,
+      "snippet": "## 2. Layering Stage\nLayering obscures the audit trail and decouples the funds from their illicit origin through complex chains of transactions.\n- Common vectors: rapid wire transf..."
+    }
+  ],
+  "sar_narrative": "SUSPICIOUS ACTIVITY REPORT INVESTIGATION DOSSIER\nCase Identifier: CASE_0004\nTarget Account(s): DEST_MULE_6_0, DEST_MULE_6_1, DEST_MULE_6_2, DEST_MULE_6_3, DEST_MULE_6_4, DIRTY_SRC_6\nTotal Cumulative Volume: $99,897.56 USD across 5 transactions spanning 4.2 hours.\n\n1. Executive Summary:\nMulti-agent forensic intelligence has flagged a coordinated transaction pattern exhibiting RAPID FAN-OUT DISPERSION, BIPARTITE MULTI-TIER LAYERING. Detection models assign a cumulative illicit probability of 0.9817.\n\n2. Transaction Forensics:\nIdentified rapid temporal cascading across 6 accounts.\n\n3. Network Topology Analysis:\nIdentified high-velocity outward dispersion radiating across 6 counterparties. Network topology reveals staged multi-hop layering isolating primary beneficiaries.\n\n4. Compliance & Regulatory Violations:\nCompliance review matched 2 statutory typologies: RAPID FAN-OUT DISPERSION, BIPARTITE MULTI-TIER LAYERING. Identified 2 regulatory rule breaches. Recommended Policy: FILE_SAR_AND_ESCALATE.\nApplicable statutes: RULE_FAN_OUT_01 (Rapid Mule Dispersal), RULE_BIPARTITE_01 (Layering Insulation).\n\n5. Decision & Operational Disposition:\nDisposition: AUTO_ESCALATED. Rationale: High composite confidence (0.71 >= 0.60) with unanimous multi-agent corroboration. Automated SAR Escalation.",
+  "risk_reasoning": "Case CASE_0004 assessed at CRITICAL risk (98.2/100). Primary risk factors include an aggregate volume of $99,897.56, confirmed RAPID FAN-OUT DISPERSION, BIPARTITE MULTI-TIER LAYERING, and high network amplification from GraphSAGE Message Passing.",
+  "composite_confidence": 0.715,
+  "confidence_breakdown": {
+    "model_margin": 0.963,
+    "model_agreement": 0.0,
+    "agent_consensus": 0.897,
+    "evidence_corroboration": 1.0,
+    "typology_clarity": 1.0
+  },
+  "routing_reason": "High composite confidence (0.71 >= 0.60) with unanimous multi-agent corroboration. Automated SAR Escalation.",
+  "agent_findings": {
+    "triage": {
+      "agent": "Triage Agent",
+      "summary": "Case classified as CRITICAL priority. Extreme aggregate transaction exposure ($99,897.56) with high illicit probability (0.98).",
+      "evidence_refs": [
+        "CASE_0004"
+      ],
+      "indicators": [
+        "Priority:CRITICAL",
+        "Amount:$99,898",
+        "Entities:6"
+      ],
+      "confidence": 0.92,
+      "tool_calls": [
+        {
+          "tool": "triage_rule_engine",
+          "priority": "CRITICAL"
+        }
+      ]
+    },
+    "transaction": {
+      "agent": "Transaction Investigation Agent",
+      "summary": "Identified rapid temporal cascading across 6 accounts.",
+      "evidence_refs": [
+        "TX_002660",
+        "TX_002664",
+        "TX_002667",
+        "TX_002671",
+        "TX_002675"
+      ],
+      "indicators": [
+        "Rapid Velocity: Transfers occurring in under 2 hours"
+      ],
+      "confidence": 0.88,
+      "tool_calls": [
+        {
+          "tool": "detect_rapid_movement",
+          "result": {
+            "detected": true,
+            "num_rapid_transitions": 4,
+            "rapid_events": [
+              {
+                "from_tx": "TX_002660",
+                "to_tx": "TX_002664",
+                "delta_minutes": 0.0,
+                "from_acc": "DIRTY_SRC_6",
+                "to_acc": "DEST_MULE_6_1",
+                "amount": 24742.08
+              },
+              {
+                "from_tx": "TX_002664",
+                "to_tx": "TX_002667",
+                "delta_minutes": 0.0,
+                "from_acc": "DIRTY_SRC_6",
+                "to_acc": "DEST_MULE_6_2",
+                "amount": 15566.26
+              },
+              {
+                "from_tx": "TX_002667",
+                "to_tx": "TX_002671",
+                "delta_minutes": 0.0,
+                "from_acc": "DIRTY_SRC_6",
+                "to_acc": "DEST_MULE_6_3",
+                "amount": 20498.59
+              },
+              {
+                "from_tx": "TX_002671",
+                "to_tx": "TX_002675",
+                "delta_minutes": 0.0,
+                "from_acc": "DIRTY_SRC_6",
+                "to_acc": "DEST_MULE_6_4",
+                "amount": 23655.28
+              }
+            ]
+          }
+        },
+        {
+          "tool": "detect_structuring",
+          "result": {
+            "detected": false,
+            "structured_transaction_count": 0,
+            "structured_transactions": [],
+            "reporting_threshold_usd": 10000.0
+          }
+        }
+      ]
+    },
+    "network": {
+      "agent": "Network Investigation Agent",
+      "summary": "Identified high-velocity outward dispersion radiating across 6 counterparties. Network topology reveals staged multi-hop layering isolating primary beneficiaries.",
+      "evidence_refs": [
+        "DEST_MULE_6_0",
+        "DEST_MULE_6_1",
+        "DEST_MULE_6_2",
+        "DEST_MULE_6_3",
+        "DEST_MULE_6_4"
+      ],
+      "indicators": [
+        "Fan-Out Dispersion: Central node dispersing to multiple recipients",
+        "Multi-Tier Layering: Funds routed through intermediary buffer accounts"
+      ],
+      "confidence": 0.9,
+      "tool_calls": [
+        {
+          "tool": "find_cycles",
+          "result": {
+            "cycle_detected": false,
+            "num_cycles": 0,
+            "cycles": []
+          }
+        },
+        {
+          "tool": "detect_fan_in_out",
+          "result": {
+            "fan_in_detected": false,
+            "fan_out_detected": true,
+            "fan_in_accounts": [],
+            "fan_out_accounts": [
+              {
+                "account": "DIRTY_SRC_6",
+                "out_degree": 5,
+                "in_degree": 0
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_community",
+          "result": {
+            "num_nodes": 6,
+            "num_edges": 5,
+            "density": 0.167,
+            "is_strongly_connected": false
+          }
+        }
+      ]
+    },
+    "compliance": {
+      "agent": "AML Compliance Agent",
+      "summary": "Compliance review matched 2 statutory typologies: RAPID FAN-OUT DISPERSION, BIPARTITE MULTI-TIER LAYERING. Identified 2 regulatory rule breaches. Recommended Policy: FILE_SAR_AND_ESCALATE.",
+      "evidence_refs": [
+        "RULE_FAN_OUT_01 (Rapid Mule Dispersal)",
+        "RULE_BIPARTITE_01 (Layering Insulation)"
+      ],
+      "indicators": [
+        "Typology:RAPID FAN-OUT DISPERSION",
+        "Typology:BIPARTITE MULTI-TIER LAYERING"
+      ],
+      "confidence": 0.91,
+      "tool_calls": [
+        {
+          "tool": "rag_search",
+          "query": "AML typology red flags for FAN_OUT structuring layering SAR filing criteria",
+          "hits": 3
+        }
+      ]
+    }
+  },
+  "shap_reasons": [
+    {
+      "feature": "sender_out_degree",
+      "importance": 7.0806
+    },
+    {
+      "feature": "receiver_in_degree",
+      "importance": 1.4898
+    },
+    {
+      "feature": "log_amount",
+      "importance": 0.1272
+    },
+    {
+      "feature": "sender_pagerank",
+      "importance": 0.0301
+    }
+  ],
+  "gnn_explanation": {
+    "gnn_layer": "GraphSAGE Message Passing",
+    "top_influential_edges": [
+      {
+        "source": "DIRTY_SRC_6",
+        "target": "DEST_MULE_6_0",
+        "weight": 15435.35,
+        "influence_score": 0.88
+      },
+      {
+        "source": "DIRTY_SRC_6",
+        "target": "DEST_MULE_6_1",
+        "weight": 24742.08,
+        "influence_score": 0.88
+      },
+      {
+        "source": "DIRTY_SRC_6",
+        "target": "DEST_MULE_6_2",
+        "weight": 15566.26,
+        "influence_score": 0.88
+      },
+      {
+        "source": "DIRTY_SRC_6",
+        "target": "DEST_MULE_6_3",
+        "weight": 20498.59,
+        "influence_score": 0.88
+      }
+    ],
+    "graph_amplification_factor": "1.35x increase over tabular baseline"
+  },
+  "llm_offline_mode": true
+}

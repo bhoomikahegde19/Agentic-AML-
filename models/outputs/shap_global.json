@@ -1,0 +1,90 @@
+[
+  {
+    "feature": "sender_out_degree",
+    "importance": 7.0806
+  },
+  {
+    "feature": "receiver_in_degree",
+    "importance": 1.4898
+  },
+  {
+    "feature": "log_amount",
+    "importance": 0.1272
+  },
+  {
+    "feature": "sender_pagerank",
+    "importance": 0.0301
+  },
+  {
+    "feature": "receiver_pagerank",
+    "importance": 0.03
+  },
+  {
+    "feature": "amount_paid",
+    "importance": 0.0
+  },
+  {
+    "feature": "day_of_week",
+    "importance": 0.0
+  },
+  {
+    "feature": "hour",
+    "importance": 0.0
+  },
+  {
+    "feature": "same_bank",
+    "importance": 0.0
+  },
+  {
+    "feature": "currency_mismatch",
+    "importance": 0.0
+  },
+  {
+    "feature": "is_weekend",
+    "importance": 0.0
+  },
+  {
+    "feature": "payment_format_code",
+    "importance": 0.0
+  },
+  {
+    "feature": "sender_tx_count_so_far",
+    "importance": 0.0
+  },
+  {
+    "feature": "receiver_tx_count_so_far",
+    "importance": 0.0
+  },
+  {
+    "feature": "velocity_amt_1h",
+    "importance": 0.0
+  },
+  {
+    "feature": "velocity_tx_1h",
+    "importance": 0.0
+  },
+  {
+    "feature": "amount_zscore_vs_history",
+    "importance": 0.0
+  },
+  {
+    "feature": "time_since_sender_prev_tx",
+    "importance": 0.0
+  },
+  {
+    "feature": "unique_counterparties_so_far",
+    "importance": 0.0
+  },
+  {
+    "feature": "passthrough_ratio_24h",
+    "importance": 0.0
+  },
+  {
+    "feature": "velocity_amt_24h",
+    "importance": 0.0
+  },
+  {
+    "feature": "velocity_tx_24h",
+    "importance": 0.0
+  }
+]

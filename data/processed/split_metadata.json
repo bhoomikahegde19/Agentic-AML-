@@ -1,0 +1,16 @@
+{
+  "total_records": 12105,
+  "train_records": 7263,
+  "val_records": 2421,
+  "test_records": 2421,
+  "train_illicit": 69,
+  "val_illicit": 24,
+  "test_illicit": 12,
+  "train_max_timestamp": "2025/01/18 19:38",
+  "val_min_timestamp": "2025/01/18 19:43",
+  "val_max_timestamp": "2025/01/24 15:55",
+  "test_min_timestamp": "2025/01/24 15:57",
+  "test_max_timestamp": "2025/01/30 14:46",
+  "num_graph_nodes": 415,
+  "num_graph_edges": 11363
+}

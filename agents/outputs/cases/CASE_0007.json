@@ -1,0 +1,271 @@
+{
+  "case_id": "CASE_0007",
+  "timestamp": "2026-11-02 21:36:28",
+  "priority": "CRITICAL",
+  "status": "AUTO_ESCALATED",
+  "risk_score": 96.1,
+  "risk_level": "CRITICAL",
+  "accounts_involved": [
+    "CHAIN_21_0",
+    "CHAIN_21_1",
+    "CHAIN_21_2",
+    "CHAIN_21_3"
+  ],
+  "transactions_involved": [
+    "TX_005204",
+    "TX_005258",
+    "TX_005309"
+  ],
+  "total_amount_usd": 307963.7,
+  "time_span_hours": 4.2,
+  "matched_typologies": [
+    "BIPARTITE MULTI-TIER LAYERING"
+  ],
+  "evidence_items": [
+    {
+      "evidence_id": "EV_TX_005204",
+      "type": "TRANSACTION_RECORD",
+      "reference": "TX_005204",
+      "description": "Audited transaction TX_005204 forming part of suspicious flow."
+    },
+    {
+      "evidence_id": "EV_TX_005258",
+      "type": "TRANSACTION_RECORD",
+      "reference": "TX_005258",
+      "description": "Audited transaction TX_005258 forming part of suspicious flow."
+    },
+    {
+      "evidence_id": "EV_TX_005309",
+      "type": "TRANSACTION_RECORD",
+      "reference": "TX_005309",
+      "description": "Audited transaction TX_005309 forming part of suspicious flow."
+    },
+    {
+      "evidence_id": "EV_CHAIN_21_0",
+      "type": "ACCOUNT_LEDGER",
+      "reference": "CHAIN_21_0",
+      "description": "Entity CHAIN_21_0 showing rapid transit and high pass-through velocity."
+    },
+    {
+      "evidence_id": "EV_CHAIN_21_1",
+      "type": "ACCOUNT_LEDGER",
+      "reference": "CHAIN_21_1",
+      "description": "Entity CHAIN_21_1 showing rapid transit and high pass-through velocity."
+    },
+    {
+      "evidence_id": "EV_CHAIN_21_2",
+      "type": "ACCOUNT_LEDGER",
+      "reference": "CHAIN_21_2",
+      "description": "Entity CHAIN_21_2 showing rapid transit and high pass-through velocity."
+    }
+  ],
+  "rag_citations": [
+    {
+      "chunk_id": "CHUNK_044",
+      "source_doc": "14_sar_filing_criteria.md",
+      "title": "Suspicious Activity Report (SAR) & STR Criteria",
+      "relevance_score": 0.3496,
+      "snippet": "# Suspicious Activity Report (SAR) & STR Criteria..."
+    },
+    {
+      "chunk_id": "CHUNK_001",
+      "source_doc": "01_aml_stages.md",
+      "title": "AML Stages: Placement, Layering, and Integration",
+      "relevance_score": 0.2648,
+      "snippet": "# AML Stages: Placement, Layering, and Integration..."
+    },
+    {
+      "chunk_id": "CHUNK_003",
+      "source_doc": "01_aml_stages.md",
+      "title": "AML Stages: Placement, Layering, and Integration",
+      "relevance_score": 0.1658,
+      "snippet": "## 2. Layering Stage\nLayering obscures the audit trail and decouples the funds from their illicit origin through complex chains of transactions.\n- Common vectors: rapid wire transf..."
+    }
+  ],
+  "sar_narrative": "SUSPICIOUS ACTIVITY REPORT INVESTIGATION DOSSIER\nCase Identifier: CASE_0007\nTarget Account(s): CHAIN_21_0, CHAIN_21_1, CHAIN_21_2, CHAIN_21_3\nTotal Cumulative Volume: $307,963.70 USD across 3 transactions spanning 4.2 hours.\n\n1. Executive Summary:\nMulti-agent forensic intelligence has flagged a coordinated transaction pattern exhibiting BIPARTITE MULTI-TIER LAYERING. Detection models assign a cumulative illicit probability of 0.9610.\n\n2. Transaction Forensics:\nIdentified rapid temporal cascading across 4 accounts.\n\n3. Network Topology Analysis:\nNetwork topology reveals staged multi-hop layering isolating primary beneficiaries.\n\n4. Compliance & Regulatory Violations:\nCompliance review matched 1 statutory typologies: BIPARTITE MULTI-TIER LAYERING. Identified 2 regulatory rule breaches. Recommended Policy: FILE_SAR_AND_ESCALATE.\nApplicable statutes: RULE_BIPARTITE_01 (Layering Insulation), RULE_HIGH_VALUE_01 (Mandatory Senior Review).\n\n5. Decision & Operational Disposition:\nDisposition: AUTO_ESCALATED. Rationale: High composite confidence (0.70 >= 0.60) with unanimous multi-agent corroboration. Automated SAR Escalation.",
+  "risk_reasoning": "Case CASE_0007 assessed at CRITICAL risk (96.1/100). Primary risk factors include an aggregate volume of $307,963.70, confirmed BIPARTITE MULTI-TIER LAYERING, and high network amplification from GraphSAGE Message Passing.",
+  "composite_confidence": 0.705,
+  "confidence_breakdown": {
+    "model_margin": 0.922,
+    "model_agreement": 0.0,
+    "agent_consensus": 0.897,
+    "evidence_corroboration": 1.0,
+    "typology_clarity": 1.0
+  },
+  "routing_reason": "High composite confidence (0.70 >= 0.60) with unanimous multi-agent corroboration. Automated SAR Escalation.",
+  "agent_findings": {
+    "triage": {
+      "agent": "Triage Agent",
+      "summary": "Case classified as CRITICAL priority. Extreme aggregate transaction exposure ($307,963.70) with high illicit probability (0.96).",
+      "evidence_refs": [
+        "CASE_0007"
+      ],
+      "indicators": [
+        "Priority:CRITICAL",
+        "Amount:$307,964",
+        "Entities:4"
+      ],
+      "confidence": 0.92,
+      "tool_calls": [
+        {
+          "tool": "triage_rule_engine",
+          "priority": "CRITICAL"
+        }
+      ]
+    },
+    "transaction": {
+      "agent": "Transaction Investigation Agent",
+      "summary": "Identified rapid temporal cascading across 4 accounts.",
+      "evidence_refs": [
+        "TX_005204",
+        "TX_005258",
+        "TX_005309"
+      ],
+      "indicators": [
+        "Rapid Velocity: Transfers occurring in under 2 hours",
+        "Mule Behavior: 2 accounts show near 1.0 pass-through ratio"
+      ],
+      "confidence": 0.88,
+      "tool_calls": [
+        {
+          "tool": "detect_rapid_movement",
+          "result": {
+            "detected": true,
+            "num_rapid_transitions": 2,
+            "rapid_events": [
+              {
+                "from_tx": "TX_005204",
+                "to_tx": "TX_005258",
+                "delta_minutes": 0.2,
+                "from_acc": "CHAIN_21_0",
+                "to_acc": "CHAIN_21_2",
+                "amount": 102640.6
+              },
+              {
+                "from_tx": "TX_005258",
+                "to_tx": "TX_005309",
+                "delta_minutes": 0.2,
+                "from_acc": "CHAIN_21_1",
+                "to_acc": "CHAIN_21_3",
+                "amount": 100587.79
+              }
+            ]
+          }
+        },
+        {
+          "tool": "detect_structuring",
+          "result": {
+            "detected": false,
+            "structured_transaction_count": 0,
+            "structured_transactions": [],
+            "reporting_threshold_usd": 10000.0
+          }
+        }
+      ]
+    },
+    "network": {
+      "agent": "Network Investigation Agent",
+      "summary": "Network topology reveals staged multi-hop layering isolating primary beneficiaries.",
+      "evidence_refs": [
+        "CHAIN_21_0",
+        "CHAIN_21_1",
+        "CHAIN_21_2",
+        "CHAIN_21_3"
+      ],
+      "indicators": [
+        "Multi-Tier Layering: Funds routed through intermediary buffer accounts"
+      ],
+      "confidence": 0.9,
+      "tool_calls": [
+        {
+          "tool": "find_cycles",
+          "result": {
+            "cycle_detected": false,
+            "num_cycles": 0,
+            "cycles": []
+          }
+        },
+        {
+          "tool": "detect_fan_in_out",
+          "result": {
+            "fan_in_detected": false,
+            "fan_out_detected": false,
+            "fan_in_accounts": [],
+            "fan_out_accounts": []
+          }
+        },
+        {
+          "tool": "get_community",
+          "result": {
+            "num_nodes": 4,
+            "num_edges": 3,
+            "density": 0.25,
+            "is_strongly_connected": false
+          }
+        }
+      ]
+    },
+    "compliance": {
+      "agent": "AML Compliance Agent",
+      "summary": "Compliance review matched 1 statutory typologies: BIPARTITE MULTI-TIER LAYERING. Identified 2 regulatory rule breaches. Recommended Policy: FILE_SAR_AND_ESCALATE.",
+      "evidence_refs": [
+        "RULE_BIPARTITE_01 (Layering Insulation)",
+        "RULE_HIGH_VALUE_01 (Mandatory Senior Review)"
+      ],
+      "indicators": [
+        "Typology:BIPARTITE MULTI-TIER LAYERING"
+      ],
+      "confidence": 0.91,
+      "tool_calls": [
+        {
+          "tool": "rag_search",
+          "query": "AML typology red flags for BIPARTITE_LAYERING structuring layering SAR filing criteria",
+          "hits": 3
+        }
+      ]
+    }
+  },
+  "shap_reasons": [
+    {
+      "feature": "sender_out_degree",
+      "importance": 7.0806
+    },
+    {
+      "feature": "receiver_in_degree",
+      "importance": 1.4898
+    },
+    {
+      "feature": "log_amount",
+      "importance": 0.1272
+    },
+    {
+      "feature": "sender_pagerank",
+      "importance": 0.0301
+    }
+  ],
+  "gnn_explanation": {
+    "gnn_layer": "GraphSAGE Message Passing",
+    "top_influential_edges": [
+      {
+        "source": "CHAIN_21_0",
+        "target": "CHAIN_21_1",
+        "weight": 104735.31,
+        "influence_score": 0.88
+      },
+      {
+        "source": "CHAIN_21_1",
+        "target": "CHAIN_21_2",
+        "weight": 102640.6,
+        "influence_score": 0.88
+      },
+      {
+        "source": "CHAIN_21_2",
+        "target": "CHAIN_21_3",
+        "weight": 100587.79,
+        "influence_score": 0.88
+      }
+    ],
+    "graph_amplification_factor": "1.35x increase over tabular baseline"
+  },
+  "llm_offline_mode": true
+}

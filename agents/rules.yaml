@@ -1,0 +1,68 @@
+# Deterministic AML Rules and Typology Thresholds
+rules:
+  - id: RULE_STRUCT_01
+    name: "Cash/Wire Structuring Detection"
+    typology: "STRUCTURING"
+    condition: "any_tx_near_threshold and count >= 3"
+    threshold_range_usd: [8500, 9999]
+    min_transactions: 3
+    window_hours: 48
+    severity: "HIGH"
+    description: "Multiple transactions structured just below the $10,000 regulatory reporting threshold."
+    regulatory_reference: "31 CFR 1010.311 (BSA) / PMLA Section 12"
+
+  - id: RULE_FAN_OUT_01
+    name: "Rapid Fan-Out Dispersion"
+    typology: "FAN_OUT"
+    condition: "out_degree >= 3 and velocity_hours <= 12 and passthrough_ratio >= 0.8"
+    min_out_degree: 3
+    window_hours: 12
+    severity: "HIGH"
+    description: "Rapid dispersion of funds from a central entity to 3+ downstream counterparties in under 12 hours."
+    regulatory_reference: "FATF Red Flag Indicator 4.2"
+
+  - id: RULE_FAN_IN_01
+    name: "Rapid Fan-In Aggregation"
+    typology: "FAN_IN"
+    condition: "in_degree >= 3 and window_hours <= 24"
+    min_in_degree: 3
+    window_hours: 24
+    severity: "MEDIUM"
+    description: "Sudden aggregation of funds from multiple disparate origin accounts into a collector account."
+    regulatory_reference: "FATF Red Flag Indicator 4.1"
+
+  - id: RULE_CYCLE_01
+    name: "Circular Fund Flow / Round-Tripping"
+    typology: "CYCLE"
+    condition: "directed_cycle_detected == True"
+    min_cycle_length: 3
+    max_cycle_length: 6
+    severity: "CRITICAL"
+    description: "Capital traverses a directed closed loop returning to original originator entity."
+    regulatory_reference: "PMLA Section 3 / FATF Trade & Investment Round-Tripping"
+
+  - id: RULE_SCATTER_GATHER_01
+    name: "Scatter-Gather Bipartite Funnel"
+    typology: "SCATTER_GATHER"
+    condition: "fan_out_followed_by_fan_in and intermediary_holding_hours <= 24"
+    severity: "CRITICAL"
+    description: "Funds scattered across intermediary mule conduits and reconsolidated into target sink."
+    regulatory_reference: "FinCEN Advisory FIN-2019-A003"
+
+  - id: RULE_BIPARTITE_01
+    name: "Bipartite Multi-Tier Layering"
+    typology: "BIPARTITE_LAYERING"
+    condition: "chain_length >= 3 and passthrough_ratio >= 0.9"
+    min_chain_hops: 3
+    severity: "HIGH"
+    description: "Sequential relaying through intermediate shell accounts with near-zero retained balance."
+    regulatory_reference: "FATF Recommendation 10"
+
+  - id: RULE_HIGH_VALUE_01
+    name: "Mandatory Senior Compliance Review"
+    typology: "MANDATORY_REVIEW"
+    condition: "total_amount >= 100000"
+    amount_threshold_usd: 100000
+    severity: "CRITICAL"
+    description: "Aggregate transaction exposure exceeds $100,000 threshold requiring senior compliance signoff."
+    regulatory_reference: "RBI Master Direction / FinCEN SAR Filing Criteria"

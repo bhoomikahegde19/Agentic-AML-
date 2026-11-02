@@ -1,0 +1,55 @@
+{
+  "xgboost": {
+    "threshold": 0.85,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
+    "mcc": 1.0,
+    "precision_at_50": 0.24,
+    "confusion_matrix": {
+      "tn": 2409,
+      "fp": 0,
+      "fn": 0,
+      "tp": 12
+    }
+  },
+  "gnn": {
+    "threshold": 0.85,
+    "precision": 0.2069,
+    "recall": 1.0,
+    "f1": 0.3429,
+    "roc_auc": 0.9938,
+    "pr_auc": 0.2857,
+    "mcc": 0.4505,
+    "precision_at_50": 0.24,
+    "confusion_matrix": {
+      "tn": 2363,
+      "fp": 46,
+      "fn": 0,
+      "tp": 12
+    }
+  },
+  "ensemble": {
+    "threshold": 0.85,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
+    "mcc": 1.0,
+    "precision_at_50": 0.24,
+    "confusion_matrix": {
+      "tn": 2409,
+      "fp": 0,
+      "fn": 0,
+      "tp": 12
+    }
+  },
+  "optimal_thresholds": {
+    "xgboost": 0.85,
+    "gnn": 0.85,
+    "ensemble": 0.85
+  }
+}

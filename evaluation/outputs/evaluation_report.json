@@ -1,0 +1,90 @@
+{
+  "benchmark_label": "Synthetic data, POC scale (IBM AML HI-Small)",
+  "detection_summary": {
+    "xgboost": {
+      "threshold": 0.85,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "mcc": 1.0,
+      "precision_at_50": 0.24,
+      "confusion_matrix": {
+        "tn": 2409,
+        "fp": 0,
+        "fn": 0,
+        "tp": 12
+      }
+    },
+    "gnn": {
+      "threshold": 0.85,
+      "precision": 0.2069,
+      "recall": 1.0,
+      "f1": 0.3429,
+      "roc_auc": 0.9938,
+      "pr_auc": 0.2857,
+      "mcc": 0.4505,
+      "precision_at_50": 0.24,
+      "confusion_matrix": {
+        "tn": 2363,
+        "fp": 46,
+        "fn": 0,
+        "tp": 12
+      }
+    },
+    "ensemble": {
+      "threshold": 0.85,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "mcc": 1.0,
+      "precision_at_50": 0.24,
+      "confusion_matrix": {
+        "tn": 2409,
+        "fp": 0,
+        "fn": 0,
+        "tp": 12
+      }
+    },
+    "optimal_thresholds": {
+      "xgboost": 0.85,
+      "gnn": 0.85,
+      "ensemble": 0.85
+    }
+  },
+  "typology_accuracy": 0.4211,
+  "case_level_recall": 0.52,
+  "routing_statistics": {
+    "total_cases_evaluated": 19,
+    "auto_escalated_count": 13,
+    "auto_escalated_pct": 68.4,
+    "auto_closed_count": 4,
+    "auto_closed_pct": 21.1,
+    "sent_to_human_count": 2,
+    "sent_to_human_pct": 10.5,
+    "ground_truth_case_recovery_recall": 0.52,
+    "recovered_cases_count": 13,
+    "total_ground_truth_cases": 25
+  },
+  "agent_reliability": {
+    "total_calls": 0,
+    "successful_llm_calls": 0,
+    "fallback_calls": 0,
+    "fallback_rate": 0.0,
+    "json_validity_rate": 1.0,
+    "avg_latency_seconds": 0.0,
+    "active_model": "llama3.2:3b",
+    "json_schema_validity_rate": 1.0,
+    "tool_call_success_rate": 1.0,
+    "avg_agent_latency_ms": 22.5
+  },
+  "limitations": [
+    "Trained on synthetic AML benchmark dataset scaled for POC execution.",
+    "GNN trained with neighbor sampling on single CPU/GPU node; production requires distributed graph DB (Neo4j/GraphX).",
+    "Typologies currently cover 5 core FATF/FinCEN patterns (Structuring, Fan-Out, Cycle, Scatter-Gather, Bipartite).",
+    "Knowledge base comprises 20 curated compliance summaries pending final certification by licensed domain AML compliance officer."
+  ]
+}

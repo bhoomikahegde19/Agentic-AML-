@@ -1,0 +1,12 @@
+{
+  "total_cases_evaluated": 19,
+  "auto_escalated_count": 13,
+  "auto_escalated_pct": 68.4,
+  "auto_closed_count": 4,
+  "auto_closed_pct": 21.1,
+  "sent_to_human_count": 2,
+  "sent_to_human_pct": 10.5,
+  "ground_truth_case_recovery_recall": 0.52,
+  "recovered_cases_count": 13,
+  "total_ground_truth_cases": 25
+}

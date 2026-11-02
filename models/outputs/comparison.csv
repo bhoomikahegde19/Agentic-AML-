@@ -1,0 +1,4 @@
+Model,threshold,precision,recall,f1,roc_auc,pr_auc,mcc,precision_at_50,confusion_matrix
+XGBoost (Tabular),0.85,1.0,1.0,1.0,1.0,1.0,1.0,0.24,"{'tn': 2409, 'fp': 0, 'fn': 0, 'tp': 12}"
+GNN (GraphSAGE),0.85,0.2069,1.0,0.3429,0.9938,0.2857,0.4505,0.24,"{'tn': 2363, 'fp': 46, 'fn': 0, 'tp': 12}"
+Ensemble (XGBoost + GNN),0.85,1.0,1.0,1.0,1.0,1.0,1.0,0.24,"{'tn': 2409, 'fp': 0, 'fn': 0, 'tp': 12}"

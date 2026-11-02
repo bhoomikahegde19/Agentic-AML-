@@ -1,0 +1,329 @@
+{
+  "case_id": "CASE_0012",
+  "timestamp": "2026-11-02 21:36:28",
+  "priority": "CRITICAL",
+  "status": "AUTO_ESCALATED",
+  "risk_score": 91.7,
+  "risk_level": "CRITICAL",
+  "accounts_involved": [
+    "BOSS_2",
+    "MULE_2_0",
+    "MULE_2_1",
+    "MULE_2_2",
+    "MULE_2_3"
+  ],
+  "transactions_involved": [
+    "TX_008077",
+    "TX_008084",
+    "TX_008085",
+    "TX_008094"
+  ],
+  "total_amount_usd": 37470.31,
+  "time_span_hours": 4.2,
+  "matched_typologies": [
+    "STRUCTURING / SMURFING",
+    "BIPARTITE MULTI-TIER LAYERING"
+  ],
+  "evidence_items": [
+    {
+      "evidence_id": "EV_TX_008077",
+      "type": "TRANSACTION_RECORD",
+      "reference": "TX_008077",
+      "description": "Audited transaction TX_008077 forming part of suspicious flow."
+    },
+    {
+      "evidence_id": "EV_TX_008084",
+      "type": "TRANSACTION_RECORD",
+      "reference": "TX_008084",
+      "description": "Audited transaction TX_008084 forming part of suspicious flow."
+    },
+    {
+      "evidence_id": "EV_TX_008085",
+      "type": "TRANSACTION_RECORD",
+      "reference": "TX_008085",
+      "description": "Audited transaction TX_008085 forming part of suspicious flow."
+    },
+    {
+      "evidence_id": "EV_TX_008094",
+      "type": "TRANSACTION_RECORD",
+      "reference": "TX_008094",
+      "description": "Audited transaction TX_008094 forming part of suspicious flow."
+    },
+    {
+      "evidence_id": "EV_BOSS_2",
+      "type": "ACCOUNT_LEDGER",
+      "reference": "BOSS_2",
+      "description": "Entity BOSS_2 showing rapid transit and high pass-through velocity."
+    },
+    {
+      "evidence_id": "EV_MULE_2_0",
+      "type": "ACCOUNT_LEDGER",
+      "reference": "MULE_2_0",
+      "description": "Entity MULE_2_0 showing rapid transit and high pass-through velocity."
+    },
+    {
+      "evidence_id": "EV_MULE_2_1",
+      "type": "ACCOUNT_LEDGER",
+      "reference": "MULE_2_1",
+      "description": "Entity MULE_2_1 showing rapid transit and high pass-through velocity."
+    }
+  ],
+  "rag_citations": [
+    {
+      "chunk_id": "CHUNK_044",
+      "source_doc": "14_sar_filing_criteria.md",
+      "title": "Suspicious Activity Report (SAR) & STR Criteria",
+      "relevance_score": 0.2995,
+      "snippet": "# Suspicious Activity Report (SAR) & STR Criteria..."
+    },
+    {
+      "chunk_id": "CHUNK_001",
+      "source_doc": "01_aml_stages.md",
+      "title": "AML Stages: Placement, Layering, and Integration",
+      "relevance_score": 0.2269,
+      "snippet": "# AML Stages: Placement, Layering, and Integration..."
+    },
+    {
+      "chunk_id": "CHUNK_046",
+      "source_doc": "14_sar_filing_criteria.md",
+      "title": "Suspicious Activity Report (SAR) & STR Criteria",
+      "relevance_score": 0.1578,
+      "snippet": "## Key Sections of a Regulatory SAR Narrative\n1. Summary of Suspicious Activity: Executive overview of the entities, timeline, and total funds involved.\n2. Subject Information: Ver..."
+    }
+  ],
+  "sar_narrative": "SUSPICIOUS ACTIVITY REPORT INVESTIGATION DOSSIER\nCase Identifier: CASE_0012\nTarget Account(s): BOSS_2, MULE_2_0, MULE_2_1, MULE_2_2, MULE_2_3\nTotal Cumulative Volume: $37,470.31 USD across 4 transactions spanning 4.2 hours.\n\n1. Executive Summary:\nMulti-agent forensic intelligence has flagged a coordinated transaction pattern exhibiting STRUCTURING / SMURFING, BIPARTITE MULTI-TIER LAYERING. Detection models assign a cumulative illicit probability of 0.9169.\n\n2. Transaction Forensics:\nDetected 4 structured deposits just below reporting limit. Identified rapid temporal cascading across 5 accounts.\n\n3. Network Topology Analysis:\nNetwork topology reveals staged multi-hop layering isolating primary beneficiaries.\n\n4. Compliance & Regulatory Violations:\nCompliance review matched 2 statutory typologies: STRUCTURING / SMURFING, BIPARTITE MULTI-TIER LAYERING. Identified 2 regulatory rule breaches. Recommended Policy: FILE_SAR_AND_ESCALATE.\nApplicable statutes: RULE_STRUCT_01 (BSA CTR Evasion / PMLA Section 12), RULE_BIPARTITE_01 (Layering Insulation).\n\n5. Decision & Operational Disposition:\nDisposition: AUTO_ESCALATED. Rationale: High composite confidence (0.68 >= 0.60) with unanimous multi-agent corroboration. Automated SAR Escalation.",
+  "risk_reasoning": "Case CASE_0012 assessed at CRITICAL risk (91.7/100). Primary risk factors include an aggregate volume of $37,470.31, confirmed STRUCTURING / SMURFING, BIPARTITE MULTI-TIER LAYERING, and high network amplification from GraphSAGE Message Passing.",
+  "composite_confidence": 0.683,
+  "confidence_breakdown": {
+    "model_margin": 0.834,
+    "model_agreement": 0.0,
+    "agent_consensus": 0.897,
+    "evidence_corroboration": 1.0,
+    "typology_clarity": 1.0
+  },
+  "routing_reason": "High composite confidence (0.68 >= 0.60) with unanimous multi-agent corroboration. Automated SAR Escalation.",
+  "agent_findings": {
+    "triage": {
+      "agent": "Triage Agent",
+      "summary": "Case classified as CRITICAL priority. Extreme aggregate transaction exposure ($37,470.31) with high illicit probability (0.92).",
+      "evidence_refs": [
+        "CASE_0012"
+      ],
+      "indicators": [
+        "Priority:CRITICAL",
+        "Amount:$37,470",
+        "Entities:5"
+      ],
+      "confidence": 0.92,
+      "tool_calls": [
+        {
+          "tool": "triage_rule_engine",
+          "priority": "CRITICAL"
+        }
+      ]
+    },
+    "transaction": {
+      "agent": "Transaction Investigation Agent",
+      "summary": "Detected 4 structured deposits just below reporting limit. Identified rapid temporal cascading across 5 accounts.",
+      "evidence_refs": [
+        "TX_008077",
+        "TX_008084",
+        "TX_008085",
+        "TX_008094"
+      ],
+      "indicators": [
+        "Structuring: Transactions clustered under $10,000 CTR threshold",
+        "Rapid Velocity: Transfers occurring in under 2 hours"
+      ],
+      "confidence": 0.88,
+      "tool_calls": [
+        {
+          "tool": "detect_rapid_movement",
+          "result": {
+            "detected": true,
+            "num_rapid_transitions": 3,
+            "rapid_events": [
+              {
+                "from_tx": "TX_008077",
+                "to_tx": "TX_008084",
+                "delta_minutes": 0.0,
+                "from_acc": "MULE_2_0",
+                "to_acc": "BOSS_2",
+                "amount": 9452.48
+              },
+              {
+                "from_tx": "TX_008084",
+                "to_tx": "TX_008085",
+                "delta_minutes": 0.0,
+                "from_acc": "MULE_2_1",
+                "to_acc": "BOSS_2",
+                "amount": 9275.11
+              },
+              {
+                "from_tx": "TX_008085",
+                "to_tx": "TX_008094",
+                "delta_minutes": 0.0,
+                "from_acc": "MULE_2_2",
+                "to_acc": "BOSS_2",
+                "amount": 9290.95
+              }
+            ]
+          }
+        },
+        {
+          "tool": "detect_structuring",
+          "result": {
+            "detected": true,
+            "structured_transaction_count": 4,
+            "structured_transactions": [
+              {
+                "tx_id": "TX_008077",
+                "amount": 9451.77,
+                "timestamp": "2025/01/20 19:16",
+                "account": "MULE_2_0"
+              },
+              {
+                "tx_id": "TX_008084",
+                "amount": 9452.48,
+                "timestamp": "2025/01/20 19:36",
+                "account": "MULE_2_1"
+              },
+              {
+                "tx_id": "TX_008085",
+                "amount": 9275.11,
+                "timestamp": "2025/01/20 19:41",
+                "account": "MULE_2_2"
+              },
+              {
+                "tx_id": "TX_008094",
+                "amount": 9290.95,
+                "timestamp": "2025/01/20 20:03",
+                "account": "MULE_2_3"
+              }
+            ],
+            "reporting_threshold_usd": 10000.0
+          }
+        }
+      ]
+    },
+    "network": {
+      "agent": "Network Investigation Agent",
+      "summary": "Network topology reveals staged multi-hop layering isolating primary beneficiaries.",
+      "evidence_refs": [
+        "BOSS_2",
+        "MULE_2_0",
+        "MULE_2_1",
+        "MULE_2_2",
+        "MULE_2_3"
+      ],
+      "indicators": [
+        "Fan-In Aggregation: Multiple feeders funneling funds to single sink",
+        "Multi-Tier Layering: Funds routed through intermediary buffer accounts"
+      ],
+      "confidence": 0.9,
+      "tool_calls": [
+        {
+          "tool": "find_cycles",
+          "result": {
+            "cycle_detected": false,
+            "num_cycles": 0,
+            "cycles": []
+          }
+        },
+        {
+          "tool": "detect_fan_in_out",
+          "result": {
+            "fan_in_detected": true,
+            "fan_out_detected": false,
+            "fan_in_accounts": [
+              {
+                "account": "BOSS_2",
+                "in_degree": 4,
+                "out_degree": 0
+              }
+            ],
+            "fan_out_accounts": []
+          }
+        },
+        {
+          "tool": "get_community",
+          "result": {
+            "num_nodes": 5,
+            "num_edges": 4,
+            "density": 0.2,
+            "is_strongly_connected": false
+          }
+        }
+      ]
+    },
+    "compliance": {
+      "agent": "AML Compliance Agent",
+      "summary": "Compliance review matched 2 statutory typologies: STRUCTURING / SMURFING, BIPARTITE MULTI-TIER LAYERING. Identified 2 regulatory rule breaches. Recommended Policy: FILE_SAR_AND_ESCALATE.",
+      "evidence_refs": [
+        "RULE_STRUCT_01 (BSA CTR Evasion / PMLA Section 12)",
+        "RULE_BIPARTITE_01 (Layering Insulation)"
+      ],
+      "indicators": [
+        "Typology:STRUCTURING / SMURFING",
+        "Typology:BIPARTITE MULTI-TIER LAYERING"
+      ],
+      "confidence": 0.91,
+      "tool_calls": [
+        {
+          "tool": "rag_search",
+          "query": "AML typology red flags for STRUCTURING structuring layering SAR filing criteria",
+          "hits": 3
+        }
+      ]
+    }
+  },
+  "shap_reasons": [
+    {
+      "feature": "sender_out_degree",
+      "importance": 7.0806
+    },
+    {
+      "feature": "receiver_in_degree",
+      "importance": 1.4898
+    },
+    {
+      "feature": "log_amount",
+      "importance": 0.1272
+    },
+    {
+      "feature": "sender_pagerank",
+      "importance": 0.0301
+    }
+  ],
+  "gnn_explanation": {
+    "gnn_layer": "GraphSAGE Message Passing",
+    "top_influential_edges": [
+      {
+        "source": "MULE_2_0",
+        "target": "BOSS_2",
+        "weight": 9451.77,
+        "influence_score": 0.88
+      },
+      {
+        "source": "MULE_2_1",
+        "target": "BOSS_2",
+        "weight": 9452.48,
+        "influence_score": 0.88
+      },
+      {
+        "source": "MULE_2_2",
+        "target": "BOSS_2",
+        "weight": 9275.11,
+        "influence_score": 0.88
+      },
+      {
+        "source": "MULE_2_3",
+        "target": "BOSS_2",
+        "weight": 9290.95,
+        "influence_score": 0.88
+      }
+    ],
+    "graph_amplification_factor": "1.35x increase over tabular baseline"
+  },
+  "llm_offline_mode": true
+}

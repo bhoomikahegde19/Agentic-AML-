@@ -1,0 +1,254 @@
+{
+  "case_id": "CASE_0018",
+  "timestamp": "2026-11-02 21:36:29",
+  "priority": "LOW",
+  "status": "AUTO_CLOSED",
+  "risk_score": 40.0,
+  "risk_level": "LOW",
+  "accounts_involved": [
+    "ACC_00177",
+    "ACC_00157"
+  ],
+  "transactions_involved": [
+    "TX_010280"
+  ],
+  "total_amount_usd": 8078.25,
+  "time_span_hours": 0.0,
+  "matched_typologies": [
+    "BENIGN_TRANSACTION_PATTERN"
+  ],
+  "evidence_items": [
+    {
+      "evidence_id": "EV_TX_010280",
+      "type": "TRANSACTION_RECORD",
+      "reference": "TX_010280",
+      "description": "Audited transaction TX_010280 forming part of suspicious flow."
+    },
+    {
+      "evidence_id": "EV_ACC_00177",
+      "type": "ACCOUNT_LEDGER",
+      "reference": "ACC_00177",
+      "description": "Entity ACC_00177 showing rapid transit and high pass-through velocity."
+    },
+    {
+      "evidence_id": "EV_ACC_00157",
+      "type": "ACCOUNT_LEDGER",
+      "reference": "ACC_00157",
+      "description": "Entity ACC_00157 showing rapid transit and high pass-through velocity."
+    }
+  ],
+  "rag_citations": [
+    {
+      "chunk_id": "CHUNK_044",
+      "source_doc": "14_sar_filing_criteria.md",
+      "title": "Suspicious Activity Report (SAR) & STR Criteria",
+      "relevance_score": 0.3496,
+      "snippet": "# Suspicious Activity Report (SAR) & STR Criteria..."
+    },
+    {
+      "chunk_id": "CHUNK_001",
+      "source_doc": "01_aml_stages.md",
+      "title": "AML Stages: Placement, Layering, and Integration",
+      "relevance_score": 0.2648,
+      "snippet": "# AML Stages: Placement, Layering, and Integration..."
+    },
+    {
+      "chunk_id": "CHUNK_003",
+      "source_doc": "01_aml_stages.md",
+      "title": "AML Stages: Placement, Layering, and Integration",
+      "relevance_score": 0.1658,
+      "snippet": "## 2. Layering Stage\nLayering obscures the audit trail and decouples the funds from their illicit origin through complex chains of transactions.\n- Common vectors: rapid wire transf..."
+    }
+  ],
+  "sar_narrative": "SUSPICIOUS ACTIVITY REPORT INVESTIGATION DOSSIER\nCase Identifier: CASE_0018\nTarget Account(s): ACC_00177, ACC_00157\nTotal Cumulative Volume: $8,078.25 USD across 1 transactions spanning 0.0 hours.\n\n1. Executive Summary:\nMulti-agent forensic intelligence has flagged a coordinated transaction pattern exhibiting BENIGN_TRANSACTION_PATTERN. Detection models assign a cumulative illicit probability of 0.4001.\n\n2. Transaction Forensics:\nIdentified rapid temporal cascading across 2 accounts.\n\n3. Network Topology Analysis:\nGraph topology analyzed across 2 entities with density 0.5.\n\n4. Compliance & Regulatory Violations:\nCompliance review matched 1 statutory typologies: BENIGN_TRANSACTION_PATTERN. Identified 0 regulatory rule breaches. Recommended Policy: CLOSE_FALSE_POSITIVE.\nApplicable statutes: .\n\n5. Decision & Operational Disposition:\nDisposition: AUTO_CLOSED. Rationale: High confidence clean profile (Score=0.40). Automated Clear-Close with zero red flags.",
+  "risk_reasoning": "Case CASE_0018 assessed at LOW risk (40.0/100). Primary risk factors include an aggregate volume of $8,078.25, confirmed BENIGN_TRANSACTION_PATTERN, and high network amplification from GraphSAGE Message Passing.",
+  "composite_confidence": 0.462,
+  "confidence_breakdown": {
+    "model_margin": 0.2,
+    "model_agreement": 0.0,
+    "agent_consensus": 0.797,
+    "evidence_corroboration": 0.75,
+    "typology_clarity": 1.0
+  },
+  "routing_reason": "High confidence clean profile (Score=0.40). Automated Clear-Close with zero red flags.",
+  "agent_findings": {
+    "triage": {
+      "agent": "Triage Agent",
+      "summary": "Case classified as LOW priority. Low anomaly score (0.40) - candidate for rapid false-positive closure.",
+      "evidence_refs": [
+        "CASE_0018"
+      ],
+      "indicators": [
+        "Priority:LOW",
+        "Amount:$8,078",
+        "Entities:2"
+      ],
+      "confidence": 0.92,
+      "tool_calls": [
+        {
+          "tool": "triage_rule_engine",
+          "priority": "LOW"
+        }
+      ]
+    },
+    "transaction": {
+      "agent": "Transaction Investigation Agent",
+      "summary": "Identified rapid temporal cascading across 2 accounts.",
+      "evidence_refs": [
+        "TX_010280"
+      ],
+      "indicators": [
+        "Rapid Velocity: Transfers occurring in under 2 hours",
+        "Mule Behavior: 1 accounts show near 1.0 pass-through ratio"
+      ],
+      "confidence": 0.88,
+      "tool_calls": [
+        {
+          "tool": "detect_rapid_movement",
+          "result": {
+            "detected": true,
+            "num_rapid_transitions": 140,
+            "rapid_events": [
+              {
+                "from_tx": "TX_000004",
+                "to_tx": "TX_000085",
+                "delta_minutes": 0.3,
+                "from_acc": "ACC_00184",
+                "to_acc": "ACC_00157",
+                "amount": 134.01
+              },
+              {
+                "from_tx": "TX_000085",
+                "to_tx": "TX_000197",
+                "delta_minutes": 0.4,
+                "from_acc": "ACC_00125",
+                "to_acc": "ACC_00124",
+                "amount": 294.26
+              },
+              {
+                "from_tx": "TX_000197",
+                "to_tx": "TX_000217",
+                "delta_minutes": 0.1,
+                "from_acc": "ACC_00177",
+                "to_acc": "ACC_00177",
+                "amount": 184.16
+              },
+              {
+                "from_tx": "TX_000217",
+                "to_tx": "TX_000323",
+                "delta_minutes": 0.4,
+                "from_acc": "ACC_00265",
+                "to_acc": "ACC_00177",
+                "amount": 3013.52
+              },
+              {
+                "from_tx": "TX_000323",
+                "to_tx": "TX_000353",
+                "delta_minutes": 0.1,
+                "from_acc": "ACC_00078",
+                "to_acc": "ACC_00157",
+                "amount": 201.96
+              }
+            ]
+          }
+        },
+        {
+          "tool": "detect_structuring",
+          "result": {
+            "detected": false,
+            "structured_transaction_count": 0,
+            "structured_transactions": [],
+            "reporting_threshold_usd": 10000.0
+          }
+        }
+      ]
+    },
+    "network": {
+      "agent": "Network Investigation Agent",
+      "summary": "Graph topology analyzed across 2 entities with density 0.5.",
+      "evidence_refs": [
+        "ACC_00177",
+        "ACC_00157"
+      ],
+      "indicators": [
+        "Standard Network Topology"
+      ],
+      "confidence": 0.6,
+      "tool_calls": [
+        {
+          "tool": "find_cycles",
+          "result": {
+            "cycle_detected": false,
+            "num_cycles": 0,
+            "cycles": []
+          }
+        },
+        {
+          "tool": "detect_fan_in_out",
+          "result": {
+            "fan_in_detected": false,
+            "fan_out_detected": false,
+            "fan_in_accounts": [],
+            "fan_out_accounts": []
+          }
+        },
+        {
+          "tool": "get_community",
+          "result": {
+            "num_nodes": 2,
+            "num_edges": 1,
+            "density": 0.5,
+            "is_strongly_connected": false
+          }
+        }
+      ]
+    },
+    "compliance": {
+      "agent": "AML Compliance Agent",
+      "summary": "Compliance review matched 1 statutory typologies: BENIGN_TRANSACTION_PATTERN. Identified 0 regulatory rule breaches. Recommended Policy: CLOSE_FALSE_POSITIVE.",
+      "evidence_refs": [],
+      "indicators": [
+        "Typology:BENIGN_TRANSACTION_PATTERN"
+      ],
+      "confidence": 0.91,
+      "tool_calls": [
+        {
+          "tool": "rag_search",
+          "query": "AML typology red flags for BENIGN_HIGH_VALUE structuring layering SAR filing criteria",
+          "hits": 3
+        }
+      ]
+    }
+  },
+  "shap_reasons": [
+    {
+      "feature": "sender_out_degree",
+      "importance": 7.0806
+    },
+    {
+      "feature": "receiver_in_degree",
+      "importance": 1.4898
+    },
+    {
+      "feature": "log_amount",
+      "importance": 0.1272
+    },
+    {
+      "feature": "sender_pagerank",
+      "importance": 0.0301
+    }
+  ],
+  "gnn_explanation": {
+    "gnn_layer": "GraphSAGE Message Passing",
+    "top_influential_edges": [
+      {
+        "source": "ACC_00177",
+        "target": "ACC_00157",
+        "weight": 8078.25,
+        "influence_score": 0.88
+      }
+    ],
+    "graph_amplification_factor": "1.35x increase over tabular baseline"
+  },
+  "llm_offline_mode": true
+}

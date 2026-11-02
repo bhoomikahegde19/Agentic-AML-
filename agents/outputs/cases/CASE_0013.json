@@ -1,0 +1,275 @@
+{
+  "case_id": "CASE_0013",
+  "timestamp": "2026-11-02 21:36:28",
+  "priority": "CRITICAL",
+  "status": "AUTO_ESCALATED",
+  "risk_score": 91.3,
+  "risk_level": "CRITICAL",
+  "accounts_involved": [
+    "CYCLE_12_0",
+    "CYCLE_12_1",
+    "CYCLE_12_2"
+  ],
+  "transactions_involved": [
+    "TX_003589",
+    "TX_003641",
+    "TX_003673"
+  ],
+  "total_amount_usd": 187926.91,
+  "time_span_hours": 4.2,
+  "matched_typologies": [
+    "CIRCULAR FLOW / ROUND-TRIPPING"
+  ],
+  "evidence_items": [
+    {
+      "evidence_id": "EV_TX_003589",
+      "type": "TRANSACTION_RECORD",
+      "reference": "TX_003589",
+      "description": "Audited transaction TX_003589 forming part of suspicious flow."
+    },
+    {
+      "evidence_id": "EV_TX_003641",
+      "type": "TRANSACTION_RECORD",
+      "reference": "TX_003641",
+      "description": "Audited transaction TX_003641 forming part of suspicious flow."
+    },
+    {
+      "evidence_id": "EV_TX_003673",
+      "type": "TRANSACTION_RECORD",
+      "reference": "TX_003673",
+      "description": "Audited transaction TX_003673 forming part of suspicious flow."
+    },
+    {
+      "evidence_id": "EV_CYCLE_12_0",
+      "type": "ACCOUNT_LEDGER",
+      "reference": "CYCLE_12_0",
+      "description": "Entity CYCLE_12_0 showing rapid transit and high pass-through velocity."
+    },
+    {
+      "evidence_id": "EV_CYCLE_12_1",
+      "type": "ACCOUNT_LEDGER",
+      "reference": "CYCLE_12_1",
+      "description": "Entity CYCLE_12_1 showing rapid transit and high pass-through velocity."
+    },
+    {
+      "evidence_id": "EV_CYCLE_12_2",
+      "type": "ACCOUNT_LEDGER",
+      "reference": "CYCLE_12_2",
+      "description": "Entity CYCLE_12_2 showing rapid transit and high pass-through velocity."
+    }
+  ],
+  "rag_citations": [
+    {
+      "chunk_id": "CHUNK_044",
+      "source_doc": "14_sar_filing_criteria.md",
+      "title": "Suspicious Activity Report (SAR) & STR Criteria",
+      "relevance_score": 0.3203,
+      "snippet": "# Suspicious Activity Report (SAR) & STR Criteria..."
+    },
+    {
+      "chunk_id": "CHUNK_001",
+      "source_doc": "01_aml_stages.md",
+      "title": "AML Stages: Placement, Layering, and Integration",
+      "relevance_score": 0.2426,
+      "snippet": "# AML Stages: Placement, Layering, and Integration..."
+    },
+    {
+      "chunk_id": "CHUNK_003",
+      "source_doc": "01_aml_stages.md",
+      "title": "AML Stages: Placement, Layering, and Integration",
+      "relevance_score": 0.1519,
+      "snippet": "## 2. Layering Stage\nLayering obscures the audit trail and decouples the funds from their illicit origin through complex chains of transactions.\n- Common vectors: rapid wire transf..."
+    }
+  ],
+  "sar_narrative": "SUSPICIOUS ACTIVITY REPORT INVESTIGATION DOSSIER\nCase Identifier: CASE_0013\nTarget Account(s): CYCLE_12_0, CYCLE_12_1, CYCLE_12_2\nTotal Cumulative Volume: $187,926.91 USD across 3 transactions spanning 4.2 hours.\n\n1. Executive Summary:\nMulti-agent forensic intelligence has flagged a coordinated transaction pattern exhibiting CIRCULAR FLOW / ROUND-TRIPPING. Detection models assign a cumulative illicit probability of 0.9129.\n\n2. Transaction Forensics:\nIdentified rapid temporal cascading across 3 accounts.\n\n3. Network Topology Analysis:\nDetected circular transaction topology confirming round-tripping fund flows.\n\n4. Compliance & Regulatory Violations:\nCompliance review matched 1 statutory typologies: CIRCULAR FLOW / ROUND-TRIPPING. Identified 2 regulatory rule breaches. Recommended Policy: FILE_SAR_AND_ESCALATE.\nApplicable statutes: RULE_CYCLE_01 (Fictitious Trade / Round-Tripping), RULE_HIGH_VALUE_01 (Mandatory Senior Review).\n\n5. Decision & Operational Disposition:\nDisposition: AUTO_ESCALATED. Rationale: High composite confidence (0.68 >= 0.60) with unanimous multi-agent corroboration. Automated SAR Escalation.",
+  "risk_reasoning": "Case CASE_0013 assessed at CRITICAL risk (91.3/100). Primary risk factors include an aggregate volume of $187,926.91, confirmed CIRCULAR FLOW / ROUND-TRIPPING, and high network amplification from GraphSAGE Message Passing.",
+  "composite_confidence": 0.681,
+  "confidence_breakdown": {
+    "model_margin": 0.826,
+    "model_agreement": 0.0,
+    "agent_consensus": 0.897,
+    "evidence_corroboration": 1.0,
+    "typology_clarity": 1.0
+  },
+  "routing_reason": "High composite confidence (0.68 >= 0.60) with unanimous multi-agent corroboration. Automated SAR Escalation.",
+  "agent_findings": {
+    "triage": {
+      "agent": "Triage Agent",
+      "summary": "Case classified as CRITICAL priority. Extreme aggregate transaction exposure ($187,926.91) with high illicit probability (0.91).",
+      "evidence_refs": [
+        "CASE_0013"
+      ],
+      "indicators": [
+        "Priority:CRITICAL",
+        "Amount:$187,927",
+        "Entities:3"
+      ],
+      "confidence": 0.92,
+      "tool_calls": [
+        {
+          "tool": "triage_rule_engine",
+          "priority": "CRITICAL"
+        }
+      ]
+    },
+    "transaction": {
+      "agent": "Transaction Investigation Agent",
+      "summary": "Identified rapid temporal cascading across 3 accounts.",
+      "evidence_refs": [
+        "TX_003589",
+        "TX_003641",
+        "TX_003673"
+      ],
+      "indicators": [
+        "Rapid Velocity: Transfers occurring in under 2 hours",
+        "Mule Behavior: 3 accounts show near 1.0 pass-through ratio"
+      ],
+      "confidence": 0.88,
+      "tool_calls": [
+        {
+          "tool": "detect_rapid_movement",
+          "result": {
+            "detected": true,
+            "num_rapid_transitions": 2,
+            "rapid_events": [
+              {
+                "from_tx": "TX_003589",
+                "to_tx": "TX_003641",
+                "delta_minutes": 0.2,
+                "from_acc": "CYCLE_12_0",
+                "to_acc": "CYCLE_12_2",
+                "amount": 62590.41
+              },
+              {
+                "from_tx": "TX_003641",
+                "to_tx": "TX_003673",
+                "delta_minutes": 0.1,
+                "from_acc": "CYCLE_12_1",
+                "to_acc": "CYCLE_12_0",
+                "amount": 60888.43
+              }
+            ]
+          }
+        },
+        {
+          "tool": "detect_structuring",
+          "result": {
+            "detected": false,
+            "structured_transaction_count": 0,
+            "structured_transactions": [],
+            "reporting_threshold_usd": 10000.0
+          }
+        }
+      ]
+    },
+    "network": {
+      "agent": "Network Investigation Agent",
+      "summary": "Detected circular transaction topology confirming round-tripping fund flows.",
+      "evidence_refs": [
+        "CYCLE_12_0",
+        "CYCLE_12_1",
+        "CYCLE_12_2"
+      ],
+      "indicators": [
+        "Circular Flow: Closed directed cycle detected (round-tripping)"
+      ],
+      "confidence": 0.9,
+      "tool_calls": [
+        {
+          "tool": "find_cycles",
+          "result": {
+            "cycle_detected": true,
+            "num_cycles": 1,
+            "cycles": [
+              [
+                "CYCLE_12_2",
+                "CYCLE_12_0",
+                "CYCLE_12_1"
+              ]
+            ]
+          }
+        },
+        {
+          "tool": "detect_fan_in_out",
+          "result": {
+            "fan_in_detected": false,
+            "fan_out_detected": false,
+            "fan_in_accounts": [],
+            "fan_out_accounts": []
+          }
+        },
+        {
+          "tool": "get_community",
+          "result": {
+            "num_nodes": 3,
+            "num_edges": 3,
+            "density": 0.5,
+            "is_strongly_connected": true
+          }
+        }
+      ]
+    },
+    "compliance": {
+      "agent": "AML Compliance Agent",
+      "summary": "Compliance review matched 1 statutory typologies: CIRCULAR FLOW / ROUND-TRIPPING. Identified 2 regulatory rule breaches. Recommended Policy: FILE_SAR_AND_ESCALATE.",
+      "evidence_refs": [
+        "RULE_CYCLE_01 (Fictitious Trade / Round-Tripping)",
+        "RULE_HIGH_VALUE_01 (Mandatory Senior Review)"
+      ],
+      "indicators": [
+        "Typology:CIRCULAR FLOW / ROUND-TRIPPING"
+      ],
+      "confidence": 0.91,
+      "tool_calls": [
+        {
+          "tool": "rag_search",
+          "query": "AML typology red flags for CYCLE structuring layering SAR filing criteria",
+          "hits": 3
+        }
+      ]
+    }
+  },
+  "shap_reasons": [
+    {
+      "feature": "sender_out_degree",
+      "importance": 7.0806
+    },
+    {
+      "feature": "receiver_in_degree",
+      "importance": 1.4898
+    },
+    {
+      "feature": "log_amount",
+      "importance": 0.1272
+    },
+    {
+      "feature": "sender_pagerank",
+      "importance": 0.0301
+    }
+  ],
+  "gnn_explanation": {
+    "gnn_layer": "GraphSAGE Message Passing",
+    "top_influential_edges": [
+      {
+        "source": "CYCLE_12_0",
+        "target": "CYCLE_12_1",
+        "weight": 64448.07,
+        "influence_score": 0.88
+      },
+      {
+        "source": "CYCLE_12_1",
+        "target": "CYCLE_12_2",
+        "weight": 62590.41,
+        "influence_score": 0.88
+      },
+      {
+        "source": "CYCLE_12_2",
+        "target": "CYCLE_12_0",
+        "weight": 60888.43,
+        "influence_score": 0.88
+      }
+    ],
+    "graph_amplification_factor": "1.35x increase over tabular baseline"
+  },
+  "llm_offline_mode": true
+}

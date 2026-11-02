@@ -1,0 +1,275 @@
+{"timestamp": "2026-11-02T21:35:28.692237", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0001"}}
+{"timestamp": "2026-11-02T21:35:28.700239", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0001", "priority": "CRITICAL", "latency": 0.007}}
+{"timestamp": "2026-11-02T21:35:28.803892", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0001", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.103}}
+{"timestamp": "2026-11-02T21:35:28.834331", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0001", "typologies": ["BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.029}}
+{"timestamp": "2026-11-02T21:35:28.864732", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0001", "status": "AUTO_ESCALATED", "composite_confidence": 0.974, "latency": 0.029}}
+{"timestamp": "2026-11-02T21:35:28.866740", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0002"}}
+{"timestamp": "2026-11-02T21:35:28.880977", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0002", "priority": "CRITICAL", "latency": 0.013}}
+{"timestamp": "2026-11-02T21:35:28.942534", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0002", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.061}}
+{"timestamp": "2026-11-02T21:35:28.955545", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0002", "typologies": ["RAPID FAN-OUT DISPERSION", "SCATTER-GATHER BIPARTITE FUNNEL", "BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.013}}
+{"timestamp": "2026-11-02T21:35:28.958553", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0002", "status": "AUTO_ESCALATED", "composite_confidence": 0.974, "latency": 0.002}}
+{"timestamp": "2026-11-02T21:35:28.961543", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0003"}}
+{"timestamp": "2026-11-02T21:35:28.988769", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0003", "priority": "CRITICAL", "latency": 0.026}}
+{"timestamp": "2026-11-02T21:35:29.050599", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0003", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.061}}
+{"timestamp": "2026-11-02T21:35:29.082551", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0003", "typologies": ["BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.031}}
+{"timestamp": "2026-11-02T21:35:29.099371", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0003", "status": "AUTO_ESCALATED", "composite_confidence": 0.974, "latency": 0.014}}
+{"timestamp": "2026-11-02T21:35:29.102300", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0004"}}
+{"timestamp": "2026-11-02T21:35:29.104301", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0004", "priority": "CRITICAL", "latency": 0.002}}
+{"timestamp": "2026-11-02T21:35:29.160149", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0004", "rapid_movement": true, "structuring": false, "cycles": true, "latency": 0.056}}
+{"timestamp": "2026-11-02T21:35:29.192040", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0004", "typologies": ["CIRCULAR FLOW / ROUND-TRIPPING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:35:29.206042", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0004", "status": "AUTO_ESCALATED", "composite_confidence": 0.961, "latency": 0.014}}
+{"timestamp": "2026-11-02T21:35:29.209185", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0005"}}
+{"timestamp": "2026-11-02T21:35:29.221441", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0005", "priority": "CRITICAL", "latency": 0.012}}
+{"timestamp": "2026-11-02T21:35:29.283108", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0005", "rapid_movement": true, "structuring": false, "cycles": true, "latency": 0.06}}
+{"timestamp": "2026-11-02T21:35:29.313435", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0005", "typologies": ["CIRCULAR FLOW / ROUND-TRIPPING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:35:29.329045", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0005", "status": "AUTO_ESCALATED", "composite_confidence": 0.96, "latency": 0.015}}
+{"timestamp": "2026-11-02T21:35:29.332432", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0006"}}
+{"timestamp": "2026-11-02T21:35:29.345670", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0006", "priority": "CRITICAL", "latency": 0.012}}
+{"timestamp": "2026-11-02T21:35:29.366691", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0006", "rapid_movement": true, "structuring": true, "cycles": false, "latency": 0.019}}
+{"timestamp": "2026-11-02T21:35:29.373812", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0006", "typologies": ["STRUCTURING / SMURFING", "BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.007}}
+{"timestamp": "2026-11-02T21:35:29.375818", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0006", "status": "AUTO_ESCALATED", "composite_confidence": 0.95, "latency": 0.002}}
+{"timestamp": "2026-11-02T21:35:29.377806", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0007"}}
+{"timestamp": "2026-11-02T21:35:29.391197", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0007", "priority": "CRITICAL", "latency": 0.013}}
+{"timestamp": "2026-11-02T21:35:29.453088", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0007", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.06}}
+{"timestamp": "2026-11-02T21:35:29.483057", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0007", "typologies": ["BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:35:29.499473", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0007", "status": "AUTO_ESCALATED", "composite_confidence": 0.948, "latency": 0.014}}
+{"timestamp": "2026-11-02T21:35:29.502428", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0008"}}
+{"timestamp": "2026-11-02T21:35:29.531174", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0008", "priority": "CRITICAL", "latency": 0.027}}
+{"timestamp": "2026-11-02T21:35:29.590409", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0008", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.057}}
+{"timestamp": "2026-11-02T21:35:29.622408", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0008", "typologies": ["RAPID FAN-OUT DISPERSION", "SCATTER-GATHER BIPARTITE FUNNEL", "BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.031}}
+{"timestamp": "2026-11-02T21:35:29.638403", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0008", "status": "AUTO_ESCALATED", "composite_confidence": 0.943, "latency": 0.014}}
+{"timestamp": "2026-11-02T21:35:29.640413", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0009"}}
+{"timestamp": "2026-11-02T21:35:29.654405", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0009", "priority": "CRITICAL", "latency": 0.013}}
+{"timestamp": "2026-11-02T21:35:29.715914", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0009", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.062}}
+{"timestamp": "2026-11-02T21:35:29.746019", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0009", "typologies": ["RAPID FAN-OUT DISPERSION", "SCATTER-GATHER BIPARTITE FUNNEL", "BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.029}}
+{"timestamp": "2026-11-02T21:35:29.761874", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0009", "status": "AUTO_ESCALATED", "composite_confidence": 0.942, "latency": 0.015}}
+{"timestamp": "2026-11-02T21:35:29.763884", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0010"}}
+{"timestamp": "2026-11-02T21:35:29.777606", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0010", "priority": "CRITICAL", "latency": 0.014}}
+{"timestamp": "2026-11-02T21:35:29.839442", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0010", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.061}}
+{"timestamp": "2026-11-02T21:35:29.871680", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0010", "typologies": ["RAPID FAN-OUT DISPERSION", "BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:35:29.887311", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0010", "status": "AUTO_ESCALATED", "composite_confidence": 0.938, "latency": 0.014}}
+{"timestamp": "2026-11-02T21:35:29.892245", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0011"}}
+{"timestamp": "2026-11-02T21:35:29.918164", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0011", "priority": "CRITICAL", "latency": 0.024}}
+{"timestamp": "2026-11-02T21:35:29.979911", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0011", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.061}}
+{"timestamp": "2026-11-02T21:35:30.010664", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0011", "typologies": ["RAPID FAN-OUT DISPERSION", "BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:35:30.025883", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0011", "status": "AUTO_ESCALATED", "composite_confidence": 0.937, "latency": 0.014}}
+{"timestamp": "2026-11-02T21:35:30.029813", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0012"}}
+{"timestamp": "2026-11-02T21:35:30.057936", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0012", "priority": "CRITICAL", "latency": 0.027}}
+{"timestamp": "2026-11-02T21:35:30.120271", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0012", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.06}}
+{"timestamp": "2026-11-02T21:35:30.149665", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0012", "typologies": ["BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.029}}
+{"timestamp": "2026-11-02T21:35:30.166838", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0012", "status": "AUTO_ESCALATED", "composite_confidence": 0.936, "latency": 0.015}}
+{"timestamp": "2026-11-02T21:35:30.170361", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0013"}}
+{"timestamp": "2026-11-02T21:35:30.198213", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0013", "priority": "HIGH", "latency": 0.027}}
+{"timestamp": "2026-11-02T21:35:30.259477", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0013", "rapid_movement": true, "structuring": true, "cycles": false, "latency": 0.059}}
+{"timestamp": "2026-11-02T21:35:30.290900", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0013", "typologies": ["STRUCTURING / SMURFING", "BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:35:30.322193", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0013", "status": "AUTO_ESCALATED", "composite_confidence": 0.921, "latency": 0.029}}
+{"timestamp": "2026-11-02T21:35:30.328903", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0014"}}
+{"timestamp": "2026-11-02T21:35:30.354147", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0014", "priority": "LOW", "latency": 0.023}}
+{"timestamp": "2026-11-02T21:35:30.416937", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0014", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.062}}
+{"timestamp": "2026-11-02T21:35:30.447184", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0014", "typologies": ["BENIGN_TRANSACTION_PATTERN"], "policy": "CLOSE_FALSE_POSITIVE", "latency": 0.029}}
+{"timestamp": "2026-11-02T21:35:30.463149", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0014", "status": "AUTO_CLOSED", "composite_confidence": 0.712, "latency": 0.015}}
+{"timestamp": "2026-11-02T21:35:30.466149", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0015"}}
+{"timestamp": "2026-11-02T21:35:30.478742", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0015", "priority": "LOW", "latency": 0.013}}
+{"timestamp": "2026-11-02T21:35:30.541199", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0015", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.062}}
+{"timestamp": "2026-11-02T21:35:30.573120", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0015", "typologies": ["BENIGN_TRANSACTION_PATTERN"], "policy": "CLOSE_FALSE_POSITIVE", "latency": 0.031}}
+{"timestamp": "2026-11-02T21:35:30.588363", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0015", "status": "AUTO_CLOSED", "composite_confidence": 0.712, "latency": 0.014}}
+{"timestamp": "2026-11-02T21:35:30.590286", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0016"}}
+{"timestamp": "2026-11-02T21:35:30.603626", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0016", "priority": "LOW", "latency": 0.013}}
+{"timestamp": "2026-11-02T21:35:30.656647", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0016", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.052}}
+{"timestamp": "2026-11-02T21:35:30.683166", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0016", "typologies": ["BENIGN_TRANSACTION_PATTERN"], "policy": "CLOSE_FALSE_POSITIVE", "latency": 0.026}}
+{"timestamp": "2026-11-02T21:35:30.685661", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0016", "status": "AUTO_CLOSED", "composite_confidence": 0.712, "latency": 0.002}}
+{"timestamp": "2026-11-02T21:35:30.687668", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0017"}}
+{"timestamp": "2026-11-02T21:35:30.714354", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0017", "priority": "LOW", "latency": 0.026}}
+{"timestamp": "2026-11-02T21:35:30.751885", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0017", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.038}}
+{"timestamp": "2026-11-02T21:35:30.777489", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0017", "typologies": ["BENIGN_TRANSACTION_PATTERN"], "policy": "CLOSE_FALSE_POSITIVE", "latency": 0.025}}
+{"timestamp": "2026-11-02T21:35:30.792055", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0017", "status": "AUTO_CLOSED", "composite_confidence": 0.712, "latency": 0.015}}
+{"timestamp": "2026-11-02T21:35:59.932578", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0001"}}
+{"timestamp": "2026-11-02T21:35:59.939569", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0001", "priority": "CRITICAL", "latency": 0.006}}
+{"timestamp": "2026-11-02T21:36:00.017151", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0001", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.078}}
+{"timestamp": "2026-11-02T21:36:00.047877", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0001", "typologies": ["BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:36:00.063260", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0001", "status": "AUTO_ESCALATED", "composite_confidence": 0.724, "latency": 0.014}}
+{"timestamp": "2026-11-02T21:36:00.065299", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0002"}}
+{"timestamp": "2026-11-02T21:36:00.080490", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0002", "priority": "CRITICAL", "latency": 0.014}}
+{"timestamp": "2026-11-02T21:36:00.142523", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0002", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.062}}
+{"timestamp": "2026-11-02T21:36:00.173559", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0002", "typologies": ["RAPID FAN-OUT DISPERSION", "SCATTER-GATHER BIPARTITE FUNNEL", "BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:36:00.188247", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0002", "status": "AUTO_ESCALATED", "composite_confidence": 0.724, "latency": 0.014}}
+{"timestamp": "2026-11-02T21:36:00.190174", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0003"}}
+{"timestamp": "2026-11-02T21:36:00.205299", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0003", "priority": "CRITICAL", "latency": 0.014}}
+{"timestamp": "2026-11-02T21:36:00.266439", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0003", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.061}}
+{"timestamp": "2026-11-02T21:36:00.299205", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0003", "typologies": ["BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:36:00.314387", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0003", "status": "AUTO_ESCALATED", "composite_confidence": 0.724, "latency": 0.014}}
+{"timestamp": "2026-11-02T21:36:00.318347", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0004"}}
+{"timestamp": "2026-11-02T21:36:00.345953", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0004", "priority": "CRITICAL", "latency": 0.027}}
+{"timestamp": "2026-11-02T21:36:00.407250", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0004", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.06}}
+{"timestamp": "2026-11-02T21:36:00.438412", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0004", "typologies": ["RAPID FAN-OUT DISPERSION", "BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:36:00.454698", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0004", "status": "AUTO_ESCALATED", "composite_confidence": 0.715, "latency": 0.014}}
+{"timestamp": "2026-11-02T21:36:00.456694", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0005"}}
+{"timestamp": "2026-11-02T21:36:00.469303", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0005", "priority": "CRITICAL", "latency": 0.013}}
+{"timestamp": "2026-11-02T21:36:00.532611", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0005", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.062}}
+{"timestamp": "2026-11-02T21:36:00.562923", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0005", "typologies": ["RAPID FAN-OUT DISPERSION", "SCATTER-GATHER BIPARTITE FUNNEL", "BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.029}}
+{"timestamp": "2026-11-02T21:36:00.579892", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0005", "status": "AUTO_ESCALATED", "composite_confidence": 0.713, "latency": 0.015}}
+{"timestamp": "2026-11-02T21:36:00.581831", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0006"}}
+{"timestamp": "2026-11-02T21:36:00.595631", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0006", "priority": "CRITICAL", "latency": 0.013}}
+{"timestamp": "2026-11-02T21:36:00.657246", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0006", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.061}}
+{"timestamp": "2026-11-02T21:36:00.688241", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0006", "typologies": ["BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:36:00.704461", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0006", "status": "AUTO_ESCALATED", "composite_confidence": 0.713, "latency": 0.014}}
+{"timestamp": "2026-11-02T21:36:00.707467", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0007"}}
+{"timestamp": "2026-11-02T21:36:00.734969", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0007", "priority": "CRITICAL", "latency": 0.027}}
+{"timestamp": "2026-11-02T21:36:00.797992", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0007", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.061}}
+{"timestamp": "2026-11-02T21:36:00.828533", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0007", "typologies": ["BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:36:00.844418", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0007", "status": "AUTO_ESCALATED", "composite_confidence": 0.705, "latency": 0.015}}
+{"timestamp": "2026-11-02T21:36:00.847364", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0008"}}
+{"timestamp": "2026-11-02T21:36:00.874788", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0008", "priority": "CRITICAL", "latency": 0.026}}
+{"timestamp": "2026-11-02T21:36:00.936192", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0008", "rapid_movement": true, "structuring": true, "cycles": false, "latency": 0.06}}
+{"timestamp": "2026-11-02T21:36:00.968791", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0008", "typologies": ["STRUCTURING / SMURFING", "BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.031}}
+{"timestamp": "2026-11-02T21:36:00.983408", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0008", "status": "AUTO_ESCALATED", "composite_confidence": 0.701, "latency": 0.014}}
+{"timestamp": "2026-11-02T21:36:00.986400", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0009"}}
+{"timestamp": "2026-11-02T21:36:00.998405", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0009", "priority": "CRITICAL", "latency": 0.012}}
+{"timestamp": "2026-11-02T21:36:01.060308", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0009", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.061}}
+{"timestamp": "2026-11-02T21:36:01.091771", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0009", "typologies": ["RAPID FAN-OUT DISPERSION", "SCATTER-GATHER BIPARTITE FUNNEL", "BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:36:01.106119", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0009", "status": "AUTO_ESCALATED", "composite_confidence": 0.698, "latency": 0.014}}
+{"timestamp": "2026-11-02T21:36:01.108084", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0010"}}
+{"timestamp": "2026-11-02T21:36:01.121448", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0010", "priority": "CRITICAL", "latency": 0.013}}
+{"timestamp": "2026-11-02T21:36:01.167826", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0010", "rapid_movement": true, "structuring": false, "cycles": true, "latency": 0.045}}
+{"timestamp": "2026-11-02T21:36:01.198709", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0010", "typologies": ["CIRCULAR FLOW / ROUND-TRIPPING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:36:01.215338", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0010", "status": "AUTO_ESCALATED", "composite_confidence": 0.694, "latency": 0.015}}
+{"timestamp": "2026-11-02T21:36:01.217271", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0011"}}
+{"timestamp": "2026-11-02T21:36:01.246667", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0011", "priority": "CRITICAL", "latency": 0.027}}
+{"timestamp": "2026-11-02T21:36:01.307998", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0011", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.059}}
+{"timestamp": "2026-11-02T21:36:01.338151", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0011", "typologies": ["RAPID FAN-OUT DISPERSION", "BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:36:01.353119", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0011", "status": "AUTO_ESCALATED", "composite_confidence": 0.69, "latency": 0.014}}
+{"timestamp": "2026-11-02T21:36:01.355230", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0012"}}
+{"timestamp": "2026-11-02T21:36:01.369953", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0012", "priority": "CRITICAL", "latency": 0.014}}
+{"timestamp": "2026-11-02T21:36:01.430159", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0012", "rapid_movement": true, "structuring": true, "cycles": false, "latency": 0.06}}
+{"timestamp": "2026-11-02T21:36:01.461089", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0012", "typologies": ["STRUCTURING / SMURFING", "BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:36:01.477630", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0012", "status": "AUTO_ESCALATED", "composite_confidence": 0.683, "latency": 0.014}}
+{"timestamp": "2026-11-02T21:36:01.479573", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0013"}}
+{"timestamp": "2026-11-02T21:36:01.508498", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0013", "priority": "CRITICAL", "latency": 0.027}}
+{"timestamp": "2026-11-02T21:36:01.554907", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0013", "rapid_movement": true, "structuring": false, "cycles": true, "latency": 0.045}}
+{"timestamp": "2026-11-02T21:36:01.587374", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0013", "typologies": ["CIRCULAR FLOW / ROUND-TRIPPING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:36:01.602134", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0013", "status": "AUTO_ESCALATED", "composite_confidence": 0.681, "latency": 0.015}}
+{"timestamp": "2026-11-02T21:36:01.604103", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0014"}}
+{"timestamp": "2026-11-02T21:36:01.617669", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0014", "priority": "HIGH", "latency": 0.014}}
+{"timestamp": "2026-11-02T21:36:01.680973", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0014", "rapid_movement": false, "structuring": false, "cycles": false, "latency": 0.061}}
+{"timestamp": "2026-11-02T21:36:01.711270", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0014", "typologies": ["BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:36:01.727266", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0014", "status": "PENDING_HUMAN_REVIEW", "composite_confidence": 0.545, "latency": 0.015}}
+{"timestamp": "2026-11-02T21:36:01.729215", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0015"}}
+{"timestamp": "2026-11-02T21:36:01.742370", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0015", "priority": "HIGH", "latency": 0.012}}
+{"timestamp": "2026-11-02T21:36:01.805515", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0015", "rapid_movement": false, "structuring": false, "cycles": false, "latency": 0.061}}
+{"timestamp": "2026-11-02T21:36:01.836170", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0015", "typologies": ["BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.031}}
+{"timestamp": "2026-11-02T21:36:01.853144", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0015", "status": "PENDING_HUMAN_REVIEW", "composite_confidence": 0.555, "latency": 0.015}}
+{"timestamp": "2026-11-02T21:36:01.855074", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0016"}}
+{"timestamp": "2026-11-02T21:36:01.867938", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0016", "priority": "LOW", "latency": 0.013}}
+{"timestamp": "2026-11-02T21:36:01.920271", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0016", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.051}}
+{"timestamp": "2026-11-02T21:36:01.927272", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0016", "typologies": ["BENIGN_TRANSACTION_PATTERN"], "policy": "CLOSE_FALSE_POSITIVE", "latency": 0.007}}
+{"timestamp": "2026-11-02T21:36:01.929271", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0016", "status": "PENDING_HUMAN_REVIEW", "composite_confidence": 0.462, "latency": 0.002}}
+{"timestamp": "2026-11-02T21:36:01.931664", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0017"}}
+{"timestamp": "2026-11-02T21:36:01.945772", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0017", "priority": "LOW", "latency": 0.013}}
+{"timestamp": "2026-11-02T21:36:01.982337", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0017", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.036}}
+{"timestamp": "2026-11-02T21:36:01.989347", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0017", "typologies": ["BENIGN_TRANSACTION_PATTERN"], "policy": "CLOSE_FALSE_POSITIVE", "latency": 0.007}}
+{"timestamp": "2026-11-02T21:36:01.991353", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0017", "status": "PENDING_HUMAN_REVIEW", "composite_confidence": 0.462, "latency": 0.002}}
+{"timestamp": "2026-11-02T21:36:01.992343", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0018"}}
+{"timestamp": "2026-11-02T21:36:02.007119", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0018", "priority": "LOW", "latency": 0.014}}
+{"timestamp": "2026-11-02T21:36:02.070244", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0018", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.062}}
+{"timestamp": "2026-11-02T21:36:02.102594", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0018", "typologies": ["BENIGN_TRANSACTION_PATTERN"], "policy": "CLOSE_FALSE_POSITIVE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:36:02.117643", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0018", "status": "PENDING_HUMAN_REVIEW", "composite_confidence": 0.462, "latency": 0.015}}
+{"timestamp": "2026-11-02T21:36:02.119567", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0019"}}
+{"timestamp": "2026-11-02T21:36:02.133278", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0019", "priority": "LOW", "latency": 0.013}}
+{"timestamp": "2026-11-02T21:36:02.195174", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0019", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.062}}
+{"timestamp": "2026-11-02T21:36:02.227544", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0019", "typologies": ["BENIGN_TRANSACTION_PATTERN"], "policy": "CLOSE_FALSE_POSITIVE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:36:02.243465", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0019", "status": "PENDING_HUMAN_REVIEW", "composite_confidence": 0.462, "latency": 0.014}}
+{"timestamp": "2026-11-02T21:36:27.232117", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0001"}}
+{"timestamp": "2026-11-02T21:36:27.238115", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0001", "priority": "CRITICAL", "latency": 0.006}}
+{"timestamp": "2026-11-02T21:36:27.319335", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0001", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.081}}
+{"timestamp": "2026-11-02T21:36:27.351694", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0001", "typologies": ["BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:36:27.366981", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0001", "status": "AUTO_ESCALATED", "composite_confidence": 0.724, "latency": 0.014}}
+{"timestamp": "2026-11-02T21:36:27.370065", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0002"}}
+{"timestamp": "2026-11-02T21:36:27.397705", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0002", "priority": "CRITICAL", "latency": 0.027}}
+{"timestamp": "2026-11-02T21:36:27.458092", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0002", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.06}}
+{"timestamp": "2026-11-02T21:36:27.489620", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0002", "typologies": ["RAPID FAN-OUT DISPERSION", "SCATTER-GATHER BIPARTITE FUNNEL", "BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:36:27.505022", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0002", "status": "AUTO_ESCALATED", "composite_confidence": 0.724, "latency": 0.014}}
+{"timestamp": "2026-11-02T21:36:27.507041", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0003"}}
+{"timestamp": "2026-11-02T21:36:27.520235", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0003", "priority": "CRITICAL", "latency": 0.013}}
+{"timestamp": "2026-11-02T21:36:27.583270", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0003", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.062}}
+{"timestamp": "2026-11-02T21:36:27.615753", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0003", "typologies": ["BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:36:27.631416", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0003", "status": "AUTO_ESCALATED", "composite_confidence": 0.724, "latency": 0.015}}
+{"timestamp": "2026-11-02T21:36:27.632472", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0004"}}
+{"timestamp": "2026-11-02T21:36:27.647084", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0004", "priority": "CRITICAL", "latency": 0.013}}
+{"timestamp": "2026-11-02T21:36:27.709347", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0004", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.061}}
+{"timestamp": "2026-11-02T21:36:27.739393", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0004", "typologies": ["RAPID FAN-OUT DISPERSION", "BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:36:27.755443", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0004", "status": "AUTO_ESCALATED", "composite_confidence": 0.715, "latency": 0.014}}
+{"timestamp": "2026-11-02T21:36:27.757441", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0005"}}
+{"timestamp": "2026-11-02T21:36:27.786900", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0005", "priority": "CRITICAL", "latency": 0.027}}
+{"timestamp": "2026-11-02T21:36:27.848893", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0005", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.062}}
+{"timestamp": "2026-11-02T21:36:27.880190", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0005", "typologies": ["RAPID FAN-OUT DISPERSION", "SCATTER-GATHER BIPARTITE FUNNEL", "BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:36:27.896193", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0005", "status": "AUTO_ESCALATED", "composite_confidence": 0.713, "latency": 0.015}}
+{"timestamp": "2026-11-02T21:36:27.898174", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0006"}}
+{"timestamp": "2026-11-02T21:36:27.912254", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0006", "priority": "CRITICAL", "latency": 0.014}}
+{"timestamp": "2026-11-02T21:36:27.928260", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0006", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.015}}
+{"timestamp": "2026-11-02T21:36:27.936267", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0006", "typologies": ["BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.007}}
+{"timestamp": "2026-11-02T21:36:27.938265", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0006", "status": "AUTO_ESCALATED", "composite_confidence": 0.713, "latency": 0.002}}
+{"timestamp": "2026-11-02T21:36:27.939259", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0007"}}
+{"timestamp": "2026-11-02T21:36:27.941266", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0007", "priority": "CRITICAL", "latency": 0.002}}
+{"timestamp": "2026-11-02T21:36:28.005573", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0007", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.063}}
+{"timestamp": "2026-11-02T21:36:28.035959", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0007", "typologies": ["BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:36:28.052366", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0007", "status": "AUTO_ESCALATED", "composite_confidence": 0.705, "latency": 0.014}}
+{"timestamp": "2026-11-02T21:36:28.054357", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0008"}}
+{"timestamp": "2026-11-02T21:36:28.067335", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0008", "priority": "CRITICAL", "latency": 0.013}}
+{"timestamp": "2026-11-02T21:36:28.128670", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0008", "rapid_movement": true, "structuring": true, "cycles": false, "latency": 0.06}}
+{"timestamp": "2026-11-02T21:36:28.160532", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0008", "typologies": ["STRUCTURING / SMURFING", "BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.031}}
+{"timestamp": "2026-11-02T21:36:28.175492", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0008", "status": "AUTO_ESCALATED", "composite_confidence": 0.701, "latency": 0.014}}
+{"timestamp": "2026-11-02T21:36:28.177528", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0009"}}
+{"timestamp": "2026-11-02T21:36:28.191289", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0009", "priority": "CRITICAL", "latency": 0.013}}
+{"timestamp": "2026-11-02T21:36:28.253587", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0009", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.062}}
+{"timestamp": "2026-11-02T21:36:28.285742", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0009", "typologies": ["RAPID FAN-OUT DISPERSION", "SCATTER-GATHER BIPARTITE FUNNEL", "BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:36:28.316668", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0009", "status": "AUTO_ESCALATED", "composite_confidence": 0.698, "latency": 0.029}}
+{"timestamp": "2026-11-02T21:36:28.319661", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0010"}}
+{"timestamp": "2026-11-02T21:36:28.346819", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0010", "priority": "CRITICAL", "latency": 0.025}}
+{"timestamp": "2026-11-02T21:36:28.409155", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0010", "rapid_movement": true, "structuring": false, "cycles": true, "latency": 0.061}}
+{"timestamp": "2026-11-02T21:36:28.438224", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0010", "typologies": ["CIRCULAR FLOW / ROUND-TRIPPING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.029}}
+{"timestamp": "2026-11-02T21:36:28.453973", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0010", "status": "AUTO_ESCALATED", "composite_confidence": 0.694, "latency": 0.015}}
+{"timestamp": "2026-11-02T21:36:28.455967", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0011"}}
+{"timestamp": "2026-11-02T21:36:28.470071", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0011", "priority": "CRITICAL", "latency": 0.014}}
+{"timestamp": "2026-11-02T21:36:28.531828", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0011", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.061}}
+{"timestamp": "2026-11-02T21:36:28.561603", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0011", "typologies": ["RAPID FAN-OUT DISPERSION", "BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.029}}
+{"timestamp": "2026-11-02T21:36:28.577353", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0011", "status": "AUTO_ESCALATED", "composite_confidence": 0.69, "latency": 0.015}}
+{"timestamp": "2026-11-02T21:36:28.580880", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0012"}}
+{"timestamp": "2026-11-02T21:36:28.609449", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0012", "priority": "CRITICAL", "latency": 0.028}}
+{"timestamp": "2026-11-02T21:36:28.671929", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0012", "rapid_movement": true, "structuring": true, "cycles": false, "latency": 0.06}}
+{"timestamp": "2026-11-02T21:36:28.702640", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0012", "typologies": ["STRUCTURING / SMURFING", "BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:36:28.717568", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0012", "status": "AUTO_ESCALATED", "composite_confidence": 0.683, "latency": 0.014}}
+{"timestamp": "2026-11-02T21:36:28.719567", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0013"}}
+{"timestamp": "2026-11-02T21:36:28.733202", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0013", "priority": "CRITICAL", "latency": 0.014}}
+{"timestamp": "2026-11-02T21:36:28.797008", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0013", "rapid_movement": true, "structuring": false, "cycles": true, "latency": 0.062}}
+{"timestamp": "2026-11-02T21:36:28.828354", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0013", "typologies": ["CIRCULAR FLOW / ROUND-TRIPPING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:36:28.844159", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0013", "status": "AUTO_ESCALATED", "composite_confidence": 0.681, "latency": 0.015}}
+{"timestamp": "2026-11-02T21:36:28.848141", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0014"}}
+{"timestamp": "2026-11-02T21:36:28.875754", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0014", "priority": "HIGH", "latency": 0.027}}
+{"timestamp": "2026-11-02T21:36:28.937227", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0014", "rapid_movement": false, "structuring": false, "cycles": false, "latency": 0.059}}
+{"timestamp": "2026-11-02T21:36:28.967856", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0014", "typologies": ["BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:36:28.982530", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0014", "status": "PENDING_HUMAN_REVIEW", "composite_confidence": 0.545, "latency": 0.015}}
+{"timestamp": "2026-11-02T21:36:28.984406", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0015"}}
+{"timestamp": "2026-11-02T21:36:28.998307", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0015", "priority": "HIGH", "latency": 0.014}}
+{"timestamp": "2026-11-02T21:36:29.062496", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0015", "rapid_movement": false, "structuring": false, "cycles": false, "latency": 0.062}}
+{"timestamp": "2026-11-02T21:36:29.093033", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0015", "typologies": ["BIPARTITE MULTI-TIER LAYERING"], "policy": "FILE_SAR_AND_ESCALATE", "latency": 0.031}}
+{"timestamp": "2026-11-02T21:36:29.109028", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0015", "status": "PENDING_HUMAN_REVIEW", "composite_confidence": 0.555, "latency": 0.015}}
+{"timestamp": "2026-11-02T21:36:29.111037", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0016"}}
+{"timestamp": "2026-11-02T21:36:29.124096", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0016", "priority": "LOW", "latency": 0.013}}
+{"timestamp": "2026-11-02T21:36:29.162244", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0016", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.037}}
+{"timestamp": "2026-11-02T21:36:29.186614", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0016", "typologies": ["BENIGN_TRANSACTION_PATTERN"], "policy": "CLOSE_FALSE_POSITIVE", "latency": 0.024}}
+{"timestamp": "2026-11-02T21:36:29.202281", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0016", "status": "AUTO_CLOSED", "composite_confidence": 0.462, "latency": 0.015}}
+{"timestamp": "2026-11-02T21:36:29.204298", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0017"}}
+{"timestamp": "2026-11-02T21:36:29.216743", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0017", "priority": "LOW", "latency": 0.012}}
+{"timestamp": "2026-11-02T21:36:29.280659", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0017", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.062}}
+{"timestamp": "2026-11-02T21:36:29.312656", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0017", "typologies": ["BENIGN_TRANSACTION_PATTERN"], "policy": "CLOSE_FALSE_POSITIVE", "latency": 0.031}}
+{"timestamp": "2026-11-02T21:36:29.328883", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0017", "status": "AUTO_CLOSED", "composite_confidence": 0.462, "latency": 0.015}}
+{"timestamp": "2026-11-02T21:36:29.330898", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0018"}}
+{"timestamp": "2026-11-02T21:36:29.343244", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0018", "priority": "LOW", "latency": 0.011}}
+{"timestamp": "2026-11-02T21:36:29.404345", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0018", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.061}}
+{"timestamp": "2026-11-02T21:36:29.436535", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0018", "typologies": ["BENIGN_TRANSACTION_PATTERN"], "policy": "CLOSE_FALSE_POSITIVE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:36:29.452041", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0018", "status": "AUTO_CLOSED", "composite_confidence": 0.462, "latency": 0.013}}
+{"timestamp": "2026-11-02T21:36:29.454976", "event_type": "PIPELINE_START", "data": {"case_id": "CASE_0019"}}
+{"timestamp": "2026-11-02T21:36:29.482055", "event_type": "TRIAGE_COMPLETE", "data": {"case_id": "CASE_0019", "priority": "LOW", "latency": 0.027}}
+{"timestamp": "2026-11-02T21:36:29.560570", "event_type": "INVESTIGATION_COMPLETE", "data": {"case_id": "CASE_0019", "rapid_movement": true, "structuring": false, "cycles": false, "latency": 0.077}}
+{"timestamp": "2026-11-02T21:36:29.591253", "event_type": "COMPLIANCE_COMPLETE", "data": {"case_id": "CASE_0019", "typologies": ["BENIGN_TRANSACTION_PATTERN"], "policy": "CLOSE_FALSE_POSITIVE", "latency": 0.03}}
+{"timestamp": "2026-11-02T21:36:29.607403", "event_type": "SUMMARY_COMPLETE", "data": {"case_id": "CASE_0019", "status": "AUTO_CLOSED", "composite_confidence": 0.462, "latency": 0.015}}

@@ -1,0 +1,333 @@
+{
+  "case_id": "CASE_0002",
+  "timestamp": "2026-11-02 21:36:27",
+  "priority": "CRITICAL",
+  "status": "AUTO_ESCALATED",
+  "risk_score": 100.0,
+  "risk_level": "CRITICAL",
+  "accounts_involved": [
+    "SG_MULE_18_0",
+    "SG_MULE_18_1",
+    "SG_MULE_18_2",
+    "SG_SINK_18",
+    "SG_SRC_18"
+  ],
+  "transactions_involved": [
+    "TX_010590",
+    "TX_010595",
+    "TX_010598",
+    "TX_010672",
+    "TX_010768",
+    "TX_010817"
+  ],
+  "total_amount_usd": 143801.99,
+  "time_span_hours": 13.32,
+  "matched_typologies": [
+    "RAPID FAN-OUT DISPERSION",
+    "SCATTER-GATHER BIPARTITE FUNNEL",
+    "BIPARTITE MULTI-TIER LAYERING"
+  ],
+  "evidence_items": [
+    {
+      "evidence_id": "EV_TX_010590",
+      "type": "TRANSACTION_RECORD",
+      "reference": "TX_010590",
+      "description": "Audited transaction TX_010590 forming part of suspicious flow."
+    },
+    {
+      "evidence_id": "EV_TX_010595",
+      "type": "TRANSACTION_RECORD",
+      "reference": "TX_010595",
+      "description": "Audited transaction TX_010595 forming part of suspicious flow."
+    },
+    {
+      "evidence_id": "EV_TX_010598",
+      "type": "TRANSACTION_RECORD",
+      "reference": "TX_010598",
+      "description": "Audited transaction TX_010598 forming part of suspicious flow."
+    },
+    {
+      "evidence_id": "EV_TX_010672",
+      "type": "TRANSACTION_RECORD",
+      "reference": "TX_010672",
+      "description": "Audited transaction TX_010672 forming part of suspicious flow."
+    },
+    {
+      "evidence_id": "EV_SG_MULE_18_0",
+      "type": "ACCOUNT_LEDGER",
+      "reference": "SG_MULE_18_0",
+      "description": "Entity SG_MULE_18_0 showing rapid transit and high pass-through velocity."
+    },
+    {
+      "evidence_id": "EV_SG_MULE_18_1",
+      "type": "ACCOUNT_LEDGER",
+      "reference": "SG_MULE_18_1",
+      "description": "Entity SG_MULE_18_1 showing rapid transit and high pass-through velocity."
+    },
+    {
+      "evidence_id": "EV_SG_MULE_18_2",
+      "type": "ACCOUNT_LEDGER",
+      "reference": "SG_MULE_18_2",
+      "description": "Entity SG_MULE_18_2 showing rapid transit and high pass-through velocity."
+    }
+  ],
+  "rag_citations": [
+    {
+      "chunk_id": "CHUNK_044",
+      "source_doc": "14_sar_filing_criteria.md",
+      "title": "Suspicious Activity Report (SAR) & STR Criteria",
+      "relevance_score": 0.3496,
+      "snippet": "# Suspicious Activity Report (SAR) & STR Criteria..."
+    },
+    {
+      "chunk_id": "CHUNK_001",
+      "source_doc": "01_aml_stages.md",
+      "title": "AML Stages: Placement, Layering, and Integration",
+      "relevance_score": 0.2648,
+      "snippet": "# AML Stages: Placement, Layering, and Integration..."
+    },
+    {
+      "chunk_id": "CHUNK_003",
+      "source_doc": "01_aml_stages.md",
+      "title": "AML Stages: Placement, Layering, and Integration",
+      "relevance_score": 0.1658,
+      "snippet": "## 2. Layering Stage\nLayering obscures the audit trail and decouples the funds from their illicit origin through complex chains of transactions.\n- Common vectors: rapid wire transf..."
+    }
+  ],
+  "sar_narrative": "SUSPICIOUS ACTIVITY REPORT INVESTIGATION DOSSIER\nCase Identifier: CASE_0002\nTarget Account(s): SG_MULE_18_0, SG_MULE_18_1, SG_MULE_18_2, SG_SINK_18, SG_SRC_18\nTotal Cumulative Volume: $143,801.99 USD across 6 transactions spanning 13.32 hours.\n\n1. Executive Summary:\nMulti-agent forensic intelligence has flagged a coordinated transaction pattern exhibiting RAPID FAN-OUT DISPERSION, SCATTER-GATHER BIPARTITE FUNNEL, BIPARTITE MULTI-TIER LAYERING. Detection models assign a cumulative illicit probability of 0.9999.\n\n2. Transaction Forensics:\nIdentified rapid temporal cascading across 5 accounts.\n\n3. Network Topology Analysis:\nIdentified high-velocity outward dispersion radiating across 5 counterparties. Network topology reveals staged multi-hop layering isolating primary beneficiaries.\n\n4. Compliance & Regulatory Violations:\nCompliance review matched 3 statutory typologies: RAPID FAN-OUT DISPERSION, SCATTER-GATHER BIPARTITE FUNNEL, BIPARTITE MULTI-TIER LAYERING. Identified 4 regulatory rule breaches. Recommended Policy: FILE_SAR_AND_ESCALATE.\nApplicable statutes: RULE_FAN_OUT_01 (Rapid Mule Dispersal), RULE_SCATTER_GATHER_01 (Layering Conduits), RULE_BIPARTITE_01 (Layering Insulation), RULE_HIGH_VALUE_01 (Mandatory Senior Review).\n\n5. Decision & Operational Disposition:\nDisposition: AUTO_ESCALATED. Rationale: High composite confidence (0.72 >= 0.60) with unanimous multi-agent corroboration. Automated SAR Escalation.",
+  "risk_reasoning": "Case CASE_0002 assessed at CRITICAL risk (100.0/100). Primary risk factors include an aggregate volume of $143,801.99, confirmed RAPID FAN-OUT DISPERSION, SCATTER-GATHER BIPARTITE FUNNEL, BIPARTITE MULTI-TIER LAYERING, and high network amplification from GraphSAGE Message Passing.",
+  "composite_confidence": 0.724,
+  "confidence_breakdown": {
+    "model_margin": 1.0,
+    "model_agreement": 0.0,
+    "agent_consensus": 0.897,
+    "evidence_corroboration": 1.0,
+    "typology_clarity": 1.0
+  },
+  "routing_reason": "High composite confidence (0.72 >= 0.60) with unanimous multi-agent corroboration. Automated SAR Escalation.",
+  "agent_findings": {
+    "triage": {
+      "agent": "Triage Agent",
+      "summary": "Case classified as CRITICAL priority. Extreme aggregate transaction exposure ($143,801.99) with high illicit probability (1.00).",
+      "evidence_refs": [
+        "CASE_0002"
+      ],
+      "indicators": [
+        "Priority:CRITICAL",
+        "Amount:$143,802",
+        "Entities:5"
+      ],
+      "confidence": 0.92,
+      "tool_calls": [
+        {
+          "tool": "triage_rule_engine",
+          "priority": "CRITICAL"
+        }
+      ]
+    },
+    "transaction": {
+      "agent": "Transaction Investigation Agent",
+      "summary": "Identified rapid temporal cascading across 5 accounts.",
+      "evidence_refs": [
+        "TX_010590",
+        "TX_010595",
+        "TX_010598",
+        "TX_010672",
+        "TX_010768"
+      ],
+      "indicators": [
+        "Rapid Velocity: Transfers occurring in under 2 hours"
+      ],
+      "confidence": 0.88,
+      "tool_calls": [
+        {
+          "tool": "detect_rapid_movement",
+          "result": {
+            "detected": true,
+            "num_rapid_transitions": 5,
+            "rapid_events": [
+              {
+                "from_tx": "TX_010590",
+                "to_tx": "TX_010595",
+                "delta_minutes": 0.0,
+                "from_acc": "SG_SRC_18",
+                "to_acc": "SG_MULE_18_1",
+                "amount": 27664.18
+              },
+              {
+                "from_tx": "TX_010595",
+                "to_tx": "TX_010598",
+                "delta_minutes": 0.0,
+                "from_acc": "SG_SRC_18",
+                "to_acc": "SG_MULE_18_2",
+                "amount": 26910.0
+              },
+              {
+                "from_tx": "TX_010598",
+                "to_tx": "TX_010672",
+                "delta_minutes": 0.2,
+                "from_acc": "SG_SRC_18",
+                "to_acc": "SG_SINK_18",
+                "amount": 19716.11
+              },
+              {
+                "from_tx": "TX_010672",
+                "to_tx": "TX_010768",
+                "delta_minutes": 0.4,
+                "from_acc": "SG_MULE_18_0",
+                "to_acc": "SG_SINK_18",
+                "amount": 23372.8
+              },
+              {
+                "from_tx": "TX_010768",
+                "to_tx": "TX_010817",
+                "delta_minutes": 0.2,
+                "from_acc": "SG_MULE_18_1",
+                "to_acc": "SG_SINK_18",
+                "amount": 19942.73
+              }
+            ]
+          }
+        },
+        {
+          "tool": "detect_structuring",
+          "result": {
+            "detected": false,
+            "structured_transaction_count": 0,
+            "structured_transactions": [],
+            "reporting_threshold_usd": 10000.0
+          }
+        }
+      ]
+    },
+    "network": {
+      "agent": "Network Investigation Agent",
+      "summary": "Identified high-velocity outward dispersion radiating across 5 counterparties. Network topology reveals staged multi-hop layering isolating primary beneficiaries.",
+      "evidence_refs": [
+        "SG_MULE_18_0",
+        "SG_MULE_18_1",
+        "SG_MULE_18_2",
+        "SG_SINK_18",
+        "SG_SRC_18"
+      ],
+      "indicators": [
+        "Fan-Out Dispersion: Central node dispersing to multiple recipients",
+        "Fan-In Aggregation: Multiple feeders funneling funds to single sink",
+        "Multi-Tier Layering: Funds routed through intermediary buffer accounts"
+      ],
+      "confidence": 0.9,
+      "tool_calls": [
+        {
+          "tool": "find_cycles",
+          "result": {
+            "cycle_detected": false,
+            "num_cycles": 0,
+            "cycles": []
+          }
+        },
+        {
+          "tool": "detect_fan_in_out",
+          "result": {
+            "fan_in_detected": true,
+            "fan_out_detected": true,
+            "fan_in_accounts": [
+              {
+                "account": "SG_SINK_18",
+                "in_degree": 3,
+                "out_degree": 0
+              }
+            ],
+            "fan_out_accounts": [
+              {
+                "account": "SG_SRC_18",
+                "out_degree": 3,
+                "in_degree": 0
+              }
+            ]
+          }
+        },
+        {
+          "tool": "get_community",
+          "result": {
+            "num_nodes": 5,
+            "num_edges": 6,
+            "density": 0.3,
+            "is_strongly_connected": false
+          }
+        }
+      ]
+    },
+    "compliance": {
+      "agent": "AML Compliance Agent",
+      "summary": "Compliance review matched 3 statutory typologies: RAPID FAN-OUT DISPERSION, SCATTER-GATHER BIPARTITE FUNNEL, BIPARTITE MULTI-TIER LAYERING. Identified 4 regulatory rule breaches. Recommended Policy: FILE_SAR_AND_ESCALATE.",
+      "evidence_refs": [
+        "RULE_FAN_OUT_01 (Rapid Mule Dispersal)",
+        "RULE_SCATTER_GATHER_01 (Layering Conduits)",
+        "RULE_BIPARTITE_01 (Layering Insulation)",
+        "RULE_HIGH_VALUE_01 (Mandatory Senior Review)"
+      ],
+      "indicators": [
+        "Typology:RAPID FAN-OUT DISPERSION",
+        "Typology:SCATTER-GATHER BIPARTITE FUNNEL",
+        "Typology:BIPARTITE MULTI-TIER LAYERING"
+      ],
+      "confidence": 0.91,
+      "tool_calls": [
+        {
+          "tool": "rag_search",
+          "query": "AML typology red flags for SCATTER_GATHER structuring layering SAR filing criteria",
+          "hits": 3
+        }
+      ]
+    }
+  },
+  "shap_reasons": [
+    {
+      "feature": "sender_out_degree",
+      "importance": 7.0806
+    },
+    {
+      "feature": "receiver_in_degree",
+      "importance": 1.4898
+    },
+    {
+      "feature": "log_amount",
+      "importance": 0.1272
+    },
+    {
+      "feature": "sender_pagerank",
+      "importance": 0.0301
+    }
+  ],
+  "gnn_explanation": {
+    "gnn_layer": "GraphSAGE Message Passing",
+    "top_influential_edges": [
+      {
+        "source": "SG_MULE_18_0",
+        "target": "SG_SINK_18",
+        "weight": 19716.11,
+        "influence_score": 0.88
+      },
+      {
+        "source": "SG_MULE_18_1",
+        "target": "SG_SINK_18",
+        "weight": 23372.8,
+        "influence_score": 0.88
+      },
+      {
+        "source": "SG_MULE_18_2",
+        "target": "SG_SINK_18",
+        "weight": 19942.73,
+        "influence_score": 0.88
+      },
+      {
+        "source": "SG_SRC_18",
+        "target": "SG_MULE_18_0",
+        "weight": 26196.17,
+        "influence_score": 0.88
+      }
+    ],
+    "graph_amplification_factor": "1.35x increase over tabular baseline"
+  },
+  "llm_offline_mode": true
+}
