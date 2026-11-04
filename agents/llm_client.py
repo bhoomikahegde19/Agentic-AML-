@@ -90,3 +90,4 @@ def get_llm_reliability_stats() -> Dict[str, Any]:
         "avg_latency_seconds": avg_latency,
         "active_model": settings.llm_model,
     }
+

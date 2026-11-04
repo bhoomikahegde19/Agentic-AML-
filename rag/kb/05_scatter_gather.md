@@ -15,3 +15,4 @@ Funds move from an origin account -> spread across intermediary buffer accounts 
 2. Intermediary transit latency: funds reside in conduit accounts for less than 24 hours.
 3. Retention attrition: 2% to 5% loss across intermediate nodes, consistent with mule commissions.
 4. Absence of economic rationale for splitting and immediately recombining funds.
+

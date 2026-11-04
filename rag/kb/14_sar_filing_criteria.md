@@ -14,3 +14,4 @@ A Suspicious Activity Report (SAR) or Suspicious Transaction Report (STR) must b
 3. Chronological Flow of Funds: Precise timeline of debits, credits, channels, and amounts.
 4. Matched Typologies & Red Flags: Specific patterns (e.g. structuring, mule pass-through, cycles).
 5. Evidence & Law Enforcement Handoff: Specific transaction references and why the activity warrants investigation.
+

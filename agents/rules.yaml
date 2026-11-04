@@ -66,3 +66,4 @@ rules:
     severity: "CRITICAL"
     description: "Aggregate transaction exposure exceeds $100,000 threshold requiring senior compliance signoff."
     regulatory_reference: "RBI Master Direction / FinCEN SAR Filing Criteria"
+

@@ -9,3 +9,4 @@ Certain payment channels carry inherently elevated money laundering risks due to
 2. Wire Transfers: Fast international movement; high risk when routed through intermediary correspondent banks in non-FATF compliant jurisdictions.
 3. Prepaid Cards and Hawala: Non-bank value transfer systems that bypass traditional SWIFT/RTGS clearing networks.
 4. Cryptocurrencies / Virtual Asset Service Providers (VASPs): Pseudonymous settlement; frequent integration vector via mixing services.
+

@@ -74,3 +74,4 @@ def run_network_agent(case_data: Dict[str, Any]) -> NetworkAgentOutput:
     user_prompt = f"Case accounts={len(accounts)}. Cycles={cycles_found}, Fan-Out={fan_out}, Fan-In={fan_in}, Bipartite={bipartite}. Summarize graph risk."
 
     return query_llm_structured(sys_prompt, user_prompt, NetworkAgentOutput, fallback)
+

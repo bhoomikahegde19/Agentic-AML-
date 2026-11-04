@@ -14,3 +14,4 @@ Key Recommendations:
 3. Sudden surge in transaction volume following prolonged inactivity.
 4. Circular fund flows with no apparent economic gain.
 5. Involvements of entities or individuals on sanction lists (OFAC, UN, EU).
+

@@ -10,3 +10,4 @@ A money mule is an individual or entity recruited (knowingly or unwittingly) to 
 3. Sleeping Accounts: Dormant accounts that suddenly reactivate with large transaction spikes.
 4. Retention Fee: The account retains a recurring commission (typically 5% to 15%) while relaying the residual balance.
 5. Account Age Anomaly: Newly opened accounts with high velocity from day 1, or student/unemployed profiles handling millions.
+

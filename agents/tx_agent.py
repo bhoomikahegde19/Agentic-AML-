@@ -67,3 +67,4 @@ def run_transaction_agent(case_data: Dict[str, Any]) -> TransactionAgentOutput:
     user_prompt = f"Case transactions={len(tx_ids)}, Total=${tot_amt:.2f}. Structuring={is_struct}, Rapid Movement={is_rapid}. Summarize transaction anomalies."
 
     return query_llm_structured(sys_prompt, user_prompt, TransactionAgentOutput, fallback)
+

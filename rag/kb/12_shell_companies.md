@@ -9,3 +9,4 @@ Shell corporations are corporate vehicles possessing no significant physical ope
 2. Nominal directors with no domain experience, often acting as nominee signatories across dozens of companies.
 3. Transactions involve vague, multi-million invoicing (e.g. "management fees", "advisory retains", "intellectual property royalties").
 4. Lack of normal operational expenses (no office lease, no utility bills, no salaried payroll).
+

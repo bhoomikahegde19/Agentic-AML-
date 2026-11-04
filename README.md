@@ -225,3 +225,4 @@ Agentic AML/
 1. **Benchmark Scale:** Evaluated on the IBM AML HI-Small dataset (~12,000 transactions). Future major project phases will scale to HI-Medium (3.2M) and HI-Large.
 2. **Graph Infrastructure:** GNN edge classification currently executes via local PyTorch message-passing layers. Enterprise deployment will transition to a distributed Neo4j cluster.
 3. **Knowledge Base Domain Certification:** The 20 compliance markdown documents reflect international FATF and Indian PMLA guidelines, but require final formal sign-off by a certified ACAMS compliance officer.
+

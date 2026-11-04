@@ -96,3 +96,4 @@ if __name__ == "__main__":
     in_path = project_root / args.input
     out_path = project_root / args.output
     parse_patterns(in_path, out_path)
+

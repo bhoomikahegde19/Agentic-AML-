@@ -61,3 +61,4 @@ def test_confidence_routing_signal_conflict_to_human():
         typology="BORDERLINE_SUSPICION",
     )
     assert "Human Investigator" in reason
+

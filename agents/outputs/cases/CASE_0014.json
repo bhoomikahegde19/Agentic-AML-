@@ -2,7 +2,7 @@
   "case_id": "CASE_0014",
   "timestamp": "2026-11-02 21:36:28",
   "priority": "HIGH",
-  "status": "PENDING_HUMAN_REVIEW",
+  "status": "CLOSE_ALERT",
   "risk_score": 54.0,
   "risk_level": "MEDIUM",
   "accounts_involved": [
@@ -216,5 +216,10 @@
     "top_influential_edges": [],
     "graph_amplification_factor": "1.35x increase over tabular baseline"
   },
-  "llm_offline_mode": true
+  "llm_offline_mode": true,
+  "human_decision": {
+    "action": "CLOSE_ALERT",
+    "analyst_id": "ANALYST_POC",
+    "notes": "asxjaxjkx"
+  }
 }

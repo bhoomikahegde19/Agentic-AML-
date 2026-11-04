@@ -84,3 +84,4 @@ class CaseDossier(BaseModel):
     shap_reasons: List[Dict[str, Any]]
     gnn_explanation: Dict[str, Any]
     llm_offline_mode: bool = False
+

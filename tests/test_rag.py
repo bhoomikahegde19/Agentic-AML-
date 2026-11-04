@@ -27,3 +27,4 @@ def test_rag_search_returns_citations():
         assert "title" in h
         assert "score" in h
         assert h["score"] >= 0.0
+

@@ -15,3 +15,4 @@ Layering obscures the audit trail and decouples the funds from their illicit ori
 Integration re-injects layered funds into the economy appearing completely legitimate.
 - Common vectors: real estate purchases, commercial investments, fictitious invoices, luxury assets.
 - Red flags: sudden injection of capital from unverified corporate shells.
+

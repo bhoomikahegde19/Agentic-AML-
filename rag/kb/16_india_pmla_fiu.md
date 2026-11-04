@@ -17,3 +17,4 @@ Key Reports:
 - Mandates continuous risk categorization (Low, Medium, High).
 - Stringent monitoring of Politically Exposed Persons (PEPs) and non-face-to-face onboarding.
 - Periodic re-KYC (every 2 years for high risk, 8 for medium, 10 for low).
+

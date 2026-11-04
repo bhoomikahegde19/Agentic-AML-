@@ -51,7 +51,7 @@ init_db()
 
 app = FastAPI(
     title="Agentic AML Intelligence Engine API",
-    description="Multi-Agent AML Forensic Platform - DSCE Bangalore",
+    description="Multi-Agent AML Forensic Platform",
     version="1.0.0",
 )
 
@@ -67,7 +67,7 @@ app.add_middleware(
 class DecisionRequest(BaseModel):
     case_id: str
     decision: str  # APPROVE_SAR, ESCALATE_SENIOR, CLOSE_ALERT
-    analyst_id: str = "ANALYST_POC"
+    analyst_id: str = "ANALYST_01"
     notes: Optional[str] = None
 
 
@@ -104,20 +104,11 @@ def get_overview() -> Dict[str, Any]:
             "typology_accuracy": eval_data.get("typology_accuracy", 0.42),
             "case_recall": eval_data.get("case_level_recall", 0.52),
         },
-        "academic_metadata": {
-            "institution": "Dayananda Sagar College of Engineering (DSCE), Bangalore",
-            "department": "Artificial Intelligence & Machine Learning (AI&ML)",
-            "project_title": "Agentic AML: Multi-Agent Intelligence for Money Laundering Investigation",
-            "team": [
-                "Aditya B Rawanawar",
-                "Bhoomika Hegde",
-                "Jayashreedevi K T",
-                "Manasa M",
-            ],
-            "guides": [
-                {"role": "Guide", "name": "Dr. Aruna M. G."},
-                {"role": "Co-Guide", "name": "Mr. Basudev Panda"},
-            ],
+        "system_metadata": {
+            "system_name": "Agentic AML",
+            "version": "1.0.0",
+            "description": "Multi-Agent Intelligence for Money Laundering Investigation",
+            "architecture": "Hybrid Tabular-GNN Ensemble with Multi-Agent Orchestration and RAG",
         },
     }
 
@@ -309,6 +300,7 @@ def get_decisions() -> List[Dict[str, Any]]:
 
 
 @app.get("/api/report/{case_id}.pdf")
+@app.get("/api/cases/{case_id}/report.pdf")
 def get_case_pdf_report(case_id: str):
     c_file = PROJECT_ROOT / "agents" / "outputs" / "cases" / f"{case_id}.json"
     if not c_file.exists():
@@ -480,3 +472,4 @@ async def serve_spa(full_path: str):
             "/api/architecture",
         ],
     })
+

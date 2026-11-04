@@ -36,3 +36,4 @@ def test_alerts_dataset_contains_diverse_typologies():
 
     typologies = set(df["typology_hint"])
     assert len(typologies) >= 4, f"Expected at least 4 typologies, found {len(typologies)}"
+

@@ -13,3 +13,4 @@ Structuring (often called smurfing when coordinated across multiple runners) inv
 2. Multiple individuals depositing cash into a single master account on the same day or across proximate branches.
 3. Rapid withdrawal or wire transfer immediately following structured accumulation.
 4. Total aggregate volume over 24-72 hours significantly exceeds the account holder's declared profile.
+

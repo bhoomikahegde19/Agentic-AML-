@@ -126,15 +126,20 @@ class Settings:
         self._last_ollama_check_time: float = 0.0
 
     def check_ollama_status(self) -> Dict[str, Any]:
-        """Check if local Ollama daemon is active with TTL caching to avoid repeated socket delays."""
+        """Check if local Ollama daemon is active with TTL caching and fast socket probe."""
         import time
+        import socket
         now = time.time()
-        if self._cached_ollama_status is not None and (now - self._last_ollama_check_time) < 5.0:
+        if self._cached_ollama_status is not None and (now - self._last_ollama_check_time) < 10.0:
             return self._cached_ollama_status
 
         self._last_ollama_check_time = now
         try:
-            resp = requests.get(f"{self.ollama_host}/api/tags", timeout=1.0)
+            # Fast socket probe on port 11434 with 0.2s timeout to avoid sandbox network hang
+            with socket.create_connection(("127.0.0.1", 11434), timeout=0.2):
+                pass
+
+            resp = requests.get(f"{self.ollama_host}/api/tags", timeout=(0.5, 1.0))
             if resp.status_code == 200:
                 models = [m.get("name") for m in resp.json().get("models", [])]
                 res = {
@@ -158,6 +163,8 @@ class Settings:
                 "target_model_present": False,
                 "embed_model_present": False,
             }
+            self._cached_ollama_status = res
+            return res
             self._cached_ollama_status = res
             return res
         res = {

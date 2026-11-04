@@ -36,30 +36,30 @@ def generate_case_pdf(dossier: Dict[str, Any]) -> bytes:
 
     styles = getSampleStyleSheet()
 
-    # Custom styles
+    # Custom styles adhering to modern analytics-product look
     title_style = ParagraphStyle(
         "DocTitle",
         parent=styles["Normal"],
         fontName="Helvetica-Bold",
-        fontSize=18,
-        leading=22,
+        fontSize=16,
+        leading=20,
         textColor=colors.HexColor("#0f172a"),
     )
     subtitle_style = ParagraphStyle(
         "DocSubtitle",
         parent=styles["Normal"],
         fontName="Helvetica",
-        fontSize=10,
-        leading=14,
+        fontSize=9,
+        leading=13,
         textColor=colors.HexColor("#475569"),
     )
     h2_style = ParagraphStyle(
         "SectionHeader",
         parent=styles["Normal"],
         fontName="Helvetica-Bold",
-        fontSize=12,
-        leading=16,
-        textColor=colors.HexColor("#0284c7"),
+        fontSize=11,
+        leading=15,
+        textColor=colors.HexColor("#4f46e5"),
         spaceBefore=12,
         spaceAfter=6,
     )
@@ -83,15 +83,15 @@ def generate_case_pdf(dossier: Dict[str, Any]) -> bytes:
     story = []
 
     # Header Banner
-    story.append(Paragraph("AGENTIC AML // FINANCIAL INTELLIGENCE DOSSIER", title_style))
+    story.append(Paragraph("AGENTIC AML // FINANCIAL INVESTIGATION REPORT", title_style))
     story.append(
         Paragraph(
-            "Major Project Research POC | Dept of AI&ML, DSCE Bangalore | CONFIDENTIAL SAR ADVISORY",
+            "Automated Multi-Agent Forensic Investigation Dossier | Confidential Regulatory Compliance",
             subtitle_style,
         )
     )
-    story.append(Spacer(1, 10))
-    story.append(HRFlowable(width="100%", thickness=1.5, color=colors.HexColor("#0284c7"), spaceAfter=15))
+    story.append(Spacer(1, 8))
+    story.append(HRFlowable(width="100%", thickness=1, color=colors.HexColor("#4f46e5"), spaceAfter=14))
 
     # Key Metadata Table
     case_id = dossier.get("case_id", "N/A")
@@ -156,12 +156,12 @@ def generate_case_pdf(dossier: Dict[str, Any]) -> bytes:
         t_cite = Table(cite_data, colWidths=[70, 160, 300])
         t_cite.setStyle(
             TableStyle([
-                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#0284c7")),
-                ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#F4F4F2")),
+                ("TEXTCOLOR", (0, 0), (-1, 0), colors.HexColor("#1C1917")),
                 ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
                 ("BOTTOMPADDING", (0, 0), (-1, 0), 4),
                 ("TOPPADDING", (0, 0), (-1, 0), 4),
-                ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#cbd5e1")),
+                ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#E7E5E4")),
                 ("LEFTPADDING", (0, 0), (-1, -1), 6),
             ])
         )
@@ -180,15 +180,15 @@ def generate_case_pdf(dossier: Dict[str, Any]) -> bytes:
     story.append(Paragraph("4. Human Investigator Sign-Off & Audit Trail", h2_style))
     audit_data = [
         ["Investigator ID", "Action", "Timestamp", "Supervisor Sign-Off"],
-        ["ANALYST_POC", status, timestamp, "DR. ARUNA M. G. (GUIDE)"],
+        ["ANALYST_01", status, timestamp, "COMPLIANCE SUPERVISOR / HEAD OF AUDIT"],
     ]
     t_audit = Table(audit_data, colWidths=[120, 140, 130, 140])
     t_audit.setStyle(
         TableStyle([
-            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#334155")),
-            ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#F4F4F2")),
+            ("TEXTCOLOR", (0, 0), (-1, 0), colors.HexColor("#1C1917")),
             ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
-            ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#94a3b8")),
+            ("GRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#E7E5E4")),
             ("TOPPADDING", (0, 0), (-1, -1), 5),
             ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
             ("LEFTPADDING", (0, 0), (-1, -1), 6),
@@ -198,3 +198,4 @@ def generate_case_pdf(dossier: Dict[str, Any]) -> bytes:
 
     doc.build(story)
     return buffer.getvalue()
+

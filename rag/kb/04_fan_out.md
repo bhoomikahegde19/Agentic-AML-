@@ -14,3 +14,4 @@ Fan-Out represents a dispersion mechanism in the layering stage where a single p
 2. Rapid succession of outbound payments (e.g. transfers spaced by less than 15 minutes).
 3. Payments pushed to disparate financial institutions and foreign jurisdictions.
 4. Total outflow approaches 95% to 100% of the initial credit amount.
+

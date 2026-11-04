@@ -26,12 +26,11 @@ export interface OverviewData {
     typology_accuracy: number
     case_recall: number
   }
-  academic_metadata: {
-    institution: string
-    department: string
-    project_title: string
-    team: string[]
-    guides: Array<{ role: string; name: string }>
+  system_metadata?: {
+    system_name: string
+    version: string
+    description: string
+    architecture: string
   }
 }
 
@@ -163,3 +162,4 @@ export const useAmlStore = create<AmlState>((set, get) => ({
     return false
   },
 }))
+

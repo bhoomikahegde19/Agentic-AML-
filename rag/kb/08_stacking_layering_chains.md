@@ -13,3 +13,4 @@ Stacking involves transmitting funds along an extended linear chain of consecuti
 1. Pass-through ratio within [0.95, 1.05] along every intermediary hop.
 2. Intermediary accounts frequently registered in diverse jurisdictions or across different banking institutions to break automated inter-bank visibility.
 3. Lack of organic transaction activity on intermediate accounts other than relaying the primary sum.
+

@@ -14,7 +14,7 @@ if str(PROJECT_ROOT) not in sys.path:
 if __name__ == "__main__":
     print("=" * 60)
     print("  AGENTIC AML: Multi-Agent Intelligence Engine")
-    print("  Major Project POC | Dept of AI&ML, DSCE Bangalore")
+    print("  Multi-Agent Intelligence for Money Laundering Investigation")
     print("  Server launching on: http://127.0.0.1:8000")
     print("  API Documentation:   http://127.0.0.1:8000/docs")
     print("=" * 60)
@@ -25,3 +25,4 @@ if __name__ == "__main__":
         reload=False,
         log_level="info",
     )
+

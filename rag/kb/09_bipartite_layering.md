@@ -12,3 +12,4 @@ Bipartite layering structures funds movement across two mutually disjoint sets o
 ## Detection Rules
 1. High clustering coefficient within the local projection.
 2. Intermediary accounts exhibit shell characteristics (recently opened, no domestic utility payments, minimal KYC documentation).
+

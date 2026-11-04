@@ -56,3 +56,4 @@ def run_triage_agent(case_data: Dict[str, Any]) -> TriageOutput:
     user_prompt = f"Case {case_id}: Total Amount=${amount:.2f}, Max Score={score:.4f}, Accounts={num_accs}, Typology Hint={typology_hint}. Justify priority {priority}."
 
     return query_llm_structured(sys_prompt, user_prompt, TriageOutput, fallback)
+

@@ -306,3 +306,4 @@ if __name__ == "__main__":
     in_csv = project_root / args.input
     out_dir = project_root / args.output_dir
     run_pipeline(in_csv, out_dir)
+

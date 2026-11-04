@@ -48,3 +48,4 @@ def test_past_only_features_consistency():
     assert (first_senders["sender_tx_count_so_far"] == 0).all(), (
         "Non-zero sender_tx_count_so_far detected on first sender occurrence!"
     )
+

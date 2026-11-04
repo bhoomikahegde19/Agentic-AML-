@@ -9,3 +9,4 @@ An Ultimate Beneficial Owner (UBO) is the natural person who ultimately owns or 
 2. Nominee shareholders and nominee corporate directors concealing true controllers.
 3. Bearer shares and complex trust arrangements.
 4. Circular ownership trees where Company X is owned by Company Y, which is owned by Company X.
+

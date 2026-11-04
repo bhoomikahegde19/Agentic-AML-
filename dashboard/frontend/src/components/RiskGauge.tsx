@@ -3,58 +3,42 @@ import React from 'react'
 interface RiskGaugeProps {
   score: number // 0 to 100
   level: string // CRITICAL, HIGH, MEDIUM, LOW
-  size?: number
+  className?: string
 }
 
-export const RiskGauge: React.FC<RiskGaugeProps> = ({ score, level, size = 160 }) => {
-  const strokeWidth = 12
-  const radius = (size - strokeWidth) / 2
-  const circumference = 2 * Math.PI * radius
-  const strokeDashoffset = circumference - (score / 100) * circumference
+export const RiskGauge: React.FC<RiskGaugeProps> = ({ score, level, className = '' }) => {
+  const normalizedScore = Math.min(100, Math.max(0, score))
 
-  let strokeColor = '#10b981' // green
-  if (score >= 80) strokeColor = '#ef4444' // red
-  else if (score >= 65) strokeColor = '#f97316' // orange
-  else if (score >= 45) strokeColor = '#f59e0b' // amber
+  const isHigh = normalizedScore >= 70 || level === 'HIGH' || level === 'CRITICAL'
+  const isMedium = !isHigh && (normalizedScore >= 40 || level === 'MEDIUM')
+
+  const barColor = isHigh ? 'bg-[#F87171]' : isMedium ? 'bg-[#FBBF24]' : 'bg-[#34D399]'
+  const badgeClasses = isHigh
+    ? 'bg-[#F87171]/10 text-[#F87171] border-[#F87171]/25'
+    : isMedium
+    ? 'bg-[#FBBF24]/10 text-[#FBBF24] border-[#FBBF24]/25'
+    : 'bg-[#34D399]/10 text-[#34D399] border-[#34D399]/25'
 
   return (
-    <div className="relative flex flex-col items-center justify-center" style={{ width: size, height: size }}>
-      <svg width={size} height={size} className="rotate-[-90deg]">
-        {/* Background track */}
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          stroke="rgba(255, 255, 255, 0.08)"
-          strokeWidth={strokeWidth}
-          fill="transparent"
+    <div className={`w-full max-w-xs ${className}`}>
+      <div className="flex items-center justify-between mb-1.5">
+        <span className="text-xs text-[#94A3B8]">Risk Score</span>
+        <div className="flex items-center gap-2">
+          <span
+            className={`text-[11px] font-mono px-2 py-0.5 rounded border font-medium ${badgeClasses}`}
+          >
+            {level}
+          </span>
+          <span className="font-mono text-sm font-semibold text-[#E5E7EB] tabular-nums">
+            {normalizedScore.toFixed(0)}/100
+          </span>
+        </div>
+      </div>
+      <div className="w-full h-2 bg-slate-800/90 border border-slate-700/50 rounded-full overflow-hidden">
+        <div
+          className={`h-full rounded-full transition-all duration-500 ${barColor}`}
+          style={{ width: `${normalizedScore}%` }}
         />
-        {/* Animated value arc */}
-        <circle
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          stroke={strokeColor}
-          strokeWidth={strokeWidth}
-          strokeDasharray={circumference}
-          strokeDashoffset={strokeDashoffset}
-          strokeLinecap="round"
-          fill="transparent"
-          className="transition-all duration-1000 ease-out"
-          style={{
-            filter: `drop-shadow(0 0 10px ${strokeColor}66)`,
-          }}
-        />
-      </svg>
-
-      {/* Center content */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-        <span className="text-3xl font-extrabold tracking-tight font-mono text-white">
-          {score.toFixed(0)}
-        </span>
-        <span className="text-[10px] font-mono tracking-widest uppercase font-bold" style={{ color: strokeColor }}>
-          {level}
-        </span>
       </div>
     </div>
   )

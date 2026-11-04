@@ -9,3 +9,4 @@ Rapid fund movement occurs when capital enters and exits an account or cluster w
 2. Holding period: < 2 hours between credit settlement and debit initiation.
 3. Burst activity: sudden bursts of 10+ transactions followed by complete inactivity.
 4. Absence of legitimate commercial rhythm (e.g. nocturnal operations, holiday executions).
+

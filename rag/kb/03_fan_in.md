@@ -14,3 +14,4 @@ Fan-In describes a network pattern where numerous disparate sender accounts tran
 2. Distinct, unrelated counterparties with no shared commercial nexus.
 3. Account history demonstrates minimal historical activity prior to the sudden spike in inward transfers.
 4. Minimal residual balance remaining once outbound consolidation executes.
+

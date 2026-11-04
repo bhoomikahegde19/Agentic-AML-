@@ -105,3 +105,4 @@ def run_compliance_agent(
     user_prompt = f"Case Typology={typology_hint}, Amount=${tot_amt:.2f}, Matched={matched_typologies}. Validate SAR filing requirements."
 
     return query_llm_structured(sys_prompt, user_prompt, ComplianceAgentOutput, fallback)
+

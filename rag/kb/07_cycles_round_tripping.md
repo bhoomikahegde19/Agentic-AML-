@@ -18,3 +18,4 @@ Circular routing or round-tripping occurs when funds leave an entity, travel thr
 1. Zero commercial friction or trade goods accompanying the circular capital flow.
 2. Invoices referencing generic "management consultancy services" or intangible software licenses.
 3. Transits through known non-cooperative offshore tax havens.
+

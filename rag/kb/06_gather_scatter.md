@@ -11,3 +11,4 @@ Gather-Scatter is the inverse of Scatter-Gather, commonly observed in syndicates
 1. Heavy inward velocity from disparate geographic sources followed immediately by outward bursts.
 2. The central node acts as an unregistered money service business (MSB).
 3. Zero sustained operating expenses or payroll typical of a genuine business.
+

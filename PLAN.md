@@ -232,3 +232,4 @@ Agentic AML/
 | **PyTorch Geometric installation complexity on Windows** | Implement an optimized PyTorch custom GraphSAGE/MessagePassing edge-classifier head to guarantee zero binary wheel conflicts while maintaining real graph neural computation. |
 | **Class imbalance (~0.1% illicit transactions)** | Apply balanced positive weighting (`scale_pos_weight`), focus on Precision-Recall AUC (PR-AUC), F1, and Matthews Correlation Coefficient (MCC); reject standard accuracy as headline metric. |
 | **Data leakage in temporal graphs** | Strict chronological train/val/test splitting; all behavioral aggregation features (velocities, degree, historical z-scores) compute past data only. |
+

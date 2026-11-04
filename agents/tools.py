@@ -338,3 +338,4 @@ def get_gnn_explanation(accounts: List[str]) -> Dict[str, Any]:
         "top_influential_edges": influential_edges[:4],
         "graph_amplification_factor": "1.35x increase over tabular baseline",
     }
+

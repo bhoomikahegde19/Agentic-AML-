@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { ZoomIn, ZoomOut, RotateCcw, Play, Pause, User, ArrowRight, ShieldAlert } from 'lucide-react'
+import { ZoomIn, ZoomOut, RotateCcw, Play, Pause, X } from 'lucide-react'
 
 interface NodeItem {
   id: string
@@ -39,23 +39,24 @@ export const NetworkGraphViewer: React.FC<NetworkGraphViewerProps> = ({
   const [isPlaying, setIsPlaying] = useState(false)
   const [timeStep, setTimeStep] = useState(100) // percentage
   const [zoom, setZoom] = useState(1.0)
+  const [offset, setOffset] = useState({ x: 0, y: 0 })
+  const isDraggingRef = useRef(false)
+  const dragStartRef = useRef({ x: 0, y: 0 })
 
-  // Simulation physics state
   const nodesRef = useRef<NodeItem[]>([])
 
   useEffect(() => {
-    // Layout initial nodes in a circle/force layout
     const width = 800
-    const height = 550
+    const height = 520
     const count = initialNodes.length || 1
 
     const positioned = initialNodes.map((n, i) => {
       const angle = (i / count) * 2 * Math.PI
-      const radius = n.is_suspicious ? 160 : 260
+      const radius = n.is_suspicious ? 150 : 230
       return {
         ...n,
-        x: width / 2 + Math.cos(angle) * radius + (Math.random() - 0.5) * 40,
-        y: height / 2 + Math.sin(angle) * radius + (Math.random() - 0.5) * 40,
+        x: width / 2 + Math.cos(angle) * radius,
+        y: height / 2 + Math.sin(angle) * radius,
         vx: 0,
         vy: 0,
       }
@@ -63,7 +64,24 @@ export const NetworkGraphViewer: React.FC<NetworkGraphViewerProps> = ({
     nodesRef.current = positioned
   }, [initialNodes])
 
-  // Canvas render loop
+  // Play timeline animation
+  useEffect(() => {
+    let interval: any
+    if (isPlaying) {
+      interval = setInterval(() => {
+        setTimeStep((prev) => {
+          if (prev >= 100) {
+            setIsPlaying(false)
+            return 100
+          }
+          return prev + 5
+        })
+      }, 400)
+    }
+    return () => clearInterval(interval)
+  }, [isPlaying])
+
+  // Render loop on canvas
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
@@ -76,16 +94,15 @@ export const NetworkGraphViewer: React.FC<NetworkGraphViewerProps> = ({
       ctx.clearRect(0, 0, canvas.width, canvas.height)
       ctx.save()
 
-      // Center and zoom
-      ctx.translate(canvas.width / 2, canvas.height / 2)
+      // Center, pan, and zoom
+      ctx.translate(canvas.width / 2 + offset.x, canvas.height / 2 + offset.y)
       ctx.scale(zoom, zoom)
       ctx.translate(-canvas.width / 2, -canvas.height / 2)
 
-      // Filter visible links based on time scrubber
       const activeLinkCount = Math.max(1, Math.floor((timeStep / 100) * links.length))
       const visibleLinks = links.slice(0, activeLinkCount)
 
-      // Draw Links
+      // 1. Draw Links
       visibleLinks.forEach((link) => {
         const sourceNode = nodesRef.current.find((n) => n.id === link.source)
         const targetNode = nodesRef.current.find((n) => n.id === link.target)
@@ -98,70 +115,81 @@ export const NetworkGraphViewer: React.FC<NetworkGraphViewerProps> = ({
         ctx.lineTo(targetNode.x!, targetNode.y!)
 
         if (isSusp) {
-          ctx.strokeStyle = '#ef4444' // red alert
-          ctx.lineWidth = 2.5
-          ctx.shadowColor = '#ef4444'
-          ctx.shadowBlur = 12
+          ctx.strokeStyle = '#F87171'
+          ctx.lineWidth = 2.2
+          ctx.shadowColor = 'rgba(248, 113, 113, 0.45)'
+          ctx.shadowBlur = 8
         } else {
-          ctx.strokeStyle = 'rgba(6, 182, 212, 0.35)' // cyan muted
-          ctx.lineWidth = 1.2
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)'
+          ctx.lineWidth = 1.0
           ctx.shadowBlur = 0
         }
         ctx.stroke()
         ctx.shadowBlur = 0
 
         // Arrow head
-        const headlen = 8
+        const headlen = 7
         const angle = Math.atan2(targetNode.y! - sourceNode.y!, targetNode.x! - sourceNode.x!)
         ctx.beginPath()
         ctx.moveTo(
-          targetNode.x! - Math.cos(angle) * 16,
-          targetNode.y! - Math.sin(angle) * 16
+          targetNode.x! - Math.cos(angle) * 14,
+          targetNode.y! - Math.sin(angle) * 14
         )
         ctx.lineTo(
-          targetNode.x! - Math.cos(angle) * 16 - headlen * Math.cos(angle - Math.PI / 6),
-          targetNode.y! - Math.sin(angle) * 16 - headlen * Math.sin(angle - Math.PI / 6)
+          targetNode.x! - Math.cos(angle) * 14 - headlen * Math.cos(angle - Math.PI / 6),
+          targetNode.y! - Math.sin(angle) * 14 - headlen * Math.sin(angle - Math.PI / 6)
         )
         ctx.lineTo(
-          targetNode.x! - Math.cos(angle) * 16 - headlen * Math.cos(angle + Math.PI / 6),
-          targetNode.y! - Math.sin(angle) * 16 - headlen * Math.sin(angle + Math.PI / 6)
+          targetNode.x! - Math.cos(angle) * 14 - headlen * Math.cos(angle + Math.PI / 6),
+          targetNode.y! - Math.sin(angle) * 14 - headlen * Math.sin(angle + Math.PI / 6)
         )
-        ctx.fillStyle = isSusp ? '#ef4444' : '#06b6d4'
+        ctx.fillStyle = isSusp ? '#F87171' : 'rgba(148, 163, 184, 0.4)'
         ctx.fill()
       })
 
-      // Draw Nodes
+      // 2. Draw Nodes
       nodesRef.current.forEach((node) => {
         const isCore = node.is_suspicious || highlightAccounts.includes(node.id)
         const isSelected = selectedNode?.id === node.id
-        const radius = isCore ? 14 : 9
+        const radius = isCore ? 12 : 8
 
-        // Outer glow
-        if (isCore) {
+        // Soft outer glow for selected or core nodes
+        if (isSelected) {
           ctx.beginPath()
-          ctx.arc(node.x!, node.y!, radius + 6, 0, 2 * Math.PI)
-          ctx.fillStyle = 'rgba(239, 68, 68, 0.2)'
+          ctx.arc(node.x!, node.y!, radius + 5, 0, 2 * Math.PI)
+          ctx.fillStyle = 'rgba(99, 102, 241, 0.25)'
+          ctx.fill()
+        } else if (isCore) {
+          ctx.beginPath()
+          ctx.arc(node.x!, node.y!, radius + 4, 0, 2 * Math.PI)
+          ctx.fillStyle = 'rgba(248, 113, 113, 0.18)'
           ctx.fill()
         }
 
         ctx.beginPath()
         ctx.arc(node.x!, node.y!, radius, 0, 2 * Math.PI)
-        ctx.fillStyle = isCore ? '#ef4444' : '#0e7490'
+
         if (isSelected) {
-          ctx.strokeStyle = '#eab308' // gold selection
-          ctx.lineWidth = 3
+          ctx.fillStyle = '#6366F1'
+          ctx.strokeStyle = '#22D3EE'
+          ctx.lineWidth = 2.5
+        } else if (isCore) {
+          ctx.fillStyle = '#F87171'
+          ctx.strokeStyle = 'rgba(248, 113, 113, 0.4)'
+          ctx.lineWidth = 2
         } else {
-          ctx.strokeStyle = isCore ? '#fee2e2' : '#22d3ee'
+          ctx.fillStyle = '#1E293B'
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.3)'
           ctx.lineWidth = 1.5
         }
         ctx.fill()
         ctx.stroke()
 
-        // Node label
+        // Label
         ctx.font = '10px JetBrains Mono'
-        ctx.fillStyle = '#f8fafc'
+        ctx.fillStyle = isSelected ? '#FFFFFF' : isCore ? '#FCA5A5' : '#94A3B8'
         ctx.textAlign = 'center'
-        ctx.fillText(node.label, node.x!, node.y! + radius + 14)
+        ctx.fillText(node.label, node.x!, node.y! + radius + 13)
       })
 
       ctx.restore()
@@ -169,17 +197,34 @@ export const NetworkGraphViewer: React.FC<NetworkGraphViewerProps> = ({
     }
 
     render()
-
     return () => cancelAnimationFrame(animId)
-  }, [links, timeStep, zoom, selectedNode, highlightAccounts])
+  }, [links, timeStep, zoom, offset, selectedNode, highlightAccounts])
 
-  // Canvas click to select node
+  const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    isDraggingRef.current = true
+    dragStartRef.current = { x: e.clientX - offset.x, y: e.clientY - offset.y }
+  }
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    if (!isDraggingRef.current) return
+    setOffset({
+      x: e.clientX - dragStartRef.current.x,
+      y: e.clientY - dragStartRef.current.y,
+    })
+  }
+
+  const handleMouseUp = () => {
+    isDraggingRef.current = false
+  }
+
   const handleCanvasClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current
     if (!canvas) return
     const rect = canvas.getBoundingClientRect()
-    const mouseX = (e.clientX - rect.left - canvas.width / 2) / zoom + canvas.width / 2
-    const mouseY = (e.clientY - rect.top - canvas.height / 2) / zoom + canvas.height / 2
+    const mouseX =
+      (e.clientX - rect.left - (canvas.width / 2 + offset.x)) / zoom + canvas.width / 2
+    const mouseY =
+      (e.clientY - rect.top - (canvas.height / 2 + offset.y)) / zoom + canvas.height / 2
 
     const clicked = nodesRef.current.find((n) => {
       const dx = n.x! - mouseX
@@ -191,108 +236,119 @@ export const NetworkGraphViewer: React.FC<NetworkGraphViewerProps> = ({
   }
 
   return (
-    <div className="relative w-full h-[580px] rounded-2xl glass-panel overflow-hidden border border-white/10 flex flex-col">
-      {/* Top Controls Overlay */}
-      <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between pointer-events-none">
-        <div className="flex items-center gap-2 bg-slate-950/80 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10 pointer-events-auto">
-          <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-          <span className="text-xs font-mono text-slate-300">
-            {caseId} Graph: {nodesRef.current.length} Nodes, {links.length} Edges
+    <div className="relative w-full h-[540px] rounded-xl bg-[#121A2E] border border-slate-700/50 flex flex-col overflow-hidden shadow-card">
+      {/* Header bar */}
+      <div className="px-4 py-2.5 border-b border-slate-800/80 flex items-center justify-between text-xs bg-[#182238]/60 backdrop-blur-sm">
+        <div className="flex items-center gap-3">
+          <span className="font-semibold text-[#E5E7EB]">{caseId} Topology Graph</span>
+          <span className="text-[#94A3B8] font-mono">
+            {nodesRef.current.length} nodes &bull; {links.length} edges
           </span>
         </div>
 
-        <div className="flex items-center gap-1.5 bg-slate-950/80 backdrop-blur-md p-1 rounded-xl border border-white/10 pointer-events-auto">
+        {/* Zoom controls */}
+        <div className="flex items-center gap-1">
           <button
-            onClick={() => setZoom((z) => Math.min(2.0, z + 0.15))}
-            className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white"
-            title="Zoom In"
+            onClick={() => setZoom((z) => Math.min(2.5, z + 0.15))}
+            className="p-1.5 rounded hover:bg-slate-700/50 text-[#94A3B8] hover:text-[#E5E7EB] transition-colors"
+            title="Zoom in"
           >
-            <ZoomIn className="w-4 h-4" />
+            <ZoomIn className="w-3.5 h-3.5" />
           </button>
           <button
-            onClick={() => setZoom((z) => Math.max(0.6, z - 0.15))}
-            className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white"
-            title="Zoom Out"
+            onClick={() => setZoom((z) => Math.max(0.5, z - 0.15))}
+            className="p-1.5 rounded hover:bg-slate-700/50 text-[#94A3B8] hover:text-[#E5E7EB] transition-colors"
+            title="Zoom out"
           >
-            <ZoomOut className="w-4 h-4" />
+            <ZoomOut className="w-3.5 h-3.5" />
           </button>
           <button
-            onClick={() => setZoom(1.0)}
-            className="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white"
-            title="Reset"
+            onClick={() => {
+              setZoom(1.0)
+              setOffset({ x: 0, y: 0 })
+            }}
+            className="p-1.5 rounded hover:bg-slate-700/50 text-[#94A3B8] hover:text-[#E5E7EB] transition-colors"
+            title="Reset view"
           >
-            <RotateCcw className="w-4 h-4" />
+            <RotateCcw className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
 
-      {/* Main Interactive Canvas */}
-      <canvas
-        ref={canvasRef}
-        width={800}
-        height={500}
-        onClick={handleCanvasClick}
-        className="w-full flex-1 cursor-crosshair"
-      />
+      {/* Main Canvas */}
+      <div className="relative flex-1 bg-[#0B1020] cursor-grab active:cursor-grabbing">
+        <canvas
+          ref={canvasRef}
+          width={800}
+          height={440}
+          className="w-full h-full block"
+          onMouseDown={handleMouseDown}
+          onMouseMove={handleMouseMove}
+          onMouseUp={handleMouseUp}
+          onClick={handleCanvasClick}
+        />
 
-      {/* Account Profile Slide-out Drawer */}
-      {selectedNode && (
-        <div className="absolute top-16 right-4 w-72 glass-panel-glow p-4 rounded-xl z-20 animate-in fade-in slide-in-from-right duration-200">
-          <div className="flex items-center justify-between border-b border-white/10 pb-2 mb-3">
-            <div className="flex items-center gap-2">
-              <User className="w-4 h-4 text-cyan-400" />
-              <span className="font-mono text-xs font-bold text-white">{selectedNode.id}</span>
+        {/* Selected Node Drawer */}
+        {selectedNode && (
+          <div className="absolute top-3 right-3 w-64 bg-[#182238] border border-slate-700/70 rounded-xl p-3.5 text-xs shadow-popover backdrop-blur-md">
+            <div className="flex items-center justify-between border-b border-slate-700/60 pb-2 mb-2.5">
+              <span className="font-semibold text-[#E5E7EB]">Account Profile</span>
+              <button
+                onClick={() => setSelectedNode(null)}
+                className="text-[#94A3B8] hover:text-[#E5E7EB] transition-colors"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
             </div>
-            <button
-              onClick={() => setSelectedNode(null)}
-              className="text-xs text-slate-400 hover:text-white"
-            >
-              ✕
-            </button>
+            <div className="space-y-1.5 font-mono text-[11px]">
+              <div>
+                <span className="text-[#94A3B8]">Entity ID:</span>{' '}
+                <span className="font-semibold text-[#E5E7EB]">{selectedNode.label}</span>
+              </div>
+              <div>
+                <span className="text-[#94A3B8]">Risk Flag:</span>{' '}
+                <span
+                  className={
+                    selectedNode.is_suspicious
+                      ? 'text-[#F87171] font-semibold'
+                      : 'text-[#34D399]'
+                  }
+                >
+                  {selectedNode.is_suspicious ? 'Suspicious Node' : 'Normal Entity'}
+                </span>
+              </div>
+              <div>
+                <span className="text-[#94A3B8]">In-degree:</span> {selectedNode.in_degree}
+              </div>
+              <div>
+                <span className="text-[#94A3B8]">Out-degree:</span> {selectedNode.out_degree}
+              </div>
+            </div>
           </div>
+        )}
+      </div>
 
-          <div className="space-y-2 text-xs">
-            <div className="flex justify-between text-slate-400">
-              <span>Network Status:</span>
-              <span className={selectedNode.is_suspicious ? 'text-red-400 font-bold' : 'text-cyan-400'}>
-                {selectedNode.is_suspicious ? 'SUSPICIOUS ENTITY' : 'COUNTERPARTY'}
-              </span>
-            </div>
-            <div className="flex justify-between text-slate-400">
-              <span>In-Degree:</span>
-              <span className="font-mono text-slate-200">{selectedNode.in_degree} inward</span>
-            </div>
-            <div className="flex justify-between text-slate-400">
-              <span>Out-Degree:</span>
-              <span className="font-mono text-slate-200">{selectedNode.out_degree} outward</span>
-            </div>
-            <div className="pt-2 border-t border-white/10 text-[11px] text-slate-400">
-              Click surrounding connected edges to inspect transaction amount signatures.
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Bottom Time Scrubber */}
-      <div className="p-3 bg-slate-950/90 border-t border-white/10 flex items-center gap-4 text-xs">
+      {/* Timeline Scrubber */}
+      <div className="px-4 py-2.5 border-t border-slate-800/80 bg-[#182238]/60 flex items-center gap-3">
         <button
           onClick={() => setIsPlaying(!isPlaying)}
-          className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 hover:bg-cyan-500/30 font-medium"
+          className="p-1.5 rounded-lg border border-slate-700/60 bg-[#121A2E] hover:bg-slate-700/50 text-[#E5E7EB] transition-colors"
+          title={isPlaying ? 'Pause replay' : 'Play replay'}
         >
           {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-          <span>{isPlaying ? 'Pause' : 'Replay Flow'}</span>
         </button>
-
-        <span className="text-slate-400 font-mono text-[11px]">Time Replay:</span>
+        <span className="text-xs text-[#94A3B8] font-medium">Replay Money Flow</span>
         <input
           type="range"
           min="10"
           max="100"
           value={timeStep}
           onChange={(e) => setTimeStep(Number(e.target.value))}
-          className="flex-1 accent-cyan-400 cursor-pointer"
+          className="flex-1 accent-indigo-500 h-1.5 bg-slate-800 rounded-lg cursor-pointer"
         />
-        <span className="font-mono text-cyan-400 text-[11px] w-12 text-right">{timeStep}%</span>
+        <span className="text-xs font-mono text-[#94A3B8] w-12 text-right tabular-nums">
+          {timeStep}%
+        </span>
       </div>
     </div>
   )

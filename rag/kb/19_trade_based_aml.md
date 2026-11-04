@@ -9,3 +9,4 @@ Trade-Based Money Laundering (TBML) involves exploiting legitimate cross-border 
 2. Under-Invoicing: Goods sold far below market value, allowing the buyer to sell locally at full price and retain the illicit difference.
 3. Multiple Invoicing: Re-issuing multiple invoices for the exact same consignment of freight.
 4. Phantom Shipments: Invoices issued and paid without any actual goods ever being shipped.
+
