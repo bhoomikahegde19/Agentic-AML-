@@ -1,369 +1,749 @@
-import React, { useEffect, useState } from 'react'
-import { useParams, Link } from 'react-router-dom'
-import { Download, ArrowLeft, ShieldCheck, Scale, FileText, Activity, AlertTriangle, Layers, CheckCircle2 } from 'lucide-react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { ArrowLeft, ChevronDown, ChevronRight, Download, RefreshCw } from 'lucide-react'
 import { useAmlStore } from '../store/useAmlStore'
-import { RiskGauge } from '../components/RiskGauge'
+import { NetworkGraphViewer } from '../components/NetworkGraphViewer'
+import {
+  NOT_AVAILABLE,
+  formatCurrency,
+  formatEvidenceType,
+  formatFeatureName,
+  formatHours,
+  formatNumber,
+  formatRiskLevel,
+  formatScore,
+  formatStatus,
+  formatTypology,
+  getTypologyDescription,
+  riskBadgeClass,
+  statusBadgeClass,
+} from '../utils/format'
+
+const DECISION_OPTIONS = [
+  { value: 'ESCALATE', label: 'Escalate', style: 'bg-amber-500 hover:bg-amber-400 text-slate-950' },
+  { value: 'FILE_SAR', label: 'File SAR', style: 'bg-red-500 hover:bg-red-400 text-white' },
+  { value: 'CLOSE', label: 'Close', style: 'bg-[#1E293B] hover:bg-[#273449] text-[#E5E7EB] border border-[#334155]' },
+] as const
 
 export const CaseFilePage: React.FC = () => {
-  const { caseId: paramCaseId } = useParams<{ caseId?: string }>()
-  const { selectedCaseId, activeDossier, fetchCaseDossier } = useAmlStore()
-  const [activeCitation, setActiveCitation] = useState<any | null>(null)
-  const [sarText, setSarText] = useState<string>('')
-  const [selectedTx, setSelectedTx] = useState<number | null>(null)
+  const { caseId } = useParams<{ caseId: string }>()
+  const {
+    activeDossier,
+    caseLoading,
+    caseError,
+    graphData,
+    graphError,
+    fetchCaseDossier,
+    fetchGraph,
+    fetchAlerts,
+    submitDecision,
+  } = useAmlStore()
 
-  const currentCaseId = paramCaseId || selectedCaseId || 'CASE_0001'
+  const [openAgentKey, setOpenAgentKey] = useState<string | null>(null)
+  const [sarOpen, setSarOpen] = useState(false)
+
+  // Re-run investigation state
+  const [confirmRerun, setConfirmRerun] = useState(false)
+  const [isRerunning, setIsRerunning] = useState(false)
+  const [runningAgent, setRunningAgent] = useState<string | null>(null)
+  const [rerunError, setRerunError] = useState<string | null>(null)
+  const eventSourceRef = useRef<EventSource | null>(null)
+
+  // Decision state
+  const [notes, setNotes] = useState('')
+  const [pendingDecision, setPendingDecision] = useState<{ value: string; label: string } | null>(null)
+  const [submitting, setSubmitting] = useState(false)
+  const [decisionMessage, setDecisionMessage] = useState<{ kind: 'success' | 'error'; text: string } | null>(null)
 
   useEffect(() => {
-    fetchCaseDossier(currentCaseId)
-  }, [currentCaseId])
+    if (!caseId) return
+    setOpenAgentKey(null)
+    setSarOpen(false)
+    setConfirmRerun(false)
+    setRerunError(null)
+    setPendingDecision(null)
+    setDecisionMessage(null)
+    setNotes('')
+    fetchCaseDossier(caseId)
+    fetchGraph(caseId)
 
-  useEffect(() => {
-    if (activeDossier?.sar_narrative) {
-      setSarText(activeDossier.sar_narrative)
+    return () => {
+      if (eventSourceRef.current) {
+        eventSourceRef.current.close()
+        eventSourceRef.current = null
+      }
     }
+  }, [caseId, fetchCaseDossier, fetchGraph])
+
+  const agentEntries = useMemo(() => {
+    const map = activeDossier?.agent_findings
+    if (!map || typeof map !== 'object') return []
+    return Object.entries(map)
   }, [activeDossier])
 
-  if (!activeDossier) {
+  const suspiciousLinks = useMemo(() => {
+    return (graphData?.links || []).filter((l) => l.is_suspicious)
+  }, [graphData])
+
+  const shapReasons = useMemo(() => {
+    const items = activeDossier?.shap_reasons
+    if (!Array.isArray(items)) return []
+    return [...items].sort((a, b) => (b.importance || 0) - (a.importance || 0))
+  }, [activeDossier])
+
+  const maxShapImportance = useMemo(() => {
+    return shapReasons.reduce((max, item) => Math.max(max, Math.abs(item.importance || 0)), 0)
+  }, [shapReasons])
+
+  const startRerunInvestigation = () => {
+    if (!caseId || isRerunning) return
+    setConfirmRerun(false)
+    setRerunError(null)
+    setIsRerunning(true)
+    setRunningAgent('Starting investigation...')
+
+    if (eventSourceRef.current) {
+      eventSourceRef.current.close()
+    }
+
+    const evtSource = new EventSource(`/api/investigate/${encodeURIComponent(caseId)}`)
+    eventSourceRef.current = evtSource
+
+    evtSource.addEventListener('status', (e: MessageEvent) => {
+      try {
+        const data = JSON.parse(e.data)
+        if (data?.message) setRunningAgent(data.message)
+      } catch {
+        // ignore malformed status payload
+      }
+    })
+
+    evtSource.addEventListener('agent_start', (e: MessageEvent) => {
+      try {
+        const data = JSON.parse(e.data)
+        if (data?.agent) setRunningAgent(`Running: ${data.agent}`)
+      } catch {
+        // ignore malformed agent payload
+      }
+    })
+
+    evtSource.addEventListener('complete', () => {
+      evtSource.close()
+      eventSourceRef.current = null
+      setIsRerunning(false)
+      setRunningAgent(null)
+      fetchCaseDossier(caseId)
+      fetchGraph(caseId)
+      fetchAlerts()
+    })
+
+    evtSource.onerror = () => {
+      evtSource.close()
+      eventSourceRef.current = null
+      setIsRerunning(false)
+      setRunningAgent(null)
+      setRerunError('Investigation stream failed. Please try again.')
+    }
+  }
+
+  const handleConfirmDecision = async () => {
+    if (!caseId || !pendingDecision) return
+    setSubmitting(true)
+    setDecisionMessage(null)
+    const result = await submitDecision(caseId, pendingDecision.value, notes)
+    setSubmitting(false)
+    if (result.ok) {
+      setDecisionMessage({
+        kind: 'success',
+        text: `Saved decision "${pendingDecision.label}" for ${caseId}.`,
+      })
+      setNotes('')
+      setPendingDecision(null)
+    } else {
+      setDecisionMessage({
+        kind: 'error',
+        text: result.error || 'Failed to save decision.',
+      })
+    }
+  }
+
+  if (!caseId) {
     return (
-      <div className="max-w-[1200px] mx-auto px-6 pt-24 text-center text-[#94A3B8] text-sm font-mono">
-        Loading case dossier {currentCaseId}...
+      <div className="max-w-[1200px] mx-auto px-6 py-12">
+        <div className="card p-6 text-sm text-[#94A3B8]">Case ID is missing.</div>
       </div>
     )
   }
 
-  const d = activeDossier
-  const isHighRisk = d.risk_score >= 70 || d.status === 'AUTO_ESCALATED'
-
-  const explanations = d.shap_explanations || [
-    { feature: 'amount_zscore_sender', weight: 0.34, rationale: 'Amount exceeds 3.8 standard deviations of sender mean.' },
-    { feature: 'velocity_24h', weight: 0.28, rationale: 'High burst velocity within 24-hour observation window.' },
-    { feature: 'circular_flow_indicator', weight: 0.22, rationale: 'Closed directed graph cycle detected across 4 counterparties.' },
-    { feature: 'in_out_amount_ratio', weight: 0.16, rationale: 'Near 1:1 rapid pass-through behavior indicative of layering.' },
-  ]
-
-  const transactions = d.transactions_sample || [
-    { from: 'Acc_00912', to: 'Acc_00451', amount: 48500, time: '2025/01/24 16:12', bank: 'Chase' },
-    { from: 'Acc_00451', to: 'Acc_00832', amount: 47900, time: '2025/01/24 16:25', bank: 'Citi' },
-    { from: 'Acc_00832', to: 'Acc_00109', amount: 47500, time: '2025/01/24 16:50', bank: 'Wells Fargo' },
-    { from: 'Acc_00109', to: 'Acc_00912', amount: 46800, time: '2025/01/24 17:15', bank: 'Chase' },
-  ]
-
-  const navSections = [
-    { id: 'summary', name: 'Executive Summary' },
-    { id: 'risk', name: 'Risk Assessment' },
-    { id: 'typologies', name: 'Typologies & RAG Citations' },
-    { id: 'evidence', name: 'Evidence Ledger' },
-    { id: 'attribution', name: 'Model Attribution' },
-    { id: 'confidence', name: 'Confidence & Routing' },
-    { id: 'narrative', name: 'SAR Narrative Draft' },
-  ]
-
-  const scrollTo = (id: string) => {
-    const el = document.getElementById(id)
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
+  if (caseLoading && !activeDossier) {
+    return (
+      <div className="max-w-[1200px] mx-auto px-6 py-12">
+        <div className="card p-6 text-sm text-[#94A3B8]">Loading case {caseId}...</div>
+      </div>
+    )
   }
 
-  return (
-    <div className="max-w-[1200px] mx-auto px-6 pt-12 pb-24">
-      {/* Top back link */}
-      <div className="mb-6">
+  if (caseError) {
+    return (
+      <div className="max-w-[1200px] mx-auto px-6 py-10 space-y-4">
         <Link
-          to={`/investigate/${currentCaseId}`}
-          className="text-xs text-[#94A3B8] hover:text-cyan-300 inline-flex items-center gap-1.5 font-mono transition-colors"
+          to="/"
+          className="inline-flex items-center gap-1.5 text-sm text-[#94A3B8] hover:text-[#F3F4F6]"
         >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to Investigation Console</span>
+          <ArrowLeft className="w-4 h-4" />
+          <span>Back to alerts</span>
         </Link>
+        <div className="card p-6 border-red-500/40 flex flex-wrap items-center justify-between gap-4">
+          <p className="text-sm text-red-300">{caseError}</p>
+          <button
+            onClick={() => {
+              fetchCaseDossier(caseId)
+              fetchGraph(caseId)
+            }}
+            className="px-3.5 py-1.5 rounded-lg bg-[#6366F1] hover:bg-[#5558E6] text-white text-sm font-medium"
+          >
+            Retry
+          </button>
+        </div>
       </div>
+    )
+  }
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left 3 cols: Sticky Section Navigation */}
-        <div className="lg:col-span-3 sticky top-20 card-dark p-4 hidden lg:block space-y-1">
-          <span className="text-[11px] font-mono text-[#64748B] uppercase tracking-wider block px-2.5 py-1 mb-2">
-            Case Navigation
-          </span>
-          {navSections.map((sec) => (
+  if (!activeDossier) return null
+
+  const d = activeDossier
+  const typologies = Array.isArray(d.matched_typologies) ? d.matched_typologies : []
+  const evidenceItems = Array.isArray(d.evidence_items) ? d.evidence_items : []
+  const ragCitations = Array.isArray(d.rag_citations) ? d.rag_citations : []
+
+  return (
+    <div className="max-w-[1200px] mx-auto px-6 py-8 space-y-6">
+      <Link
+        to="/"
+        className="inline-flex items-center gap-1.5 text-sm text-[#94A3B8] hover:text-[#F3F4F6]"
+      >
+        <ArrowLeft className="w-4 h-4" />
+        <span>Back to alerts</span>
+      </Link>
+
+      {/* 1. Header */}
+      <section className="card p-6 space-y-5">
+        <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="text-2xl font-mono font-semibold text-[#F3F4F6]">
+                {d.case_id}
+              </h1>
+              <span
+                className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-medium border ${statusBadgeClass(
+                  d.status
+                )}`}
+              >
+                {formatStatus(d.status)}
+              </span>
+              {d.risk_level && (
+                <span
+                  className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-medium border ${riskBadgeClass(
+                    d.risk_level
+                  )}`}
+                >
+                  {formatRiskLevel(d.risk_level)} risk
+                </span>
+              )}
+            </div>
+            {d.timestamp && (
+              <p className="text-sm text-[#94A3B8]">Last updated: {d.timestamp}</p>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
             <button
-              key={sec.id}
-              onClick={() => scrollTo(sec.id)}
-              className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs text-[#94A3B8] hover:text-[#E5E7EB] hover:bg-slate-800/50 transition-colors block"
+              onClick={() => {
+                setRerunError(null)
+                setConfirmRerun(true)
+              }}
+              disabled={isRerunning}
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#161F33] hover:bg-[#1E293B] border border-[#334155] text-sm font-medium text-[#E5E7EB] disabled:opacity-50"
             >
-              {sec.name}
+              <RefreshCw className={`w-4 h-4 ${isRerunning ? 'animate-spin' : ''}`} />
+              <span>{isRerunning ? 'Running...' : 'Re-run investigation'}</span>
             </button>
-          ))}
 
-          <div className="pt-4 border-t border-slate-800 mt-4">
             <a
-              href={`/api/cases/${currentCaseId}/report.pdf`}
-              download={`${currentCaseId}_SAR_Report.pdf`}
-              className="w-full py-2 bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-400 hover:to-cyan-400 text-white rounded-xl text-xs font-medium flex items-center justify-center gap-2 transition-all shadow-sm"
+              href={`/api/cases/${encodeURIComponent(d.case_id)}/report.pdf`}
+              download={`SAR_REPORT_${d.case_id}.pdf`}
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#6366F1] hover:bg-[#5558E6] text-sm font-medium text-white"
             >
-              <Download className="w-3.5 h-3.5" />
-              <span>Download PDF</span>
+              <Download className="w-4 h-4" />
+              <span>Download report</span>
             </a>
           </div>
         </div>
 
-        {/* Right 9 cols: Main Dossier Content */}
-        <div className="lg:col-span-9 space-y-10">
-          {/* Section: Executive Summary */}
-          <div id="summary" className="card-dark p-6 space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
-              <div>
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="text-xs font-mono font-semibold text-cyan-300 bg-cyan-950/40 px-2.5 py-0.5 rounded border border-cyan-800/40">
-                    {d.case_id}
-                  </span>
-                  <span
-                    className={`text-xs font-mono px-2.5 py-0.5 rounded font-medium border ${
-                      isHighRisk
-                        ? 'bg-[#F87171]/10 text-[#F87171] border-[#F87171]/25'
-                        : 'bg-[#FBBF24]/10 text-[#FBBF24] border-[#FBBF24]/25'
-                    }`}
-                  >
-                    {d.status}
-                  </span>
-                </div>
-                <h1 className="text-2xl font-semibold text-[#E5E7EB]">
-                  Financial Crimes Intelligence Dossier
-                </h1>
-                <p className="text-xs text-[#94A3B8] font-mono mt-1">
-                  Audit Ref: SAR-{d.case_id} &bull; Generated: {d.timestamp || '2025/01/30 14:46 UTC'}
-                </p>
-              </div>
+        {/* Re-run confirmation */}
+        {confirmRerun && (
+          <div className="p-4 rounded-lg border border-amber-500/40 bg-amber-500/10 space-y-3">
+            <p className="text-sm text-amber-200">
+              Re-running the investigation will overwrite this saved case, including any recorded human decision. Continue?
+            </p>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={startRerunInvestigation}
+                className="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-medium"
+              >
+                Yes, re-run investigation
+              </button>
+              <button
+                onClick={() => setConfirmRerun(false)}
+                className="px-3.5 py-1.5 rounded-lg border border-[#334155] text-[#E5E7EB] hover:bg-[#1E293B] text-sm"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        )}
 
-              {/* Mobile Download Button */}
-              <div className="lg:hidden">
-                <a
-                  href={`/api/cases/${currentCaseId}/report.pdf`}
-                  download={`${currentCaseId}_SAR_Report.pdf`}
-                  className="px-4 py-2 bg-gradient-to-r from-indigo-500 to-cyan-500 text-white rounded-xl text-xs font-medium inline-flex items-center gap-1.5"
+        {/* Active re-run status */}
+        {isRerunning && runningAgent && (
+          <div className="p-3.5 rounded-lg border border-[#6366F1]/40 bg-[#6366F1]/10 text-sm text-[#E5E7EB]">
+            {runningAgent}
+          </div>
+        )}
+
+        {rerunError && (
+          <div className="p-3.5 rounded-lg border border-red-500/40 bg-red-500/10 text-sm text-red-300">
+            {rerunError}
+          </div>
+        )}
+
+        {/* Key numbers */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-4 border-t border-[#263147]">
+          <div>
+            <span className="text-sm text-[#94A3B8] block">Risk score</span>
+            <span className="text-lg font-semibold text-[#F3F4F6] tabular-nums">
+              {typeof d.risk_score === 'number' ? `${formatNumber(d.risk_score, 1)} / 100` : NOT_AVAILABLE}
+            </span>
+          </div>
+          <div>
+            <span className="text-sm text-[#94A3B8] block">Total amount</span>
+            <span className="text-lg font-semibold text-[#F3F4F6] tabular-nums">
+              {formatCurrency(d.total_amount_usd)}
+            </span>
+          </div>
+          <div>
+            <span className="text-sm text-[#94A3B8] block">Accounts</span>
+            <span className="text-lg font-semibold text-[#F3F4F6] tabular-nums">
+              {Array.isArray(d.accounts_involved) ? d.accounts_involved.length : NOT_AVAILABLE}
+            </span>
+          </div>
+          <div>
+            <span className="text-sm text-[#94A3B8] block">Time span</span>
+            <span className="text-lg font-semibold text-[#F3F4F6] tabular-nums">
+              {formatHours(d.time_span_hours)}
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Why it was flagged */}
+      <section className="card p-6 space-y-4">
+        <h2 className="text-lg font-semibold text-[#F3F4F6]">Why it was flagged</h2>
+
+        {typologies.length > 0 ? (
+          <div className="space-y-3">
+            {typologies.map((typ) => {
+              const desc = getTypologyDescription(typ)
+              return (
+                <div
+                  key={typ}
+                  className="p-4 rounded-lg bg-[#0B1020] border border-[#263147] space-y-1"
                 >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Download PDF</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Overview Strip */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              <div className="p-3.5 bg-[#182238] rounded-xl border border-slate-700/50">
-                <span className="text-[11px] text-[#94A3B8] block mb-1">Total Exposure</span>
-                <span className="text-base font-semibold text-[#E5E7EB] font-mono tabular-nums">
-                  ${(d.total_amount_usd || 0).toLocaleString()} USD
-                </span>
-              </div>
-              <div className="p-3.5 bg-[#182238] rounded-xl border border-slate-700/50">
-                <span className="text-[11px] text-[#94A3B8] block mb-1">Accounts Involved</span>
-                <span className="text-base font-semibold text-[#E5E7EB] font-mono tabular-nums">
-                  {d.accounts_involved?.length || 4} entities
-                </span>
-              </div>
-              <div className="p-3.5 bg-[#182238] rounded-xl border border-slate-700/50">
-                <span className="text-[11px] text-[#94A3B8] block mb-1">Time Horizon</span>
-                <span className="text-base font-semibold text-[#E5E7EB] font-mono tabular-nums">
-                  {d.time_span_hours || 24} hours
-                </span>
-              </div>
-              <div className="p-3.5 bg-[#182238] rounded-xl border border-slate-700/50">
-                <span className="text-[11px] text-[#94A3B8] block mb-1">Agent Reliability</span>
-                <span className="text-base font-semibold text-emerald-400 font-mono tabular-nums">
-                  100% Validated
-                </span>
-              </div>
-            </div>
-
-            <div className="text-xs text-[#94A3B8] leading-relaxed pt-2">
-              <strong className="text-[#E5E7EB] block mb-1">Summary Assessment:</strong>
-              {d.risk_reasoning || 'Automated multi-agent synthesis detected high-confidence layering behaviors across circular counterparties.'}
-            </div>
+                  <p className="text-sm font-semibold text-[#F3F4F6]">
+                    {formatTypology(typ)}
+                  </p>
+                  {desc && <p className="text-sm text-[#94A3B8]">{desc}</p>}
+                </div>
+              )
+            })}
           </div>
+        ) : (
+          <p className="text-sm text-[#94A3B8]">No matched patterns recorded.</p>
+        )}
 
-          {/* Section: Risk Assessment */}
-          <div id="risk" className="card-dark p-6 space-y-4">
-            <h2 className="text-base font-semibold text-[#E5E7EB] pb-2 border-b border-slate-800">
-              Risk Assessment & Calibration
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-              <div>
-                <RiskGauge score={d.risk_score || 88} level={d.risk_level || 'HIGH'} />
-              </div>
-              <div className="space-y-2 text-xs text-[#94A3B8]">
-                <div className="flex justify-between font-mono">
-                  <span>Composite Confidence:</span>
-                  <span className="text-cyan-300 font-semibold">{((d.composite_confidence || 0.94) * 100).toFixed(0)}%</span>
-                </div>
-                <div className="flex justify-between font-mono">
-                  <span>Model Consensus:</span>
-                  <span className="text-[#34D399] font-semibold">Confirmed (XGB + GNN)</span>
-                </div>
-                <div className="flex justify-between font-mono">
-                  <span>Priority Routing:</span>
-                  <span className="text-[#F87171] font-semibold">{d.priority || 'HIGH'}</span>
-                </div>
-              </div>
-            </div>
+        <div className="pt-2 border-t border-[#263147]">
+          <p className="text-sm font-medium text-[#94A3B8] mb-1">Risk reasoning</p>
+          <p className="text-sm text-[#E5E7EB] leading-relaxed">
+            {d.risk_reasoning || NOT_AVAILABLE}
+          </p>
+        </div>
+      </section>
+
+      {/* 3. Money flow */}
+      <section className="card p-6 space-y-5">
+        <h2 className="text-lg font-semibold text-[#F3F4F6]">Money flow</h2>
+
+        {graphError ? (
+          <div className="p-4 rounded-lg border border-red-500/40 bg-red-500/10 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm text-red-300">{graphError}</p>
+            <button
+              onClick={() => fetchGraph(caseId)}
+              className="px-3 py-1.5 rounded-lg bg-[#6366F1] hover:bg-[#5558E6] text-white text-sm font-medium"
+            >
+              Retry
+            </button>
           </div>
+        ) : !graphData ? (
+          <p className="text-sm text-[#94A3B8]">Loading transaction graph...</p>
+        ) : (
+          <>
+            <NetworkGraphViewer
+              nodes={graphData.nodes}
+              links={graphData.links}
+              highlightAccounts={d.accounts_involved || []}
+            />
 
-          {/* Section: Typologies & RAG Citations */}
-          <div id="typologies" className="card-dark p-6 space-y-6">
-            <div>
-              <h2 className="text-base font-semibold text-[#E5E7EB]">Forensic Typologies & RAG Citations</h2>
-              <p className="text-xs text-[#94A3B8] mt-1">Grounding topological patterns in governing statutes via vector retrieval.</p>
+            <div className="space-y-2 pt-2">
+              <div className="flex items-baseline justify-between gap-4">
+                <h3 className="text-sm font-semibold text-[#F3F4F6]">Case transfers</h3>
+                <span className="text-sm text-[#94A3B8]">One entry per account pair</span>
+              </div>
+              <div className="overflow-x-auto border border-[#263147] rounded-lg">
+                <table className="w-full text-sm text-left">
+                  <thead>
+                    <tr className="border-b border-[#263147] bg-[#161F33] text-[#94A3B8]">
+                      <th className="py-2.5 px-4 font-medium">From</th>
+                      <th className="py-2.5 px-4 font-medium">To</th>
+                      <th className="py-2.5 px-4 font-medium text-right">Amount</th>
+                      <th className="py-2.5 px-4 font-medium text-right">Time</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#263147]">
+                    {suspiciousLinks.length === 0 ? (
+                      <tr>
+                        <td colSpan={4} className="py-4 px-4 text-center text-[#94A3B8]">
+                          No suspicious transfers found in the graph.
+                        </td>
+                      </tr>
+                    ) : (
+                      suspiciousLinks.map((link, idx) => (
+                        <tr key={`${link.source}-${link.target}-${idx}`}>
+                          <td className="py-2.5 px-4 font-mono text-[#E5E7EB] whitespace-nowrap">
+                            {link.source}
+                          </td>
+                          <td className="py-2.5 px-4 font-mono text-[#E5E7EB] whitespace-nowrap">
+                            {link.target}
+                          </td>
+                          <td className="py-2.5 px-4 text-right text-[#E5E7EB] tabular-nums whitespace-nowrap">
+                            {formatCurrency(link.amount)}
+                          </td>
+                          <td className="py-2.5 px-4 text-right text-[#94A3B8] tabular-nums whitespace-nowrap">
+                            {link.timestamp || NOT_AVAILABLE}
+                          </td>
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
             </div>
+          </>
+        )}
+      </section>
 
-            {/* Typologies */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {(d.matched_typologies || ['CIRCULAR FLOW', 'FAN-OUT']).map((typ: string) => (
-                <div key={typ} className="p-4 bg-[#182238] border border-slate-700/60 rounded-xl">
-                  <span className="text-xs font-semibold text-cyan-300 block mb-1">{typ}</span>
-                  <p className="text-xs text-[#94A3B8] leading-relaxed">
-                    {typ.includes('CYCLE') || typ.includes('CIRCULAR')
-                      ? 'Funds routed through a sequence of intermediary accounts before returning to the originating entity.'
-                      : typ.includes('FAN')
-                      ? 'Rapid distribution of high-value funds from a central origin to dispersed recipient nodes.'
-                      : 'Deliberate subdivision of financial transactions below standard regulatory reporting limits.'}
+      {/* 4. Agent findings */}
+      <section className="card p-6 space-y-4">
+        <h2 className="text-lg font-semibold text-[#F3F4F6]">Agent findings</h2>
+
+        {agentEntries.length === 0 ? (
+          <p className="text-sm text-[#94A3B8]">Not available</p>
+        ) : (
+          <div className="divide-y divide-[#263147] border border-[#263147] rounded-lg overflow-hidden">
+            {agentEntries.map(([key, finding]) => {
+              const isOpen = openAgentKey === key
+              const indicators = Array.isArray(finding.indicators) ? finding.indicators : []
+              return (
+                <div key={key} className="bg-[#0B1020]">
+                  <button
+                    type="button"
+                    onClick={() => setOpenAgentKey(isOpen ? null : key)}
+                    className="w-full px-4 py-3.5 flex items-center justify-between gap-4 text-left hover:bg-[#161F33]"
+                    aria-expanded={isOpen}
+                  >
+                    <span className="text-sm font-medium text-[#F3F4F6]">
+                      {finding.agent || key}
+                    </span>
+                    <div className="flex items-center gap-4 shrink-0">
+                      <span className="text-sm text-[#94A3B8] tabular-nums">
+                        Confidence: {formatScore(finding.confidence)}
+                      </span>
+                      {isOpen ? (
+                        <ChevronDown className="w-4 h-4 text-[#94A3B8]" />
+                      ) : (
+                        <ChevronRight className="w-4 h-4 text-[#94A3B8]" />
+                      )}
+                    </div>
+                  </button>
+
+                  {isOpen && (
+                    <div className="px-4 py-4 border-t border-[#263147] bg-[#111827] space-y-3">
+                      <p className="text-sm text-[#E5E7EB] leading-relaxed">
+                        {finding.summary || NOT_AVAILABLE}
+                      </p>
+                      {indicators.length > 0 && (
+                        <div>
+                          <p className="text-sm font-medium text-[#94A3B8] mb-1.5">
+                            Indicators
+                          </p>
+                          <ul className="list-disc list-inside space-y-1 text-sm text-[#E5E7EB]">
+                            {indicators.map((ind, i) => (
+                              <li key={i}>{ind}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+        )}
+      </section>
+
+      {/* 5. Evidence and rules */}
+      <section className="card p-6 space-y-6">
+        <h2 className="text-lg font-semibold text-[#F3F4F6]">Evidence and rules</h2>
+
+        <div className="space-y-3">
+          <h3 className="text-sm font-semibold text-[#94A3B8]">Evidence items</h3>
+          {evidenceItems.length === 0 ? (
+            <p className="text-sm text-[#94A3B8]">No evidence items recorded.</p>
+          ) : (
+            <div className="overflow-x-auto border border-[#263147] rounded-lg">
+              <table className="w-full text-sm text-left">
+                <thead>
+                  <tr className="border-b border-[#263147] bg-[#161F33] text-[#94A3B8]">
+                    <th className="py-2.5 px-4 font-medium">Type</th>
+                    <th className="py-2.5 px-4 font-medium">Reference</th>
+                    <th className="py-2.5 px-4 font-medium">Description</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#263147]">
+                  {evidenceItems.map((item, idx) => (
+                    <tr key={item.evidence_id || idx}>
+                      <td className="py-2.5 px-4 text-[#E5E7EB] whitespace-nowrap">
+                        {formatEvidenceType(item.type)}
+                      </td>
+                      <td className="py-2.5 px-4 font-mono text-[#E5E7EB] whitespace-nowrap">
+                        {item.reference || NOT_AVAILABLE}
+                      </td>
+                      <td className="py-2.5 px-4 text-[#94A3B8]">
+                        {item.description || NOT_AVAILABLE}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+
+        <div className="space-y-3 pt-4 border-t border-[#263147]">
+          <h3 className="text-sm font-semibold text-[#94A3B8]">Rules and references</h3>
+          {ragCitations.length === 0 ? (
+            <p className="text-sm text-[#94A3B8]">No references recorded.</p>
+          ) : (
+            <div className="space-y-3">
+              {ragCitations.map((cite, idx) => (
+                <div
+                  key={cite.chunk_id || idx}
+                  className="p-4 rounded-lg bg-[#0B1020] border border-[#263147] space-y-1.5"
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <p className="text-sm font-semibold text-[#F3F4F6]">
+                      {cite.title || NOT_AVAILABLE}
+                    </p>
+                    <span className="text-sm text-[#94A3B8]">
+                      {cite.source_doc || NOT_AVAILABLE}
+                    </span>
+                  </div>
+                  <p className="text-sm text-[#94A3B8] whitespace-pre-line">
+                    {cite.snippet || NOT_AVAILABLE}
                   </p>
                 </div>
               ))}
             </div>
+          )}
+        </div>
+      </section>
 
-            {/* RAG Citations */}
-            <div>
-              <span className="text-xs font-semibold text-[#E5E7EB] block mb-2 font-mono uppercase tracking-wider">
-                Statutory Citations (Hover / Click to Inspect):
-              </span>
-              <div className="flex flex-wrap gap-2 mb-3">
-                {(d.rag_citations || []).map((cite: any, i: number) => (
-                  <button
-                    key={cite.chunk_id || i}
-                    onClick={() => setActiveCitation(cite)}
-                    onMouseEnter={() => setActiveCitation(cite)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-mono border transition-all ${
-                      activeCitation?.chunk_id === cite.chunk_id
-                        ? 'bg-indigo-600 text-white border-indigo-500 shadow-sm'
-                        : 'bg-[#182238] text-slate-300 border-slate-700/60 hover:border-cyan-400'
-                    }`}
-                  >
-                    [{i + 1}] {cite.source_doc || 'Statute'} &bull; {cite.chunk_id}
-                  </button>
-                ))}
-              </div>
+      {/* 6. Model reasons */}
+      <section className="card p-6 space-y-4">
+        <div className="space-y-1">
+          <h2 className="text-lg font-semibold text-[#F3F4F6]">Model reasons</h2>
+          <p className="text-sm text-[#94A3B8]">
+            Feature importance values from SHAP. Bars are scaled relative to the largest value (not percentages).
+          </p>
+        </div>
 
-              {activeCitation && (
-                <div className="p-4 bg-[#0B1020] border border-indigo-500/30 rounded-xl text-xs space-y-2">
-                  <div className="flex justify-between items-center text-cyan-400 font-mono text-[11px]">
-                    <span>Source: {activeCitation.source_doc}</span>
-                    <span>Chunk ID: {activeCitation.chunk_id}</span>
+        {shapReasons.length === 0 ? (
+          <p className="text-sm text-[#94A3B8]">Not available</p>
+        ) : (
+          <div className="space-y-3">
+            {shapReasons.map((item) => {
+              const widthPct =
+                maxShapImportance > 0
+                  ? (Math.abs(item.importance || 0) / maxShapImportance) * 100
+                  : 0
+              return (
+                <div key={item.feature} className="space-y-1.5">
+                  <div className="flex items-center justify-between text-sm gap-4">
+                    <span className="text-[#E5E7EB]">{formatFeatureName(item.feature)}</span>
+                    <span className="text-[#94A3B8] tabular-nums">
+                      {typeof item.importance === 'number'
+                        ? item.importance.toFixed(4)
+                        : NOT_AVAILABLE}
+                    </span>
                   </div>
-                  <div className="font-semibold text-[#E5E7EB]">{activeCitation.title}</div>
-                  <p className="text-[#94A3B8] leading-relaxed">{activeCitation.content}</p>
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* Section: Evidence Ledger */}
-          <div id="evidence" className="card-dark p-6 space-y-4">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-800">
-              <h2 className="text-base font-semibold text-[#E5E7EB]">Transaction Evidence Ledger</h2>
-              <span className="text-xs font-mono text-[#94A3B8]">Click row to inspect connection</span>
-            </div>
-
-            <div className="overflow-x-auto">
-              <table className="w-full text-xs text-left font-mono">
-                <thead>
-                  <tr className="border-b border-slate-800 text-[#94A3B8]">
-                    <th className="py-2.5 px-3">Originator</th>
-                    <th className="py-2.5 px-3">Beneficiary</th>
-                    <th className="py-2.5 px-3">Bank Institution</th>
-                    <th className="py-2.5 px-3 text-right">Amount</th>
-                    <th className="py-2.5 px-3 text-right">Timestamp</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-800/80">
-                  {transactions.map((tx: any, idx: number) => {
-                    const isSelected = selectedTx === idx
-                    return (
-                      <tr
-                        key={idx}
-                        onClick={() => setSelectedTx(isSelected ? null : idx)}
-                        className={`transition-colors cursor-pointer ${
-                          isSelected ? 'bg-indigo-950/40 text-cyan-300' : 'hover:bg-slate-800/40'
-                        }`}
-                      >
-                        <td className="py-2.5 px-3 font-semibold text-[#E5E7EB]">{tx.from}</td>
-                        <td className="py-2.5 px-3 font-semibold text-[#E5E7EB]">{tx.to}</td>
-                        <td className="py-2.5 px-3 text-[#94A3B8]">{tx.bank}</td>
-                        <td className="py-2.5 px-3 text-right font-semibold text-[#F87171] tabular-nums">
-                          ${tx.amount.toLocaleString()}
-                        </td>
-                        <td className="py-2.5 px-3 text-right text-[#94A3B8] tabular-nums">{tx.time}</td>
-                      </tr>
-                    )
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          {/* Section: Model Attribution */}
-          <div id="attribution" className="card-dark p-6 space-y-4">
-            <h2 className="text-base font-semibold text-[#E5E7EB] pb-2 border-b border-slate-800">
-              Model Anomaly Attribution (SHAP & GNN)
-            </h2>
-            <div className="space-y-4">
-              {explanations.map((exp: any) => (
-                <div key={exp.feature} className="space-y-1.5 text-xs">
-                  <div className="flex justify-between items-center font-mono">
-                    <span className="font-semibold text-[#E5E7EB]">{exp.feature}</span>
-                    <span className="text-cyan-400">Attribution: {(exp.weight * 100).toFixed(0)}%</span>
-                  </div>
-                  <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                  <div className="w-full h-2 bg-[#0B1020] rounded-full overflow-hidden border border-[#263147]">
                     <div
-                      className="h-full bg-gradient-to-r from-indigo-500 to-cyan-400 rounded-full"
-                      style={{ width: `${exp.weight * 100}%` }}
+                      className="h-full bg-[#6366F1] rounded-full"
+                      style={{ width: `${widthPct}%` }}
                     />
                   </div>
-                  <p className="text-[11px] text-[#94A3B8]">{exp.rationale}</p>
                 </div>
-              ))}
-            </div>
+              )
+            })}
           </div>
+        )}
+      </section>
 
-          {/* Section: Confidence & Routing Rationale */}
-          <div id="confidence" className="card-dark p-6 space-y-3">
-            <h2 className="text-base font-semibold text-[#E5E7EB] pb-2 border-b border-slate-800">
-              Confidence Score & Routing Rationale
-            </h2>
-            <p className="text-xs text-[#94A3B8] leading-relaxed">
-              {d.routing_reason || 'Autonomous escalation rendered: model ensemble consensus exceeds high-confidence threshold (0.75) with 0.00 entropy conflict.'}
-            </p>
+      {/* 7. Decision */}
+      <section className="card p-6 space-y-4">
+        <h2 className="text-lg font-semibold text-[#F3F4F6]">Decision</h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-lg bg-[#0B1020] border border-[#263147]">
+          <div className="md:col-span-2 space-y-1">
+            <span className="text-sm text-[#94A3B8] block">Routing reason</span>
+            <span className="text-sm text-[#E5E7EB]">
+              {d.routing_reason || NOT_AVAILABLE}
+            </span>
           </div>
-
-          {/* Section: SAR Narrative Draft */}
-          <div id="narrative" className="card-dark p-6 space-y-4">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-800">
-              <h2 className="text-base font-semibold text-[#E5E7EB]">
-                Suspicious Activity Report (SAR) Narrative
-              </h2>
-              <span className="text-xs font-mono text-cyan-400">Editable Advisory Draft</span>
-            </div>
-            <p className="text-xs text-[#94A3B8]">
-              Automated multi-agent synthesized narrative structured per FinCEN filing standards.
-            </p>
-
-            <textarea
-              rows={11}
-              value={sarText}
-              onChange={(e) => setSarText(e.target.value)}
-              className="w-full p-4 rounded-xl bg-[#0B1020] border border-slate-700/60 text-xs font-mono text-[#E5E7EB] leading-relaxed focus:outline-none focus:border-cyan-400"
-            />
+          <div className="space-y-1">
+            <span className="text-sm text-[#94A3B8] block">Confidence</span>
+            <span className="text-sm font-semibold text-[#F3F4F6] tabular-nums">
+              {formatScore(d.composite_confidence)}
+            </span>
           </div>
         </div>
-      </div>
+
+        {d.human_decision?.action && (
+          <p className="text-sm text-[#94A3B8]">
+            Current saved decision:{' '}
+            <span className="text-[#F3F4F6] font-medium">
+              {formatStatus(d.human_decision.action)}
+            </span>
+            {d.human_decision.notes ? ` — ${d.human_decision.notes}` : ''}
+          </p>
+        )}
+
+        <div className="space-y-1.5">
+          <label htmlFor="decision-notes" className="text-sm font-medium text-[#E5E7EB] block">
+            Notes
+          </label>
+          <textarea
+            id="decision-notes"
+            rows={3}
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
+            placeholder="Optional notes explaining your decision..."
+            className="w-full p-3 rounded-lg bg-[#0B1020] border border-[#263147] text-sm text-[#E5E7EB] placeholder:text-[#64748B] focus:outline-none focus:border-[#6366F1]"
+          />
+        </div>
+
+        {pendingDecision ? (
+          <div className="p-4 rounded-lg border border-[#6366F1]/40 bg-[#6366F1]/10 space-y-3">
+            <p className="text-sm text-[#E5E7EB]">
+              Confirm saving decision{' '}
+              <strong className="text-[#F3F4F6]">{pendingDecision.label}</strong>{' '}
+              for <span className="font-mono">{d.case_id}</span>?
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                disabled={submitting}
+                onClick={handleConfirmDecision}
+                className="px-4 py-2 rounded-lg bg-[#6366F1] hover:bg-[#5558E6] text-white text-sm font-medium disabled:opacity-50"
+              >
+                {submitting ? 'Saving...' : 'Confirm and save'}
+              </button>
+              <button
+                type="button"
+                disabled={submitting}
+                onClick={() => setPendingDecision(null)}
+                className="px-4 py-2 rounded-lg border border-[#334155] text-[#E5E7EB] hover:bg-[#1E293B] text-sm"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="flex flex-wrap items-center gap-2.5">
+            {DECISION_OPTIONS.map((opt) => (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => {
+                  setDecisionMessage(null)
+                  setPendingDecision({ value: opt.value, label: opt.label })
+                }}
+                className={`px-4 py-2 rounded-lg text-sm font-medium ${opt.style}`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {decisionMessage && (
+          <p
+            className={`text-sm ${
+              decisionMessage.kind === 'success' ? 'text-emerald-300' : 'text-red-300'
+            }`}
+          >
+            {decisionMessage.text}
+          </p>
+        )}
+      </section>
+
+      {/* 8. SAR draft (collapsed by default, read-only) */}
+      <section className="card overflow-hidden">
+        <button
+          type="button"
+          onClick={() => setSarOpen((prev) => !prev)}
+          className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#161F33]"
+          aria-expanded={sarOpen}
+        >
+          <h2 className="text-lg font-semibold text-[#F3F4F6]">SAR draft</h2>
+          {sarOpen ? (
+            <ChevronDown className="w-4 h-4 text-[#94A3B8]" />
+          ) : (
+            <ChevronRight className="w-4 h-4 text-[#94A3B8]" />
+          )}
+        </button>
+
+        {sarOpen && (
+          <div className="px-6 pb-6 pt-2 border-t border-[#263147]">
+            {d.sar_narrative ? (
+              <pre className="p-4 rounded-lg bg-[#0B1020] border border-[#263147] text-sm text-[#E5E7EB] whitespace-pre-wrap font-sans leading-relaxed">
+                {d.sar_narrative}
+              </pre>
+            ) : (
+              <p className="text-sm text-[#94A3B8]">Not available</p>
+            )}
+          </div>
+        )}
+      </section>
     </div>
   )
 }
