@@ -1,6 +1,6 @@
 {
   "case_id": "CASE_0011",
-  "timestamp": "2026-11-02 21:36:28",
+  "timestamp": "2026-11-05 22:58:21",
   "priority": "CRITICAL",
   "status": "AUTO_ESCALATED",
   "risk_score": 93.2,
@@ -310,5 +310,5 @@
     ],
     "graph_amplification_factor": "1.35x increase over tabular baseline"
   },
-  "llm_offline_mode": true
+  "llm_offline_mode": false
 }

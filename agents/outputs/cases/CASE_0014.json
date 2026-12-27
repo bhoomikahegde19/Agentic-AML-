@@ -2,7 +2,7 @@
   "case_id": "CASE_0014",
   "timestamp": "2026-11-02 21:36:28",
   "priority": "HIGH",
-  "status": "CLOSE_ALERT",
+  "status": "CLOSE",
   "risk_score": 54.0,
   "risk_level": "MEDIUM",
   "accounts_involved": [
@@ -218,8 +218,8 @@
   },
   "llm_offline_mode": true,
   "human_decision": {
-    "action": "CLOSE_ALERT",
+    "action": "CLOSE",
     "analyst_id": "ANALYST_POC",
-    "notes": "asxjaxjkx"
+    "notes": "brijesh is good"
   }
 }
