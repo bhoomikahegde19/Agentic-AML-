@@ -1,258 +1,354 @@
-import React, { useMemo } from 'react'
-import { GraphLink, GraphNode } from '../store/useAmlStore'
-import { formatCurrency } from '../utils/format'
+import React, { useState, useEffect, useRef } from 'react'
+import { ZoomIn, ZoomOut, RotateCcw, Play, Pause, X } from 'lucide-react'
+
+interface NodeItem {
+  id: string
+  label: string
+  is_suspicious: boolean
+  in_degree: number
+  out_degree: number
+  x?: number
+  y?: number
+  vx?: number
+  vy?: number
+}
+
+interface LinkItem {
+  source: string
+  target: string
+  amount: number
+  timestamp: string
+  is_suspicious: boolean
+}
 
 interface NetworkGraphViewerProps {
-  nodes: GraphNode[]
-  links: GraphLink[]
+  nodes: NodeItem[]
+  links: LinkItem[]
+  caseId: string
   highlightAccounts?: string[]
 }
 
-interface PositionedNode extends GraphNode {
-  x: number
-  y: number
-  isCaseAccount: boolean
-}
-
 export const NetworkGraphViewer: React.FC<NetworkGraphViewerProps> = ({
-  nodes,
+  nodes: initialNodes,
   links,
+  caseId,
   highlightAccounts = [],
 }) => {
-  const width = 920
-  const height = 420
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const [selectedNode, setSelectedNode] = useState<NodeItem | null>(null)
+  const [isPlaying, setIsPlaying] = useState(false)
+  const [timeStep, setTimeStep] = useState(100) // percentage
+  const [zoom, setZoom] = useState(1.0)
+  const [offset, setOffset] = useState({ x: 0, y: 0 })
+  const isDraggingRef = useRef(false)
+  const dragStartRef = useRef({ x: 0, y: 0 })
 
-  const layout = useMemo(() => {
-    const accountSet = new Set(highlightAccounts)
-    const caseNodes = nodes.filter((n) => n.is_suspicious || accountSet.has(n.id))
-    const otherNodes = nodes.filter((n) => !(n.is_suspicious || accountSet.has(n.id)))
+  const nodesRef = useRef<NodeItem[]>([])
 
-    const positioned: PositionedNode[] = []
-    const cx = width / 2
-    const cy = height / 2
+  useEffect(() => {
+    const width = 800
+    const height = 520
+    const count = initialNodes.length || 1
 
-    if (caseNodes.length === 1) {
-      positioned.push({ ...caseNodes[0], x: cx, y: cy, isCaseAccount: true })
-    } else if (caseNodes.length <= 8) {
-      const rx = otherNodes.length > 0 ? 185 : 270
-      const ry = otherNodes.length > 0 ? 105 : 130
-      caseNodes.forEach((n, i) => {
-        const angle = -Math.PI / 2 + (i / caseNodes.length) * 2 * Math.PI
-        positioned.push({
-          ...n,
-          x: cx + Math.cos(angle) * rx,
-          y: cy + Math.sin(angle) * ry,
-          isCaseAccount: true,
+    const positioned = initialNodes.map((n, i) => {
+      const angle = (i / count) * 2 * Math.PI
+      const radius = n.is_suspicious ? 150 : 230
+      return {
+        ...n,
+        x: width / 2 + Math.cos(angle) * radius,
+        y: height / 2 + Math.sin(angle) * radius,
+        vx: 0,
+        vy: 0,
+      }
+    })
+    nodesRef.current = positioned
+  }, [initialNodes])
+
+  // Play timeline animation
+  useEffect(() => {
+    let interval: any
+    if (isPlaying) {
+      interval = setInterval(() => {
+        setTimeStep((prev) => {
+          if (prev >= 100) {
+            setIsPlaying(false)
+            return 100
+          }
+          return prev + 5
         })
+      }, 400)
+    }
+    return () => clearInterval(interval)
+  }, [isPlaying])
+
+  // Render loop on canvas
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+
+    let animId: number
+
+    const render = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      ctx.save()
+
+      // Center, pan, and zoom
+      ctx.translate(canvas.width / 2 + offset.x, canvas.height / 2 + offset.y)
+      ctx.scale(zoom, zoom)
+      ctx.translate(-canvas.width / 2, -canvas.height / 2)
+
+      const activeLinkCount = Math.max(1, Math.floor((timeStep / 100) * links.length))
+      const visibleLinks = links.slice(0, activeLinkCount)
+
+      // 1. Draw Links
+      visibleLinks.forEach((link) => {
+        const sourceNode = nodesRef.current.find((n) => n.id === link.source)
+        const targetNode = nodesRef.current.find((n) => n.id === link.target)
+        if (!sourceNode || !targetNode) return
+
+        const isSusp = link.is_suspicious
+
+        ctx.beginPath()
+        ctx.moveTo(sourceNode.x!, sourceNode.y!)
+        ctx.lineTo(targetNode.x!, targetNode.y!)
+
+        if (isSusp) {
+          ctx.strokeStyle = '#F87171'
+          ctx.lineWidth = 2.2
+          ctx.shadowColor = 'rgba(248, 113, 113, 0.45)'
+          ctx.shadowBlur = 8
+        } else {
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)'
+          ctx.lineWidth = 1.0
+          ctx.shadowBlur = 0
+        }
+        ctx.stroke()
+        ctx.shadowBlur = 0
+
+        // Arrow head
+        const headlen = 7
+        const angle = Math.atan2(targetNode.y! - sourceNode.y!, targetNode.x! - sourceNode.x!)
+        ctx.beginPath()
+        ctx.moveTo(
+          targetNode.x! - Math.cos(angle) * 14,
+          targetNode.y! - Math.sin(angle) * 14
+        )
+        ctx.lineTo(
+          targetNode.x! - Math.cos(angle) * 14 - headlen * Math.cos(angle - Math.PI / 6),
+          targetNode.y! - Math.sin(angle) * 14 - headlen * Math.sin(angle - Math.PI / 6)
+        )
+        ctx.lineTo(
+          targetNode.x! - Math.cos(angle) * 14 - headlen * Math.cos(angle + Math.PI / 6),
+          targetNode.y! - Math.sin(angle) * 14 - headlen * Math.sin(angle + Math.PI / 6)
+        )
+        ctx.fillStyle = isSusp ? '#F87171' : 'rgba(148, 163, 184, 0.4)'
+        ctx.fill()
       })
-    } else {
-      const cols = Math.ceil(Math.sqrt(caseNodes.length))
-      const rows = Math.ceil(caseNodes.length / cols)
-      const xSpan = 420
-      const ySpan = 210
-      caseNodes.forEach((n, i) => {
-        const col = i % cols
-        const row = Math.floor(i / cols)
-        const x = cx - xSpan / 2 + (cols > 1 ? (col / (cols - 1)) * xSpan : xSpan / 2)
-        const y = cy - ySpan / 2 + (rows > 1 ? (row / (rows - 1)) * ySpan : ySpan / 2)
-        positioned.push({ ...n, x, y, isCaseAccount: true })
+
+      // 2. Draw Nodes
+      nodesRef.current.forEach((node) => {
+        const isCore = node.is_suspicious || highlightAccounts.includes(node.id)
+        const isSelected = selectedNode?.id === node.id
+        const radius = isCore ? 12 : 8
+
+        // Soft outer glow for selected or core nodes
+        if (isSelected) {
+          ctx.beginPath()
+          ctx.arc(node.x!, node.y!, radius + 5, 0, 2 * Math.PI)
+          ctx.fillStyle = 'rgba(99, 102, 241, 0.25)'
+          ctx.fill()
+        } else if (isCore) {
+          ctx.beginPath()
+          ctx.arc(node.x!, node.y!, radius + 4, 0, 2 * Math.PI)
+          ctx.fillStyle = 'rgba(248, 113, 113, 0.18)'
+          ctx.fill()
+        }
+
+        ctx.beginPath()
+        ctx.arc(node.x!, node.y!, radius, 0, 2 * Math.PI)
+
+        if (isSelected) {
+          ctx.fillStyle = '#6366F1'
+          ctx.strokeStyle = '#22D3EE'
+          ctx.lineWidth = 2.5
+        } else if (isCore) {
+          ctx.fillStyle = '#F87171'
+          ctx.strokeStyle = 'rgba(248, 113, 113, 0.4)'
+          ctx.lineWidth = 2
+        } else {
+          ctx.fillStyle = '#1E293B'
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.3)'
+          ctx.lineWidth = 1.5
+        }
+        ctx.fill()
+        ctx.stroke()
+
+        // Label
+        ctx.font = '10px JetBrains Mono'
+        ctx.fillStyle = isSelected ? '#FFFFFF' : isCore ? '#FCA5A5' : '#94A3B8'
+        ctx.textAlign = 'center'
+        ctx.fillText(node.label, node.x!, node.y! + radius + 13)
       })
+
+      ctx.restore()
+      animId = requestAnimationFrame(render)
     }
 
-    if (otherNodes.length > 0) {
-      const rx = 385
-      const ry = 168
-      otherNodes.forEach((n, i) => {
-        const angle = -Math.PI / 2 + (i / otherNodes.length) * 2 * Math.PI + Math.PI / otherNodes.length
-        positioned.push({
-          ...n,
-          x: cx + Math.cos(angle) * rx,
-          y: cy + Math.sin(angle) * ry,
-          isCaseAccount: false,
-        })
-      })
-    }
+    render()
+    return () => cancelAnimationFrame(animId)
+  }, [links, timeStep, zoom, offset, selectedNode, highlightAccounts])
 
-    const byId = new Map<string, PositionedNode>()
-    positioned.forEach((n) => byId.set(n.id, n))
+  const handleMouseDown = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    isDraggingRef.current = true
+    dragStartRef.current = { x: e.clientX - offset.x, y: e.clientY - offset.y }
+  }
 
-    // Track bidirectional edges so arrows & labels don't overlap
-    const edgeSet = new Set(links.map((l) => `${l.source}=>${l.target}`))
+  const handleMouseMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    if (!isDraggingRef.current) return
+    setOffset({
+      x: e.clientX - dragStartRef.current.x,
+      y: e.clientY - dragStartRef.current.y,
+    })
+  }
 
-    return { positioned, byId, edgeSet }
-  }, [nodes, links, highlightAccounts])
+  const handleMouseUp = () => {
+    isDraggingRef.current = false
+  }
 
-  if (nodes.length === 0) {
-    return (
-      <div className="p-6 text-sm text-[#94A3B8] border border-[#263147] rounded-lg bg-[#0B1020]">
-        No graph data available for this case.
-      </div>
-    )
+  const handleCanvasClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const rect = canvas.getBoundingClientRect()
+    const mouseX =
+      (e.clientX - rect.left - (canvas.width / 2 + offset.x)) / zoom + canvas.width / 2
+    const mouseY =
+      (e.clientY - rect.top - (canvas.height / 2 + offset.y)) / zoom + canvas.height / 2
+
+    const clicked = nodesRef.current.find((n) => {
+      const dx = n.x! - mouseX
+      const dy = n.y! - mouseY
+      return Math.sqrt(dx * dx + dy * dy) <= 18
+    })
+
+    setSelectedNode(clicked || null)
   }
 
   return (
-    <div className="space-y-3">
-      <div className="overflow-x-auto border border-[#263147] rounded-lg bg-[#0B1020]">
-        <svg
-          viewBox={`0 0 ${width} ${height}`}
-          className="w-full min-w-[680px] h-[380px] block"
-          role="img"
-          aria-label="Directed money flow graph showing accounts and transfers"
-        >
-          <defs>
-            <marker
-              id="arrow-suspicious"
-              viewBox="0 0 10 10"
-              refX="9"
-              refY="5"
-              markerWidth="7"
-              markerHeight="7"
-              orient="auto"
-            >
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#F87171" />
-            </marker>
-            <marker
-              id="arrow-other"
-              viewBox="0 0 10 10"
-              refX="9"
-              refY="5"
-              markerWidth="6"
-              markerHeight="6"
-              orient="auto"
-            >
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
-            </marker>
-          </defs>
+    <div className="relative w-full h-[540px] rounded-xl bg-[#121A2E] border border-slate-700/50 flex flex-col overflow-hidden shadow-card">
+      {/* Header bar */}
+      <div className="px-4 py-2.5 border-b border-slate-800/80 flex items-center justify-between text-xs bg-[#182238]/60 backdrop-blur-sm">
+        <div className="flex items-center gap-3">
+          <span className="font-semibold text-[#E5E7EB]">{caseId} Topology Graph</span>
+          <span className="text-[#94A3B8] font-mono">
+            {nodesRef.current.length} nodes &bull; {links.length} edges
+          </span>
+        </div>
 
-          {/* Edges */}
-          {links.map((link, idx) => {
-            const src = layout.byId.get(link.source)
-            const dst = layout.byId.get(link.target)
-            if (!src || !dst) return null
-
-            const dx = dst.x - src.x
-            const dy = dst.y - src.y
-            const dist = Math.hypot(dx, dy) || 1
-            const ux = dx / dist
-            const uy = dy / dist
-
-            const srcPad = src.isCaseAccount ? 17 : 13
-            const dstPad = dst.isCaseAccount ? 19 : 15
-
-            const hasReverse = layout.edgeSet.has(`${link.target}=>${link.source}`)
-            const curveOffset = hasReverse ? 22 : 0
-            const nx = -uy
-            const ny = ux
-
-            const x1 = src.x + ux * srcPad
-            const y1 = src.y + uy * srcPad
-            const x2 = dst.x - ux * dstPad
-            const y2 = dst.y - uy * dstPad
-
-            const mx = (x1 + x2) / 2 + nx * curveOffset
-            const my = (y1 + y2) / 2 + ny * curveOffset
-
-            const pathD =
-              curveOffset !== 0
-                ? `M ${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}`
-                : `M ${x1} ${y1} L ${x2} ${y2}`
-
-            const labelX = curveOffset !== 0 ? (x1 + 2 * mx + x2) / 4 : (x1 + x2) / 2
-            const labelY = curveOffset !== 0 ? (y1 + 2 * my + y2) / 4 : (y1 + y2) / 2
-
-            const showAmount = link.is_suspicious && typeof link.amount === 'number'
-            const amountText = showAmount ? formatCurrency(link.amount) : ''
-            const labelWidth = Math.max(54, amountText.length * 6.8 + 10)
-
-            return (
-              <g key={`${link.source}-${link.target}-${idx}`}>
-                <path
-                  d={pathD}
-                  fill="none"
-                  stroke={link.is_suspicious ? '#F87171' : '#475569'}
-                  strokeWidth={link.is_suspicious ? 2 : 1.25}
-                  strokeOpacity={link.is_suspicious ? 0.95 : 0.6}
-                  markerEnd={
-                    link.is_suspicious ? 'url(#arrow-suspicious)' : 'url(#arrow-other)'
-                  }
-                />
-                {showAmount && (
-                  <g transform={`translate(${labelX}, ${labelY})`}>
-                    <rect
-                      x={-labelWidth / 2}
-                      y={-10}
-                      width={labelWidth}
-                      height={18}
-                      rx={4}
-                      fill="#0B1020"
-                      stroke="#334155"
-                      strokeWidth={1}
-                    />
-                    <text
-                      x={0}
-                      y={3}
-                      textAnchor="middle"
-                      fontSize="11"
-                      fill="#F3F4F6"
-                      fontFamily="Inter, sans-serif"
-                    >
-                      {amountText}
-                    </text>
-                  </g>
-                )}
-              </g>
-            )
-          })}
-
-          {/* Nodes */}
-          {layout.positioned.map((node) => {
-            const radius = node.isCaseAccount ? 14 : 10
-            const labelY = node.y + radius + 16
-            return (
-              <g key={node.id}>
-                <circle
-                  cx={node.x}
-                  cy={node.y}
-                  r={radius}
-                  fill={node.isCaseAccount ? '#6366F1' : '#1E293B'}
-                  stroke={node.isCaseAccount ? '#C7D2FE' : '#64748B'}
-                  strokeWidth={node.isCaseAccount ? 2 : 1.5}
-                />
-                <text
-                  x={node.x}
-                  y={labelY}
-                  textAnchor="middle"
-                  fontSize="11"
-                  fontWeight={node.isCaseAccount ? 600 : 400}
-                  fill={node.isCaseAccount ? '#F3F4F6' : '#94A3B8'}
-                  fontFamily="JetBrains Mono, ui-monospace, monospace"
-                >
-                  {node.label}
-                </text>
-              </g>
-            )
-          })}
-        </svg>
+        {/* Zoom controls */}
+        <div className="flex items-center gap-1">
+          <button
+            onClick={() => setZoom((z) => Math.min(2.5, z + 0.15))}
+            className="p-1.5 rounded hover:bg-slate-700/50 text-[#94A3B8] hover:text-[#E5E7EB] transition-colors"
+            title="Zoom in"
+          >
+            <ZoomIn className="w-3.5 h-3.5" />
+          </button>
+          <button
+            onClick={() => setZoom((z) => Math.max(0.5, z - 0.15))}
+            className="p-1.5 rounded hover:bg-slate-700/50 text-[#94A3B8] hover:text-[#E5E7EB] transition-colors"
+            title="Zoom out"
+          >
+            <ZoomOut className="w-3.5 h-3.5" />
+          </button>
+          <button
+            onClick={() => {
+              setZoom(1.0)
+              setOffset({ x: 0, y: 0 })
+            }}
+            className="p-1.5 rounded hover:bg-slate-700/50 text-[#94A3B8] hover:text-[#E5E7EB] transition-colors"
+            title="Reset view"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+          </button>
+        </div>
       </div>
 
-      {/* Short Legend */}
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#94A3B8]">
-        <div className="flex items-center gap-2">
-          <span className="inline-block w-3 h-3 rounded-full bg-[#6366F1] border border-[#C7D2FE]" />
-          <span>Case account</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="inline-block w-3 h-3 rounded-full bg-[#1E293B] border border-[#64748B]" />
-          <span>Connected account</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="inline-block w-5 h-0.5 bg-[#F87171]" />
-          <span>Case transfer</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="inline-block w-5 h-0.5 bg-[#475569]" />
-          <span>Other transfer</span>
-        </div>
+      {/* Main Canvas */}
+      <div className="relative flex-1 bg-[#0B1020] cursor-grab active:cursor-grabbing">
+        <canvas
+          ref={canvasRef}
+          width={800}
+          height={440}
+          className="w-full h-full block"
+          onMouseDown={handleMouseDown}
+          onMouseMove={handleMouseMove}
+          onMouseUp={handleMouseUp}
+          onClick={handleCanvasClick}
+        />
+
+        {/* Selected Node Drawer */}
+        {selectedNode && (
+          <div className="absolute top-3 right-3 w-64 bg-[#182238] border border-slate-700/70 rounded-xl p-3.5 text-xs shadow-popover backdrop-blur-md">
+            <div className="flex items-center justify-between border-b border-slate-700/60 pb-2 mb-2.5">
+              <span className="font-semibold text-[#E5E7EB]">Account Profile</span>
+              <button
+                onClick={() => setSelectedNode(null)}
+                className="text-[#94A3B8] hover:text-[#E5E7EB] transition-colors"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+            <div className="space-y-1.5 font-mono text-[11px]">
+              <div>
+                <span className="text-[#94A3B8]">Entity ID:</span>{' '}
+                <span className="font-semibold text-[#E5E7EB]">{selectedNode.label}</span>
+              </div>
+              <div>
+                <span className="text-[#94A3B8]">Risk Flag:</span>{' '}
+                <span
+                  className={
+                    selectedNode.is_suspicious
+                      ? 'text-[#F87171] font-semibold'
+                      : 'text-[#34D399]'
+                  }
+                >
+                  {selectedNode.is_suspicious ? 'Suspicious Node' : 'Normal Entity'}
+                </span>
+              </div>
+              <div>
+                <span className="text-[#94A3B8]">In-degree:</span> {selectedNode.in_degree}
+              </div>
+              <div>
+                <span className="text-[#94A3B8]">Out-degree:</span> {selectedNode.out_degree}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Timeline Scrubber */}
+      <div className="px-4 py-2.5 border-t border-slate-800/80 bg-[#182238]/60 flex items-center gap-3">
+        <button
+          onClick={() => setIsPlaying(!isPlaying)}
+          className="p-1.5 rounded-lg border border-slate-700/60 bg-[#121A2E] hover:bg-slate-700/50 text-[#E5E7EB] transition-colors"
+          title={isPlaying ? 'Pause replay' : 'Play replay'}
+        >
+          {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+        </button>
+        <span className="text-xs text-[#94A3B8] font-medium">Replay Money Flow</span>
+        <input
+          type="range"
+          min="10"
+          max="100"
+          value={timeStep}
+          onChange={(e) => setTimeStep(Number(e.target.value))}
+          className="flex-1 accent-indigo-500 h-1.5 bg-slate-800 rounded-lg cursor-pointer"
+        />
+        <span className="text-xs font-mono text-[#94A3B8] w-12 text-right tabular-nums">
+          {timeStep}%
+        </span>
       </div>
     </div>
   )
