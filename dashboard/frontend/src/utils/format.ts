@@ -21,16 +21,16 @@ export function statusBadgeClass(status?: string | null): string {
     case 'AUTO_ESCALATED':
     case 'ESCALATE':
     case 'FILE_SAR':
-      return 'bg-red-500/10 text-red-300 border-red-500/30'
+      return 'badge-high'
     case 'PENDING_HUMAN_REVIEW':
     case 'PENDING_INVESTIGATION':
-      return 'bg-amber-500/10 text-amber-300 border-amber-500/30'
+      return 'badge-med'
     case 'AUTO_CLOSED':
     case 'CLOSE':
     case 'APPROVE':
-      return 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
+      return 'badge-low'
     default:
-      return 'bg-slate-500/10 text-slate-300 border-slate-500/30'
+      return 'badge-neutral'
   }
 }
 
@@ -46,23 +46,10 @@ export function formatRiskLevel(level?: string | null): string {
 
 export function riskBadgeClass(level?: string | null): string {
   const upper = (level || '').toUpperCase()
-  if (upper === 'CRITICAL' || upper === 'HIGH') {
-    return 'bg-red-500/10 text-red-300 border-red-500/30'
-  }
-  if (upper === 'MEDIUM') {
-    return 'bg-amber-500/10 text-amber-300 border-amber-500/30'
-  }
-  if (upper === 'LOW') {
-    return 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
-  }
-  return 'bg-slate-500/10 text-slate-300 border-slate-500/30'
-}
-
-export function statusBucket(status?: string | null): 'review' | 'escalated' | 'closed' | 'other' {
-  if (status === 'PENDING_HUMAN_REVIEW') return 'review'
-  if (status === 'AUTO_ESCALATED' || status === 'ESCALATE' || status === 'FILE_SAR') return 'escalated'
-  if (status === 'AUTO_CLOSED' || status === 'CLOSE' || status === 'APPROVE') return 'closed'
-  return 'other'
+  if (upper === 'CRITICAL' || upper === 'HIGH') return 'badge-high'
+  if (upper === 'MEDIUM') return 'badge-med'
+  if (upper === 'LOW') return 'badge-low'
+  return 'badge-neutral'
 }
 
 const TYPOLOGY_LABELS: Record<string, string> = {
