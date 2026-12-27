@@ -1,8 +1,8 @@
 {
   "case_id": "CASE_0001",
-  "timestamp": "2026-12-27 21:10:32",
+  "timestamp": "2026-11-04 14:44:51",
   "priority": "CRITICAL",
-  "status": "AUTO_ESCALATED",
+  "status": "CLOSE",
   "risk_score": 100.0,
   "risk_level": "CRITICAL",
   "accounts_involved": [
@@ -267,5 +267,10 @@
     ],
     "graph_amplification_factor": "1.35x increase over tabular baseline"
   },
-  "llm_offline_mode": false
+  "llm_offline_mode": false,
+  "human_decision": {
+    "action": "CLOSE",
+    "analyst_id": "ANALYST_POC",
+    "notes": ""
+  }
 }

@@ -1,86 +1,44 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Moon, Sun } from 'lucide-react'
-
-type Theme = 'light' | 'dark'
-
-function getInitialTheme(): Theme {
-  if (typeof document === 'undefined') return 'light'
-  return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
-}
 
 export const Navbar: React.FC = () => {
   const location = useLocation()
-  const [theme, setTheme] = useState<Theme>(getInitialTheme)
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
-    try {
-      localStorage.setItem('aml-theme', theme)
-    } catch {
-      // ignore storage errors
-    }
-  }, [theme])
-
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))
-  }
 
   const isAlertsActive =
     location.pathname === '/' || location.pathname.startsWith('/case')
   const isReviewActive = location.pathname.startsWith('/review')
 
   return (
-    <header
-      className="w-full"
-      style={{
-        backgroundColor: 'var(--bg-surface)',
-        borderBottom: '1px solid var(--border)',
-      }}
-    >
-      <div className="max-w-[1200px] mx-auto px-6 h-[72px] flex items-center justify-between gap-4">
+    <header className="w-full bg-[#111827] border-b border-[#263147]">
+      <div className="max-w-[1200px] mx-auto px-6 h-14 flex items-center justify-between">
         <Link
           to="/"
-          className="text-[20px] font-semibold tracking-tight whitespace-nowrap"
-          style={{ color: 'var(--text-primary)' }}
+          className="text-base font-semibold tracking-tight text-[#F3F4F6]"
         >
           Agentic AML
         </Link>
 
-        <nav aria-label="Main navigation" className="flex items-center gap-6">
+        <nav aria-label="Main navigation" className="flex items-center gap-2 text-sm">
           <Link
             to="/"
-            className="text-[15px] font-medium py-1 whitespace-nowrap"
-            style={{
-              color: isAlertsActive ? 'var(--accent)' : 'var(--text-secondary)',
-              borderBottom: isAlertsActive ? '2px solid var(--accent)' : '2px solid transparent',
-            }}
+            className={`px-3 py-1.5 rounded-md font-medium ${
+              isAlertsActive
+                ? 'bg-[#6366F1]/15 text-[#F3F4F6] border border-[#6366F1]/40'
+                : 'text-[#94A3B8] hover:text-[#F3F4F6] border border-transparent'
+            }`}
           >
             Alerts
           </Link>
           <Link
             to="/review"
-            className="text-[15px] font-medium py-1 whitespace-nowrap"
-            style={{
-              color: isReviewActive ? 'var(--accent)' : 'var(--text-secondary)',
-              borderBottom: isReviewActive ? '2px solid var(--accent)' : '2px solid transparent',
-            }}
+            className={`px-3 py-1.5 rounded-md font-medium ${
+              isReviewActive
+                ? 'bg-[#6366F1]/15 text-[#F3F4F6] border border-[#6366F1]/40'
+                : 'text-[#94A3B8] hover:text-[#F3F4F6] border border-transparent'
+            }`}
           >
             Review
           </Link>
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
-            title={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
-            className="btn-secondary p-2 inline-flex items-center justify-center"
-          >
-            {theme === 'light' ? (
-              <Moon className="w-[18px] h-[18px]" aria-hidden="true" />
-            ) : (
-              <Sun className="w-[18px] h-[18px]" aria-hidden="true" />
-            )}
-          </button>
         </nav>
       </div>
     </header>

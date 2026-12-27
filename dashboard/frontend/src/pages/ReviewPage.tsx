@@ -35,62 +35,58 @@ export const ReviewPage: React.FC = () => {
   )
 
   return (
-    <div className="max-w-[1200px] mx-auto px-6 py-12 space-y-10">
-      <div className="space-y-2">
-        <h1 className="text-3xl font-semibold">Review</h1>
-        <p className="text-[16px]" style={{ color: 'var(--text-secondary)' }}>
-          Pending cases awaiting investigator review and previously recorded decisions.
+    <div className="max-w-[1200px] mx-auto px-6 py-10 space-y-8">
+      <div className="space-y-1">
+        <h1 className="text-2xl font-semibold text-[#F3F4F6]">Review</h1>
+        <p className="text-sm text-[#94A3B8]">
+          Cases waiting for human review, followed by previously recorded decisions.
         </p>
       </div>
 
-      {/* Pending cases */}
-      <section className="space-y-4">
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 className="text-xl font-semibold">Pending cases</h2>
+      {/* Cases needing review */}
+      <section className="card overflow-hidden">
+        <div className="px-6 py-4 border-b border-[#263147] flex items-center justify-between">
+          <h2 className="text-lg font-semibold text-[#F3F4F6]">Needs review</h2>
           {!alertsLoading && !alertsError && (
-            <span
-              className="text-[15px] tabular-nums"
-              style={{ color: 'var(--text-secondary)' }}
-            >
+            <span className="text-sm text-[#94A3B8] tabular-nums">
               {pendingCases.length} {pendingCases.length === 1 ? 'case' : 'cases'}
             </span>
           )}
         </div>
 
         {alertsError ? (
-          <div className="notice-error p-6 flex flex-wrap items-center justify-between gap-4">
-            <p className="text-[15px]">{alertsError}</p>
+          <div className="p-6 flex flex-wrap items-center justify-between gap-4">
+            <p className="text-sm text-red-300">{alertsError}</p>
             <button
-              type="button"
               onClick={() => fetchAlerts()}
-              className="btn-primary px-4 py-2 text-[15px]"
+              className="px-3.5 py-1.5 rounded-lg bg-[#6366F1] hover:bg-[#5558E6] text-white text-sm font-medium"
             >
               Retry
             </button>
           </div>
         ) : (
-          <div className="surface-card overflow-x-auto">
-            <table className="data-table">
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm text-left">
               <thead>
-                <tr>
-                  <th>Case ID</th>
-                  <th>Risk level</th>
-                  <th>Pattern</th>
-                  <th className="text-right">Total amount</th>
-                  <th className="text-right">Accounts</th>
+                <tr className="border-b border-[#263147] bg-[#161F33] text-[#94A3B8]">
+                  <th className="py-3 px-4 font-medium">Case ID</th>
+                  <th className="py-3 px-4 font-medium">Risk level</th>
+                  <th className="py-3 px-4 font-medium">Pattern</th>
+                  <th className="py-3 px-4 font-medium text-right">Total amount</th>
+                  <th className="py-3 px-4 font-medium text-right">Accounts</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-[#263147]">
                 {alertsLoading ? (
                   <tr>
-                    <td colSpan={5} style={{ color: 'var(--text-secondary)' }}>
-                      Loading pending cases...
+                    <td colSpan={5} className="py-8 px-4 text-center text-[#94A3B8]">
+                      Loading cases...
                     </td>
                   </tr>
                 ) : pendingCases.length === 0 ? (
                   <tr>
-                    <td colSpan={5} style={{ color: 'var(--text-secondary)' }}>
-                      No cases are waiting for review.
+                    <td colSpan={5} className="py-8 px-4 text-center text-[#94A3B8]">
+                      No cases are currently waiting for review.
                     </td>
                   </tr>
                 ) : (
@@ -100,7 +96,6 @@ export const ReviewPage: React.FC = () => {
                     return (
                       <tr
                         key={c.case_id}
-                        className="clickable-row"
                         onClick={openCase}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter' || e.key === ' ') {
@@ -109,27 +104,27 @@ export const ReviewPage: React.FC = () => {
                           }
                         }}
                         tabIndex={0}
+                        className="cursor-pointer hover:bg-[#161F33] focus:outline-none focus:bg-[#161F33]"
                       >
-                        <td className="font-semibold whitespace-nowrap tabular-nums">
+                        <td className="py-3.5 px-4 font-mono font-medium text-[#F3F4F6] whitespace-nowrap">
                           {c.case_id}
                         </td>
-                        <td className="whitespace-nowrap">
+                        <td className="py-3.5 px-4 whitespace-nowrap">
                           <span
-                            className={`inline-block px-2.5 py-0.5 text-[13px] font-medium rounded-sm ${riskBadgeClass(
+                            className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-medium border ${riskBadgeClass(
                               c.risk_level
                             )}`}
                           >
                             {formatRiskLevel(c.risk_level)}
                           </span>
                         </td>
-                        <td>{formatTypology(c.typology_hint)}</td>
-                        <td className="text-right tabular-nums whitespace-nowrap">
+                        <td className="py-3.5 px-4 text-[#E5E7EB]">
+                          {formatTypology(c.typology_hint)}
+                        </td>
+                        <td className="py-3.5 px-4 text-right text-[#E5E7EB] tabular-nums whitespace-nowrap">
                           {formatCurrency(c.total_amount)}
                         </td>
-                        <td
-                          className="text-right tabular-nums whitespace-nowrap"
-                          style={{ color: 'var(--text-secondary)' }}
-                        >
+                        <td className="py-3.5 px-4 text-right text-[#94A3B8] tabular-nums whitespace-nowrap">
                           {typeof c.num_accounts === 'number'
                             ? c.num_accounts
                             : NOT_AVAILABLE}
@@ -145,100 +140,83 @@ export const ReviewPage: React.FC = () => {
       </section>
 
       {/* Decision history */}
-      <section className="space-y-4">
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 className="text-xl font-semibold">Decision history</h2>
+      <section className="card overflow-hidden">
+        <div className="px-6 py-4 border-b border-[#263147] flex items-center justify-between">
+          <h2 className="text-lg font-semibold text-[#F3F4F6]">Decision history</h2>
           {!decisionsLoading && !decisionsError && (
-            <span
-              className="text-[15px] tabular-nums"
-              style={{ color: 'var(--text-secondary)' }}
-            >
+            <span className="text-sm text-[#94A3B8] tabular-nums">
               {decisions.length} {decisions.length === 1 ? 'record' : 'records'}
             </span>
           )}
         </div>
 
         {decisionsError ? (
-          <div className="notice-error p-6 flex flex-wrap items-center justify-between gap-4">
-            <p className="text-[15px]">{decisionsError}</p>
+          <div className="p-6 flex flex-wrap items-center justify-between gap-4">
+            <p className="text-sm text-red-300">{decisionsError}</p>
             <button
-              type="button"
               onClick={() => fetchDecisions()}
-              className="btn-primary px-4 py-2 text-[15px]"
+              className="px-3.5 py-1.5 rounded-lg bg-[#6366F1] hover:bg-[#5558E6] text-white text-sm font-medium"
             >
               Retry
             </button>
           </div>
         ) : (
-          <div className="surface-card overflow-x-auto">
-            <table className="data-table">
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm text-left">
               <thead>
-                <tr>
-                  <th>Case ID</th>
-                  <th>Decision</th>
-                  <th>Analyst</th>
-                  <th>Notes</th>
-                  <th className="text-right">Time</th>
+                <tr className="border-b border-[#263147] bg-[#161F33] text-[#94A3B8]">
+                  <th className="py-3 px-4 font-medium">Case ID</th>
+                  <th className="py-3 px-4 font-medium">Decision</th>
+                  <th className="py-3 px-4 font-medium">Analyst</th>
+                  <th className="py-3 px-4 font-medium">Notes</th>
+                  <th className="py-3 px-4 font-medium text-right">Time</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-[#263147]">
                 {decisionsLoading ? (
                   <tr>
-                    <td colSpan={5} style={{ color: 'var(--text-secondary)' }}>
+                    <td colSpan={5} className="py-8 px-4 text-center text-[#94A3B8]">
                       Loading decision history...
                     </td>
                   </tr>
                 ) : decisions.length === 0 ? (
                   <tr>
-                    <td colSpan={5} style={{ color: 'var(--text-secondary)' }}>
+                    <td colSpan={5} className="py-8 px-4 text-center text-[#94A3B8]">
                       No decisions recorded yet.
                     </td>
                   </tr>
                 ) : (
-                  decisions.map((rec) => {
-                    const openCase = () =>
-                      navigate(`/case/${encodeURIComponent(rec.case_id)}`)
-                    return (
-                      <tr
-                        key={rec.id}
-                        className="clickable-row"
-                        onClick={openCase}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault()
-                            openCase()
-                          }
-                        }}
-                        tabIndex={0}
-                      >
-                        <td className="font-semibold whitespace-nowrap tabular-nums">
-                          {rec.case_id}
-                        </td>
-                        <td className="whitespace-nowrap">
-                          <span
-                            className={`inline-block px-2.5 py-0.5 text-[13px] font-medium rounded-sm ${statusBadgeClass(
-                              rec.decision
-                            )}`}
-                          >
-                            {formatStatus(rec.decision)}
-                          </span>
-                        </td>
-                        <td
-                          className="whitespace-nowrap"
-                          style={{ color: 'var(--text-secondary)' }}
+                  decisions.map((rec) => (
+                    <tr
+                      key={rec.id}
+                      onClick={() =>
+                        navigate(`/case/${encodeURIComponent(rec.case_id)}`)
+                      }
+                      className="cursor-pointer hover:bg-[#161F33]"
+                    >
+                      <td className="py-3.5 px-4 font-mono font-medium text-[#F3F4F6] whitespace-nowrap">
+                        {rec.case_id}
+                      </td>
+                      <td className="py-3.5 px-4 whitespace-nowrap">
+                        <span
+                          className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-medium border ${statusBadgeClass(
+                            rec.decision
+                          )}`}
                         >
-                          {rec.analyst_id || NOT_AVAILABLE}
-                        </td>
-                        <td>{rec.notes ? rec.notes : '—'}</td>
-                        <td
-                          className="text-right tabular-nums whitespace-nowrap"
-                          style={{ color: 'var(--text-secondary)' }}
-                        >
-                          {rec.timestamp || NOT_AVAILABLE}
-                        </td>
-                      </tr>
-                    )
-                  })
+                          {formatStatus(rec.decision)}
+                        </span>
+                      </td>
+                      <td className="py-3.5 px-4 font-mono text-[#94A3B8] whitespace-nowrap">
+                        {rec.analyst_id || NOT_AVAILABLE}
+                      </td>
+                      <td className="py-3.5 px-4 text-[#E5E7EB]">
+                        {rec.notes ? rec.notes : '—'}
+                      </td>
+                      <td className="py-3.5 px-4 text-right text-[#94A3B8] tabular-nums whitespace-nowrap">
+                        {rec.timestamp || NOT_AVAILABLE}
+                      </td>
+                    </tr>
+                  ))
                 )}
               </tbody>
             </table>

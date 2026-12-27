@@ -6,6 +6,7 @@ import { Footer } from './components/Footer'
 import { AlertsPage } from './pages/AlertsPage'
 import { CaseFilePage } from './pages/CaseFilePage'
 import { ReviewPage } from './pages/ReviewPage'
+import { EvaluationPage } from './pages/EvaluationPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 
 const ScrollToTop = () => {
@@ -25,10 +26,7 @@ export function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <div
-        className="flex flex-col min-h-screen"
-        style={{ backgroundColor: 'var(--bg-page)', color: 'var(--text-primary)' }}
-      >
+      <div className="flex flex-col min-h-screen bg-[#0B1020] text-[#E5E7EB]">
         <Navbar />
         <main className="flex-1">
           <Routes>
@@ -37,6 +35,7 @@ export function App() {
             <Route path="/investigate" element={<Navigate to="/" replace />} />
             <Route path="/investigate/:caseId" element={<InvestigateRedirect />} />
             <Route path="/review" element={<ReviewPage />} />
+            <Route path="/evaluation" element={<EvaluationPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>
